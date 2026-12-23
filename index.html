@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="lavender" class="dark" data-surface="liquid" data-bg="blobs">
+<html lang="de" data-theme="lavender" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -45,11 +45,13 @@
                             surfaceContainerHigh: 'var(--md-surface-container-high)',
                             surfaceContainerHighest: 'var(--md-surface-container-highest)',
                             outline: 'var(--md-outline)',
+                            outlineVariant: 'var(--md-outline-variant)',
                             bodyBg: 'var(--md-body-bg)'
                         }
                     },
                     transitionTimingFunction: {
-                        bouncy: 'cubic-bezier(0.34, 1.56, 0.64, 1)'
+                        bouncy: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+                        m3: 'cubic-bezier(0.05, 0.7, 0.1, 1)'
                     }
                 }
             }
@@ -58,17 +60,18 @@
 
     <style>
         /* =========================================================
-           1. MATERIAL 3 COLOR THEMES (9 Presets + Custom)
+           1. MATERIAL 3 COLOR THEMES (8 Presets + Custom Dynamic)
            ========================================================= */
         :root, [data-theme="lavender"] {
             --md-primary: #6750a4; --md-on-primary: #ffffff;
             --md-primary-container: #eaddff; --md-on-primary-container: #21005d;
             --md-secondary-container: #e8def8; --md-on-secondary-container: #1d192b;
-            --md-surface: #fffbff; --md-on-surface: #1c1b1f;
+            --md-surface: #fef7ff; --md-on-surface: #1d1b20;
             --md-surface-variant: #e7e0ec; --md-on-surface-variant: #49454f;
             --md-surface-container-low: #f7f2fa; --md-surface-container: #f3edf7;
             --md-surface-container-high: #ece6f0; --md-surface-container-highest: #e6e0e9;
-            --md-outline: #79747e; --md-body-bg: #f3edf7;
+            --md-outline: #79747e; --md-outline-variant: #cac4d0;
+            --md-body-bg: #f3edf7;
         }
         .dark[data-theme="lavender"] {
             --md-primary: #d0bcff; --md-on-primary: #381e72;
@@ -78,7 +81,8 @@
             --md-surface-variant: #49454f; --md-on-surface-variant: #cac4d0;
             --md-surface-container-low: #1d1b20; --md-surface-container: #211f26;
             --md-surface-container-high: #2b2930; --md-surface-container-highest: #36343b;
-            --md-outline: #938f99; --md-body-bg: #141218;
+            --md-outline: #938f99; --md-outline-variant: #49454f;
+            --md-body-bg: #141218;
         }
 
         [data-theme="blue"] {
@@ -88,18 +92,20 @@
             --md-surface: #fdfcff; --md-on-surface: #1a1c1e;
             --md-surface-variant: #dfe2eb; --md-on-surface-variant: #43474e;
             --md-surface-container-low: #f4f6fb; --md-surface-container: #edeef4;
-            --md-surface-container-high: #e2e8f0; --md-surface-container-highest: #cbd5e1;
-            --md-outline: #73777f; --md-body-bg: #edeef4;
+            --md-surface-container-high: #e2e8f0; --md-surface-container-highest: #d7dee8;
+            --md-outline: #73777f; --md-outline-variant: #c3c7cf;
+            --md-body-bg: #edeef4;
         }
         .dark[data-theme="blue"] {
             --md-primary: #9ecafe; --md-on-primary: #003258;
             --md-primary-container: #00497d; --md-on-primary-container: #d1e4ff;
             --md-secondary-container: #3d4a58; --md-on-secondary-container: #d7e3f7;
-            --md-surface: #1a1c1e; --md-on-surface: #e2e2e6;
+            --md-surface: #111318; --md-on-surface: #e2e2e9;
             --md-surface-variant: #43474e; --md-on-surface-variant: #c3c7cf;
-            --md-surface-container-low: #1e2024; --md-surface-container: #222428;
+            --md-surface-container-low: #191c20; --md-surface-container: #1d2024;
             --md-surface-container-high: #282a2f; --md-surface-container-highest: #33353a;
-            --md-outline: #8d9199; --md-body-bg: #1a1c1e;
+            --md-outline: #8d9199; --md-outline-variant: #43474e;
+            --md-body-bg: #111318;
         }
 
         [data-theme="green"] {
@@ -110,17 +116,19 @@
             --md-surface-variant: #dfe4d7; --md-on-surface-variant: #43483e;
             --md-surface-container-low: #f4f6ee; --md-surface-container: #edf0e6;
             --md-surface-container-high: #e4ebe0; --md-surface-container-highest: #dae2d6;
-            --md-outline: #73796d; --md-body-bg: #edf0e6;
+            --md-outline: #73796d; --md-outline-variant: #c3c8bb;
+            --md-body-bg: #edf0e6;
         }
         .dark[data-theme="green"] {
             --md-primary: #9cd67d; --md-on-primary: #113800;
             --md-primary-container: #205107; --md-on-primary-container: #b7f397;
             --md-secondary-container: #3d4a36; --md-on-secondary-container: #d6e8ce;
-            --md-surface: #1a1c18; --md-on-surface: #e3e3dc;
+            --md-surface: #11140f; --md-on-surface: #e2e3dc;
             --md-surface-variant: #43483e; --md-on-surface-variant: #c3c8bb;
-            --md-surface-container-low: #1d201b; --md-surface-container: #20241e;
-            --md-surface-container-high: #2b3028; --md-surface-container-highest: #363b32;
-            --md-outline: #8d9386; --md-body-bg: #1a1c18;
+            --md-surface-container-low: #1a1c18; --md-surface-container: #1e211c;
+            --md-surface-container-high: #282b25; --md-surface-container-highest: #333630;
+            --md-outline: #8d9386; --md-outline-variant: #43483e;
+            --md-body-bg: #11140f;
         }
 
         [data-theme="rose"] {
@@ -131,17 +139,19 @@
             --md-surface-variant: #f4dddb; --md-on-surface-variant: #534341;
             --md-surface-container-low: #fdf1f0; --md-surface-container: #f9eeed;
             --md-surface-container-high: #f4e4e3; --md-surface-container-highest: #eddcdc;
-            --md-outline: #857371; --md-body-bg: #f9eeed;
+            --md-outline: #857371; --md-outline-variant: #d8c2bf;
+            --md-body-bg: #f9eeed;
         }
         .dark[data-theme="rose"] {
             --md-primary: #f2b8b5; --md-on-primary: #601410;
             --md-primary-container: #8c1d18; --md-on-primary-container: #f9dedc;
             --md-secondary-container: #5c3f3d; --md-on-secondary-container: #ffdad6;
-            --md-surface: #201a19; --md-on-surface: #ede0df;
+            --md-surface: #1a1110; --md-on-surface: #f1dedc;
             --md-surface-variant: #534341; --md-on-surface-variant: #d8c2bf;
-            --md-surface-container-low: #241d1c; --md-surface-container: #2a2221;
-            --md-surface-container-high: #352b2a; --md-surface-container-highest: #403635;
-            --md-outline: #a08c8a; --md-body-bg: #201a19;
+            --md-surface-container-low: #231918; --md-surface-container: #271d1c;
+            --md-surface-container-high: #322826; --md-surface-container-highest: #3d3231;
+            --md-outline: #a08c8a; --md-outline-variant: #534341;
+            --md-body-bg: #1a1110;
         }
 
         [data-theme="peach"] {
@@ -152,17 +162,19 @@
             --md-surface-variant: #f4ded4; --md-on-surface-variant: #52443c;
             --md-surface-container-low: #fdf2ed; --md-surface-container: #f9eee9;
             --md-surface-container-high: #f4e8e2; --md-surface-container-highest: #ede0da;
-            --md-outline: #85746b; --md-body-bg: #f9eee9;
+            --md-outline: #85746b; --md-outline-variant: #d7c2b9;
+            --md-body-bg: #f9eee9;
         }
         .dark[data-theme="peach"] {
             --md-primary: #ffb68f; --md-on-primary: #542100;
             --md-primary-container: #763300; --md-on-primary-container: #ffdbca;
             --md-secondary-container: #5d3f31; --md-on-secondary-container: #ffdbcb;
-            --md-surface: #221a15; --md-on-surface: #efe0d9;
+            --md-surface: #1a120d; --md-on-surface: #f0dfd7;
             --md-surface-variant: #52443c; --md-on-surface-variant: #d7c2b9;
-            --md-surface-container-low: #261e19; --md-surface-container: #2b221d;
-            --md-surface-container-high: #362c27; --md-surface-container-highest: #413732;
-            --md-outline: #9f8d84; --md-body-bg: #221a15;
+            --md-surface-container-low: #221a15; --md-surface-container: #271e19;
+            --md-surface-container-high: #322823; --md-surface-container-highest: #3d332d;
+            --md-outline: #9f8d84; --md-outline-variant: #52443c;
+            --md-body-bg: #1a120d;
         }
 
         [data-theme="mint"] {
@@ -173,17 +185,19 @@
             --md-surface-variant: #dbe5e0; --md-on-surface-variant: #3f4945;
             --md-surface-container-low: #f3f7f5; --md-surface-container: #eef1ef;
             --md-surface-container-high: #e6ebe9; --md-surface-container-highest: #dde3e0;
-            --md-outline: #6f7975; --md-body-bg: #eef1ef;
+            --md-outline: #6f7975; --md-outline-variant: #bfc9c4;
+            --md-body-bg: #eef1ef;
         }
         .dark[data-theme="mint"] {
             --md-primary: #59dbbd; --md-on-primary: #00382e;
             --md-primary-container: #005044; --md-on-primary-container: #79f8d9;
             --md-secondary-container: #334b44; --md-on-secondary-container: #cce8e0;
-            --md-surface: #191c1b; --md-on-surface: #e1e3e0;
+            --md-surface: #101413; --md-on-surface: #e0e3e1;
             --md-surface-variant: #3f4945; --md-on-surface-variant: #bfc9c4;
-            --md-surface-container-low: #1d201f; --md-surface-container: #212523;
-            --md-surface-container-high: #2b2f2d; --md-surface-container-highest: #363b38;
-            --md-outline: #89938f; --md-body-bg: #191c1b;
+            --md-surface-container-low: #191c1b; --md-surface-container: #1d201f;
+            --md-surface-container-high: #272b29; --md-surface-container-highest: #323634;
+            --md-outline: #89938f; --md-outline-variant: #3f4945;
+            --md-body-bg: #101413;
         }
 
         [data-theme="amber"] {
@@ -194,17 +208,19 @@
             --md-surface-variant: #e8e2d4; --md-on-surface-variant: #4a4739;
             --md-surface-container-low: #fbf3e8; --md-surface-container: #f6efe4;
             --md-surface-container-high: #f0e9de; --md-surface-container-highest: #e8e1d5;
-            --md-outline: #7b7768; --md-body-bg: #f6efe4;
+            --md-outline: #7b7768; --md-outline-variant: #cdc6b8;
+            --md-body-bg: #f6efe4;
         }
         .dark[data-theme="amber"] {
             --md-primary: #eec148; --md-on-primary: #3f2d00;
             --md-primary-container: #5a4300; --md-on-primary-container: #ffdf9e;
             --md-secondary-container: #4e4632; --md-on-secondary-container: #eaddb6;
-            --md-surface: #1e1b13; --md-on-surface: #e8e2d9;
+            --md-surface: #16130b; --md-on-surface: #e9e2d4;
             --md-surface-variant: #4a4739; --md-on-surface-variant: #cdc6b8;
-            --md-surface-container-low: #232018; --md-surface-container: #28251c;
-            --md-surface-container-high: #333026; --md-surface-container-highest: #3e3b31;
-            --md-outline: #969083; --md-body-bg: #1e1b13;
+            --md-surface-container-low: #1e1b13; --md-surface-container: #221f17;
+            --md-surface-container-high: #2d2a21; --md-surface-container-highest: #38342b;
+            --md-outline: #969083; --md-outline-variant: #4a4739;
+            --md-body-bg: #16130b;
         }
 
         [data-theme="cyan"] {
@@ -215,43 +231,23 @@
             --md-surface-variant: #dae4e6; --md-on-surface-variant: #3f484a;
             --md-surface-container-low: #f2f7f8; --md-surface-container: #eff4f5;
             --md-surface-container-high: #e9eff0; --md-surface-container-highest: #dfe6e7;
-            --md-outline: #6f797a; --md-body-bg: #eff4f5;
+            --md-outline: #6f797a; --md-outline-variant: #bfc8ca;
+            --md-body-bg: #eff4f5;
         }
         .dark[data-theme="cyan"] {
             --md-primary: #4fd8eb; --md-on-primary: #00363d;
             --md-primary-container: #004f58; --md-on-primary-container: #97f0ff;
             --md-secondary-container: #334b4f; --md-on-secondary-container: #cbe6eb;
-            --md-surface: #191c1d; --md-on-surface: #e1e3e4;
+            --md-surface: #101415; --md-on-surface: #e0e3e4;
             --md-surface-variant: #3f484a; --md-on-surface-variant: #bfc8ca;
-            --md-surface-container-low: #1b1e1f; --md-surface-container: #1d2021;
-            --md-surface-container-high: #272a2b; --md-surface-container-highest: #323536;
-            --md-outline: #899294; --md-body-bg: #191c1d;
-        }
-
-        /* Liquid Crystal Theme (High-Contrast Calm Mist & Midnight Slate) */
-        [data-theme="liquid-crystal"] {
-            --md-primary: #1d4ed8; --md-on-primary: #ffffff;
-            --md-primary-container: #dbeafe; --md-on-primary-container: #0f172a;
-            --md-secondary-container: #dce7f5; --md-on-secondary-container: #1e293b;
-            --md-surface: #f4f7fb; --md-on-surface: #0f172a;
-            --md-surface-variant: #d9e3f0; --md-on-surface-variant: #334155;
-            --md-surface-container-low: #eef3f9; --md-surface-container: #e8eff7;
-            --md-surface-container-high: #dde7f3; --md-surface-container-highest: #d0deee;
-            --md-outline: #64748b; --md-body-bg: #e5ecf4;
-        }
-        .dark[data-theme="liquid-crystal"] {
-            --md-primary: #93c5fd; --md-on-primary: #0b192c;
-            --md-primary-container: #1e3a5f; --md-on-primary-container: #e0f2fe;
-            --md-secondary-container: #1c293c; --md-on-secondary-container: #cbd5e1;
-            --md-surface: #0e1420; --md-on-surface: #f1f5f9;
-            --md-surface-variant: #253349; --md-on-surface-variant: #94a3b8;
-            --md-surface-container-low: #101725; --md-surface-container: #131c2c;
-            --md-surface-container-high: #1a2538; --md-surface-container-highest: #223047;
-            --md-outline: #64748b; --md-body-bg: #0a0e16;
+            --md-surface-container-low: #181c1d; --md-surface-container: #1c2021;
+            --md-surface-container-high: #262a2b; --md-surface-container-highest: #313536;
+            --md-outline: #899294; --md-outline-variant: #3f484a;
+            --md-body-bg: #101415;
         }
 
         /* =========================================================
-           2. BASE, VIEW TRANSITIONS & AMBIENT BACKGROUNDS
+           2. PURE MATERIAL 3 SURFACES & ELEVATION
            ========================================================= */
         ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
         ::view-transition-old(root) { z-index: 1; }
@@ -260,217 +256,47 @@
         body {
             -webkit-tap-highlight-color: transparent;
             overscroll-behavior-y: none;
+            transition: background-color 0.24s ease, color 0.24s ease;
         }
 
-        * {
-            transition: background-color 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        border-color 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        color 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        fill 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
+        :root { --shadow-op-1: 0.12; --shadow-op-2: 0.08; }
+        .dark { --shadow-op-1: 0.42; --shadow-op-2: 0.28; }
+        .shadow-m3-1 { box-shadow: 0 1px 2px rgba(0, 0, 0, var(--shadow-op-1)), 0 1px 3px 1px rgba(0, 0, 0, var(--shadow-op-2)); }
+        .shadow-m3-2 { box-shadow: 0 2px 6px 2px rgba(0, 0, 0, var(--shadow-op-2)), 0 1px 2px rgba(0, 0, 0, var(--shadow-op-1)); }
+        .shadow-m3-3 { box-shadow: 0 4px 8px 3px rgba(0, 0, 0, var(--shadow-op-2)), 0 1px 3px rgba(0, 0, 0, var(--shadow-op-1)); }
 
-        :root { --shadow-op-1: 0.14; --shadow-op-2: 0.08; }
-        .dark { --shadow-op-1: 0.45; --shadow-op-2: 0.28; }
-        .shadow-m3-1 { box-shadow: 0 1px 3px rgba(0, 0, 0, var(--shadow-op-1)), 0 1px 2px rgba(0, 0, 0, var(--shadow-op-2)); }
-        .shadow-m3-2 { box-shadow: 0 4px 12px rgba(0, 0, 0, var(--shadow-op-1)), 0 2px 4px rgba(0, 0, 0, var(--shadow-op-2)); }
-        .shadow-m3-3 { box-shadow: 0 12px 28px rgba(0, 0, 0, var(--shadow-op-1)), 0 4px 8px rgba(0, 0, 0, var(--shadow-op-2)); }
-
-        /* Ambient Background Switcher Layers (Always pointer-events: none) */
-        .bg-mode-layer { display: none; pointer-events: none; }
-        html[data-bg="blobs"] #bg-blobs { display: block; }
-        html[data-bg="dots"] #bg-dots { display: block; }
-        html[data-bg="aurora"] #bg-aurora { display: block; }
-
-        /* Automatically tone down background brightness in Liquid mode for crisp readability */
-        html[data-surface="liquid"] #bg-blobs,
-        html[data-surface="liquid"] #bg-aurora {
-            opacity: 0.42;
+        .m3-card {
+            background-color: var(--md-surface-container-low);
+            border: 1px solid var(--md-outline-variant);
+            transition: transform 280ms cubic-bezier(0.05, 0.7, 0.1, 1),
+                        box-shadow 280ms cubic-bezier(0.05, 0.7, 0.1, 1),
+                        border-color 240ms ease,
+                        background-color 240ms ease;
         }
-
-        @keyframes blobFloat {
-            0% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(28px, -36px) scale(1.05); }
-            66% { transform: translate(-20px, 20px) scale(0.95); }
-            100% { transform: translate(0, 0) scale(1); }
+        .m3-card-interactive:hover {
+            transform: translateY(-2px);
+            border-color: color-mix(in srgb, var(--md-primary) 42%, var(--md-outline-variant));
+            box-shadow: 0 4px 12px 2px rgba(0, 0, 0, var(--shadow-op-2)), 0 2px 4px rgba(0, 0, 0, var(--shadow-op-1));
         }
-        .animate-blob { animation: blobFloat 15s infinite alternate ease-in-out; will-change: transform; }
-        .delay-2s { animation-delay: 2s; }
-        .delay-4s { animation-delay: 4s; }
-
-        #bg-dots {
-            background-image: radial-gradient(color-mix(in srgb, var(--md-primary) 26%, transparent) 1.5px, transparent 1.5px);
-            background-size: 24px 24px;
-            opacity: 0.55;
-        }
-
-        @keyframes auroraDrift {
-            0% { transform: translate(-8%, -6%) rotate(-6deg) scale(1); }
-            50% { transform: translate(8%, 6%) rotate(5deg) scale(1.1); }
-            100% { transform: translate(-5%, 4%) rotate(-3deg) scale(1.02); }
-        }
-        .aurora-ribbon {
-            position: absolute;
-            inset: -25%;
-            filter: blur(72px);
-            will-change: transform;
-            animation: auroraDrift 18s ease-in-out infinite alternate;
-            pointer-events: none;
-        }
-
-        /* =========================================================
-           3. SURFACE MODES: SOLID | FROSTED (Milchglas) | LIQUID
-           ========================================================= */
-        /* SOLID */
-        html[data-surface="solid"] .glass-card {
-            background-color: var(--md-surface);
-            border: 1px solid color-mix(in srgb, var(--md-outline) 22%, transparent);
-        }
-        html[data-surface="solid"] .glass-button {
+        .m3-tile {
             background-color: var(--md-surface-container-high);
-            border: 1px solid color-mix(in srgb, var(--md-outline) 14%, transparent);
+            border: 1px solid color-mix(in srgb, var(--md-outline-variant) 65%, transparent);
+            transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+                        background-color 220ms ease,
+                        border-color 220ms ease,
+                        box-shadow 220ms ease;
         }
-        html[data-surface="solid"] .glass-floating {
+        .m3-tile:hover {
+            border-color: color-mix(in srgb, var(--md-primary) 45%, var(--md-outline-variant));
+        }
+        .m3-floating {
             background-color: var(--md-surface-container-highest);
-            border: 1px solid color-mix(in srgb, var(--md-outline) 22%, transparent);
-        }
-
-        /* FROSTED (Milchglas) */
-        html[data-surface="frosted"] .glass-card {
-            background-color: color-mix(in srgb, var(--md-surface) 50%, transparent);
-            backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%);
-            border: 1px solid color-mix(in srgb, var(--md-on-surface) 10%, transparent);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.4);
-        }
-        html[data-surface="frosted"].dark .glass-card {
-            background-color: color-mix(in srgb, var(--md-surface-container) 42%, transparent);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.08);
-        }
-        html[data-surface="frosted"] .glass-button {
-            background-color: color-mix(in srgb, var(--md-surface-container-high) 48%, transparent);
-            backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
-            border: 1px solid color-mix(in srgb, var(--md-on-surface) 8%, transparent);
-        }
-        html[data-surface="frosted"].dark .glass-button {
-            background-color: color-mix(in srgb, var(--md-surface-container-highest) 34%, transparent);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        html[data-surface="frosted"] .glass-floating {
-            background-color: color-mix(in srgb, var(--md-surface-container-high) 64%, transparent);
-            backdrop-filter: blur(24px) saturate(185%); -webkit-backdrop-filter: blur(24px) saturate(185%);
-            border: 1px solid color-mix(in srgb, var(--md-on-surface) 14%, transparent);
-        }
-        html[data-surface="frosted"].dark .glass-floating {
-            background-color: color-mix(in srgb, var(--md-surface-container-highest) 56%, transparent);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        /* REFINED LIQUID GLASS (Smoked-Crystal Dark & Calm Light) */
-        html[data-surface="liquid"] .glass-card {
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.70) 0%, color-mix(in srgb, var(--md-surface) 60%, transparent) 100%);
-            backdrop-filter: blur(36px) saturate(165%); -webkit-backdrop-filter: blur(36px) saturate(165%);
-            border: 1px solid rgba(15, 23, 42, 0.09);
-            border-top-color: rgba(255, 255, 255, 0.82);
-            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.70), inset 0 -1px 0 rgba(15, 23, 42, 0.05);
-        }
-        html[data-surface="liquid"].dark .glass-card {
-            background: linear-gradient(155deg, color-mix(in srgb, var(--md-surface-container) 76%, rgba(255, 255, 255, 0.03)) 0%, color-mix(in srgb, var(--md-surface) 68%, transparent) 100%);
-            backdrop-filter: blur(38px) saturate(160%); -webkit-backdrop-filter: blur(38px) saturate(160%);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-top-color: rgba(255, 255, 255, 0.22);
-            box-shadow: 0 22px 52px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.36);
-        }
-        /* Subtle top meniscus highlight */
-        html[data-surface="liquid"] .glass-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            pointer-events: none;
-            z-index: 0;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, transparent 34%);
-        }
-        html[data-surface="liquid"].dark .glass-card::after {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 34%);
-        }
-
-        html[data-surface="liquid"] .glass-button {
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.64) 0%, color-mix(in srgb, var(--md-surface-container-high) 54%, transparent) 100%);
-            backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
-            border: 1px solid rgba(15, 23, 42, 0.09);
-            border-top-color: rgba(255, 255, 255, 0.78);
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.62);
-        }
-        html[data-surface="liquid"].dark .glass-button {
-            background: linear-gradient(160deg, color-mix(in srgb, var(--md-surface-container-highest) 66%, rgba(255, 255, 255, 0.03)) 0%, color-mix(in srgb, var(--md-surface-container) 60%, transparent) 100%);
-            backdrop-filter: blur(26px) saturate(155%); -webkit-backdrop-filter: blur(26px) saturate(155%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-top-color: rgba(255, 255, 255, 0.22);
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        }
-
-        html[data-surface="liquid"] .glass-floating {
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, color-mix(in srgb, var(--md-surface-container-high) 72%, transparent) 100%);
-            backdrop-filter: blur(32px) saturate(170%); -webkit-backdrop-filter: blur(32px) saturate(170%);
-            border: 1px solid rgba(15, 23, 42, 0.09);
-            border-top-color: rgba(255, 255, 255, 0.88);
-            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-        }
-        html[data-surface="liquid"].dark .glass-floating {
-            background: linear-gradient(155deg, color-mix(in srgb, var(--md-surface-container-highest) 82%, rgba(255, 255, 255, 0.04)) 0%, color-mix(in srgb, var(--md-surface-container) 80%, transparent) 100%);
-            backdrop-filter: blur(34px) saturate(165%); -webkit-backdrop-filter: blur(34px) saturate(165%);
-            border: 1px solid rgba(255, 255, 255, 0.10);
-            border-top-color: rgba(255, 255, 255, 0.22);
-            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-        }
-
-        /* Pointer Specular Sheen & Brand-Tinted Icon Glows */
-        @media (hover: hover) {
-            html:not([data-surface="solid"]) .glass-sheen { position: relative; }
-            html:not([data-surface="solid"]) .glass-sheen::before {
-                content: "";
-                position: absolute;
-                inset: 0;
-                border-radius: inherit;
-                pointer-events: none;
-                z-index: 1;
-                opacity: 0;
-                transition: opacity 240ms ease;
-                background: radial-gradient(240px circle at var(--mouse-x, -120px) var(--mouse-y, -120px), rgba(255, 255, 255, 0.16), transparent 65%);
-            }
-            html[data-surface="liquid"] .glass-sheen::before {
-                background: radial-gradient(260px circle at var(--mouse-x, -120px) var(--mouse-y, -120px), rgba(255, 255, 255, 0.22), transparent 65%);
-            }
-            html[data-surface="frosted"].dark .glass-sheen::before {
-                background: radial-gradient(240px circle at var(--mouse-x, -120px) var(--mouse-y, -120px), rgba(255, 255, 255, 0.08), transparent 65%);
-            }
-            html[data-surface="liquid"].dark .glass-sheen::before {
-                background: radial-gradient(260px circle at var(--mouse-x, -120px) var(--mouse-y, -120px), rgba(255, 255, 255, 0.06), transparent 65%);
-            }
-            html:not([data-surface="solid"]) .glass-sheen:hover::before { opacity: 1; }
-
-            /* Brand-Tinted Icon Glow on Capsule Hover */
-            .link-card:hover .brand-icon-box {
-                box-shadow: 0 0 24px -2px color-mix(in srgb, var(--brand-color, var(--md-primary)) 72%, transparent) !important;
-                background-color: color-mix(in srgb, var(--brand-color, var(--md-primary)) 22%, transparent) !important;
-            }
+            border: 1px solid var(--md-outline-variant);
         }
 
         /* =========================================================
-           4. MICRO-ANIMATIONS (Aura, Wobbly Name, Ripple, Accordions)
+           3. MATERIAL 3 MOTION, MAGNETIC PULL, PARTICLES & RIPPLE
            ========================================================= */
-        @keyframes auraPulse { 0%, 100% { transform: scale(1); opacity: 0.42; } 50% { transform: scale(1.14); opacity: 0.68; } }
-        @keyframes liveAuraPulse { 0%, 100% { transform: scale(1); opacity: 0.55; } 50% { transform: scale(1.22); opacity: 0.9; } }
-        .avatar-aura {
-            background: radial-gradient(circle, var(--md-primary) 0%, transparent 70%);
-            animation: auraPulse 4s ease-in-out infinite;
-            pointer-events: none;
-        }
-        .avatar-aura.is-live {
-            background: radial-gradient(circle, #ef4444 0%, transparent 70%);
-            animation: liveAuraPulse 1.8s ease-in-out infinite;
-        }
-
         @keyframes letterWobble {
             0%   { transform: translateY(0) rotate(0deg) scale(1); }
             30%  { transform: translateY(-8px) rotate(-6deg) scale(1.12); color: var(--md-primary); }
@@ -488,11 +314,15 @@
             animation-delay: calc(var(--char-index, 0) * 42ms);
         }
 
-        /* Squishy Active Press */
-        .link-card:active { transform: scale(0.975); }
-        .press-btn:active { transform: scale(0.93); }
+        .press-btn {
+            transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+                        opacity 180ms ease,
+                        background-color 200ms ease,
+                        color 200ms ease;
+        }
+        .press-btn:active { transform: scale(0.94); }
+        .bento-tile:active { transform: scale(0.975) !important; }
 
-        /* Ripple */
         .ripple-surface { position: relative; overflow: hidden; transform: translateZ(0); }
         .ripple {
             position: absolute;
@@ -509,24 +339,62 @@
             100% { transform: scale(4); opacity: 0; }
         }
 
-        /* Entrance & Smooth Accordions */
-        .fade-in-up { opacity: 0; transform: translateY(16px); animation: fadeInUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(18px) scale(0.985);
+            animation: fadeInUp 0.48s cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
 
-        .expand-wrapper { height: 0; overflow: hidden; transition: height 360ms cubic-bezier(0.34, 1.56, 0.64, 1); will-change: height; }
-        .expand-inner { opacity: 0; transform: translateY(-6px) scale(0.98); transform-origin: top; transition: transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 260ms ease-out; }
-        .expand-wrapper.expanded .expand-inner { opacity: 1; transform: translateY(0) scale(1); }
+        /* Avatar Morph Confetti Particles */
+        @keyframes shapeParticleBurst {
+            0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot)); opacity: 0; }
+        }
+        .m3-particle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: var(--md-primary);
+            pointer-events: none;
+            z-index: 95;
+            animation: shapeParticleBurst 580ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* M3 Indeterminate Linear Progress Bar (YouTube Sync) */
+        @keyframes m3ProgressSlide {
+            0% { transform: translateX(-100%) scaleX(0.35); }
+            50% { transform: translateX(30%) scaleX(0.6); }
+            100% { transform: translateX(120%) scaleX(0.35); }
+        }
+        .m3-sync-bar {
+            animation: m3ProgressSlide 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .expand-wrapper { height: 0; overflow: hidden; transition: height 320ms cubic-bezier(0.2, 0, 0, 1); will-change: height; }
+        .expand-inner { opacity: 0; transform: translateY(-4px); transform-origin: top; transition: transform 300ms cubic-bezier(0.2, 0, 0, 1), opacity 220ms ease-out; }
+        .expand-wrapper.expanded .expand-inner { opacity: 1; transform: translateY(0); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
 
         /* =========================================================
-           5. ENHANCED SPOTLIGHT VIDEO PLAYER STYLES
+           4. SPOTLIGHT VIDEO PLAYER STYLES
            ========================================================= */
         .video-stage iframe {
             width: 100% !important;
             height: 100% !important;
             border: 0;
         }
-        .video-hud {
-            transition: opacity 260ms ease, transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        .video-hud, .video-top-hud {
+            transition: opacity 220ms ease, transform 240ms cubic-bezier(0.2, 0, 0, 1);
         }
         .video-stage.hud-hidden .video-hud {
             opacity: 0;
@@ -537,9 +405,6 @@
             opacity: 0;
             transform: translateY(-6px);
             pointer-events: none;
-        }
-        .video-top-hud {
-            transition: opacity 240ms ease, transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .video-scrubber {
             -webkit-appearance: none;
@@ -563,9 +428,8 @@
             background: #ffffff;
             border: 2px solid var(--md-primary);
             margin-top: -4px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.45);
-            transform: scale(0.85);
-            transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: scale(0.9);
+            transition: transform 160ms ease;
         }
         .video-scrubber:hover::-webkit-slider-thumb,
         .video-scrubber:active::-webkit-slider-thumb {
@@ -582,37 +446,51 @@
             border-radius: 50%;
             background: #ffffff;
             border: 2px solid var(--md-primary);
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.45);
         }
         @keyframes centerPop {
-            0% { transform: scale(0.72); opacity: 0.95; }
-            60% { transform: scale(1.08); opacity: 0.9; }
-            100% { transform: scale(1.25); opacity: 0; }
+            0% { transform: scale(0.76); opacity: 0.95; }
+            60% { transform: scale(1.06); opacity: 0.9; }
+            100% { transform: scale(1.2); opacity: 0; }
         }
         .center-feedback-pop {
-            animation: centerPop 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: centerPop 420ms cubic-bezier(0.2, 0, 0, 1) forwards;
         }
 
         /* =========================================================
-           6. DRAGGABLE SINGLE-VIEW CUSTOMIZATION FAB
+           5. DRAGGABLE MATERIAL 3 FAB
            ========================================================= */
         #fab-container {
             touch-action: none;
             position: fixed;
-            transition: width 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        height 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        border-radius 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        left 0.38s ease, right 0.38s ease, top 0.38s ease, bottom 0.38s ease,
-                        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: width 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        height 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        border-radius 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        background-color 0.24s ease,
+                        left 0.32s ease, right 0.32s ease, top 0.32s ease, bottom 0.32s ease;
         }
-        .fab-collapsed { width: 56px !important; height: 56px !important; border-radius: 28px !important; cursor: grab !important; }
-        .fab-collapsed:active { cursor: grabbing !important; }
-        .fab-expanded { width: 320px !important; height: 428px !important; max-height: 84vh !important; border-radius: 24px !important; cursor: default !important; }
+        .fab-collapsed {
+            width: 56px !important;
+            height: 56px !important;
+            border-radius: 16px !important;
+            background-color: var(--md-primary-container) !important;
+            color: var(--md-on-primary-container) !important;
+            border-color: transparent !important;
+            cursor: grab !important;
+        }
+        .fab-collapsed:hover { transform: scale(1.06); }
+        .fab-collapsed:active { cursor: grabbing !important; transform: scale(0.95); }
+        .fab-expanded {
+            width: 312px !important;
+            height: 292px !important;
+            max-height: 84vh !important;
+            border-radius: 28px !important;
+            cursor: default !important;
+        }
 
         @media (max-width: 639px) {
             #fab-container.fab-expanded {
                 left: 12px !important; right: 12px !important; bottom: 12px !important; top: auto !important;
-                width: calc(100vw - 24px) !important; height: 420px !important; max-height: 82vh !important;
+                width: calc(100vw - 24px) !important; height: 292px !important; max-height: 82vh !important;
                 border-radius: 28px !important;
             }
         }
@@ -626,7 +504,7 @@
     </style>
     <style id="custom-theme-style"></style>
 </head>
-<body class="text-md-onSurface bg-md-bodyBg min-h-screen flex flex-col justify-center items-center p-4 sm:p-8 relative selection:bg-md-primaryContainer selection:text-md-onPrimaryContainer overflow-x-hidden">
+<body class="text-md-onSurface bg-md-bodyBg min-h-screen w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10 relative selection:bg-md-primaryContainer selection:text-md-onPrimaryContainer overflow-x-hidden flex flex-col">
 
     <!-- Shared SVG Brand Gradients -->
     <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
@@ -646,125 +524,95 @@
         </defs>
     </svg>
 
-    <!-- Ambient Background Layers (All pointer-events: none) -->
-    <div id="bg-layer" class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <!-- Blobs -->
-        <div id="bg-blobs" class="bg-mode-layer absolute inset-0">
-            <div class="absolute -top-[10%] -left-[10%] w-[80vw] h-[80vw] opacity-70 dark:opacity-50 animate-blob" style="background: radial-gradient(circle, var(--md-primary-container) 0%, transparent 60%);"></div>
-            <div class="absolute top-[20%] -right-[15%] w-[70vw] h-[70vw] opacity-50 dark:opacity-40 animate-blob delay-2s" style="background: radial-gradient(circle, var(--md-primary) 0%, transparent 60%);"></div>
-            <div class="absolute -bottom-[20%] left-[10%] w-[90vw] h-[90vw] opacity-70 dark:opacity-50 animate-blob delay-4s" style="background: radial-gradient(circle, var(--md-secondary-container) 0%, transparent 60%);"></div>
-        </div>
-        <!-- Dots -->
-        <div id="bg-dots" class="bg-mode-layer absolute inset-0"></div>
-        <!-- Aurora -->
-        <div id="bg-aurora" class="bg-mode-layer absolute inset-0">
-            <div class="aurora-ribbon opacity-55 dark:opacity-45" style="background: radial-gradient(ellipse 65% 40% at 25% 30%, var(--md-primary) 0%, transparent 70%), radial-gradient(ellipse 60% 45% at 75% 70%, var(--md-primary-container) 0%, transparent 72%);"></div>
-        </div>
-    </div>
-
-    <!-- Top M3 Toast Notification -->
-    <div id="m3-toast" class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-24 opacity-0 pointer-events-none z-[85] glass-floating px-5 py-2.5 rounded-full shadow-m3-3 flex items-center gap-2.5 text-sm font-medium text-md-onSurface transition-all duration-300 ease-bouncy">
-        <i id="m3-toast-icon" class="ph-bold ph-check-circle text-md-primary text-lg"></i>
+    <!-- Top M3 Snackbar / Toast Notification -->
+    <div id="m3-toast" class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-24 opacity-0 pointer-events-none z-[85] bg-md-onSurface text-md-surface px-5 py-3 rounded-full shadow-m3-3 flex items-center gap-2.5 text-sm font-medium transition-all duration-300 ease-bouncy">
+        <i id="m3-toast-icon" class="ph-bold ph-check-circle text-md-primaryContainer text-lg"></i>
         <span id="m3-toast-text">Link kopiert!</span>
     </div>
 
-    <!-- Main Link-in-Bio Card -->
-    <main id="main-card" class="glass-card glass-sheen max-w-[440px] w-full mx-auto flex flex-col gap-7 relative z-10 p-6 sm:p-10 rounded-[3rem] my-auto transform-gpu">
-        <header id="profile-header" class="flex flex-col items-center text-center relative z-10 origin-top"></header>
+    <!-- Centered Wide Material 3 Bento Container -->
+    <div class="w-full max-w-[1160px] mx-auto flex-1 flex flex-col gap-5 lg:gap-6">
 
-        <div id="page-content" class="w-full relative block z-10">
-            <!-- Links Section (7 Separate Uniform Compact Horizontal Capsules) -->
-            <section id="links-container" class="flex flex-col gap-3 w-full relative z-20 pb-2"></section>
+        <!-- Hero Header Card -->
+        <header id="profile-header" class="m3-card rounded-[28px] p-5 sm:p-7 lg:px-9 lg:py-7 shadow-m3-1"></header>
 
-            <!-- Separated About Me Section -->
-            <section id="about-container" class="hidden flex-col gap-4 w-full relative z-20 pb-2">
-                <button id="about-back-btn" type="button" class="flex items-center gap-2 text-md-primary font-bold text-sm w-max hover:opacity-80 transition-opacity touch-manipulation mb-1">
+        <!-- Main Content Area -->
+        <main id="page-content" class="w-full flex-1 flex flex-col">
+            <!-- Bento Links Grid -->
+            <section id="links-container" class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 w-full"></section>
+
+            <!-- About Me View -->
+            <section id="about-container" class="hidden flex-col gap-5 w-full m3-card rounded-[28px] p-6 sm:p-8 lg:p-10 shadow-m3-1">
+                <button id="about-back-btn" type="button" class="flex items-center gap-2 text-md-primary font-bold text-sm w-max hover:opacity-80 transition-opacity touch-manipulation">
                     <i class="ph-bold ph-arrow-left text-lg"></i>
                     <span id="about-back-label">Zurück</span>
                 </button>
-                <div id="about-dynamic-content" class="flex flex-col gap-5 w-full"></div>
+                <div id="about-dynamic-content" class="flex flex-col gap-5 w-full max-w-3xl"></div>
             </section>
-        </div>
-    </main>
+        </main>
 
-    <!-- Draggable Single-View Customization FAB (No Addons Tab) -->
-    <div id="fab-container" class="glass-floating fixed top-6 right-6 z-50 flex items-center justify-center text-md-onSurface shadow-m3-2 fab-collapsed overflow-hidden touch-manipulation">
-        <!-- Collapsed Palette Icon -->
+        <!-- Minimal M3 Footer -->
+        <footer class="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 pb-2 text-xs text-md-onSurfaceVariant">
+            <span>© 2026 ir_Fabi</span>
+            <span id="footer-shortcuts" class="hidden sm:inline opacity-75">T: Theme • L: DE/EN • A: About • Q: QR</span>
+        </footer>
+    </div>
+
+    <!-- Draggable Material 3 Customization FAB -->
+    <div id="fab-container" class="m3-floating fixed bottom-6 right-6 z-50 flex items-center justify-center text-md-onSurface shadow-m3-3 fab-collapsed overflow-hidden touch-manipulation">
+        <!-- Collapsed M3 FAB Icon -->
         <div id="fab-icon-view" class="absolute inset-0 flex items-center justify-center opacity-100 transition-opacity duration-200 pointer-events-none">
-            <i class="ph-bold ph-palette text-2xl text-md-primary"></i>
+            <i class="ph-bold ph-palette text-2xl"></i>
         </div>
 
-        <!-- Expanded Single-View Customization Panel -->
-        <div id="fab-panel-view" class="absolute inset-0 p-5 opacity-0 transition-opacity duration-200 pointer-events-none flex flex-col gap-3">
+        <!-- Expanded Material 3 Theme Panel -->
+        <div id="fab-panel-view" class="absolute inset-0 p-5 opacity-0 transition-opacity duration-200 pointer-events-none flex flex-col gap-3.5">
             <div class="flex justify-between items-center pb-0.5 shrink-0">
-                <h3 id="fab-title" class="font-bold text-md-onSurface">Anpassung</h3>
+                <h3 id="fab-title" class="font-bold text-base text-md-onSurface">Anpassung</h3>
                 <button id="close-fab-btn" type="button" class="press-btn w-8 h-8 rounded-full flex items-center justify-center hover:bg-md-surfaceVariant transition-colors text-md-onSurfaceVariant" aria-label="Close">
                     <i class="ph-bold ph-x text-lg"></i>
                 </button>
             </div>
 
-            <div class="flex flex-col gap-3 overflow-y-auto no-scrollbar flex-1 pr-0.5">
+            <div class="flex flex-col gap-3.5 overflow-y-auto no-scrollbar flex-1">
                 <!-- Mode (Dark/Light) + Language (DE/EN) -->
                 <div class="flex items-center justify-between gap-2">
                     <span id="label-theme" class="text-xs font-medium text-md-onSurfaceVariant">Modus</span>
                     <div class="flex items-center gap-1.5">
-                        <button id="dark-mode-toggle" type="button" class="press-btn px-3 py-1.5 rounded-full flex items-center gap-1.5 bg-md-surface text-md-onSurface border border-black/15 dark:border-white/10 shadow-sm hover:bg-md-surfaceVariant text-xs font-medium">
+                        <button id="dark-mode-toggle" type="button" class="press-btn px-3 py-1.5 rounded-full flex items-center gap-1.5 bg-md-surfaceContainer text-md-onSurface border border-md-outlineVariant hover:bg-md-surfaceVariant text-xs font-medium transition-colors">
                             <i id="theme-icon" class="ph-bold ph-sun"></i>
                             <span id="theme-text">Hell</span>
                         </button>
-                        <button id="lang-toggle" type="button" class="press-btn px-2.5 py-1.5 rounded-full flex items-center gap-1 bg-md-surface text-md-onSurface border border-black/15 dark:border-white/10 shadow-sm hover:bg-md-surfaceVariant text-xs font-bold">
+                        <button id="lang-toggle" type="button" class="press-btn px-2.5 py-1.5 rounded-full flex items-center gap-1 bg-md-surfaceContainer text-md-onSurface border border-md-outlineVariant hover:bg-md-surfaceVariant text-xs font-bold transition-colors">
                             <i class="ph-bold ph-translate"></i>
                             <span id="lang-text">DE</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Surface 3-Way Segmented Control -->
-                <div class="flex flex-col gap-1">
-                    <span id="label-surface" class="text-xs font-medium text-md-onSurfaceVariant">Oberfläche</span>
-                    <div class="relative grid grid-cols-3 p-1 rounded-full bg-black/10 dark:bg-white/10">
-                        <div id="surface-seg-indicator" class="absolute top-1 bottom-1 left-1 w-[calc(33.333%-3px)] rounded-full bg-md-primary transition-transform duration-300 ease-bouncy"></div>
-                        <button type="button" data-surface-opt="solid" id="surface-btn-solid" class="relative z-10 py-1 text-[11px] font-bold transition-colors truncate px-1">Solid</button>
-                        <button type="button" data-surface-opt="frosted" id="surface-btn-frosted" class="relative z-10 py-1 text-[11px] font-bold transition-colors truncate px-1">Milchglas</button>
-                        <button type="button" data-surface-opt="liquid" id="surface-btn-liquid" class="relative z-10 py-1 text-[11px] font-bold transition-colors truncate px-1">Liquid</button>
-                    </div>
-                </div>
+                <div class="w-full h-px bg-md-outlineVariant"></div>
 
-                <!-- Background 3-Way Segmented Control -->
-                <div class="flex flex-col gap-1">
-                    <span id="label-bg" class="text-xs font-medium text-md-onSurfaceVariant">Hintergrund</span>
-                    <div class="relative grid grid-cols-3 p-1 rounded-full bg-black/10 dark:bg-white/10">
-                        <div id="bg-seg-indicator" class="absolute top-1 bottom-1 left-1 w-[calc(33.333%-3px)] rounded-full bg-md-primary transition-transform duration-300 ease-bouncy"></div>
-                        <button type="button" data-bg-opt="blobs" id="bg-btn-blobs" class="relative z-10 py-1 text-[11px] font-bold transition-colors truncate px-1">Blobs</button>
-                        <button type="button" data-bg-opt="dots" id="bg-btn-dots" class="relative z-10 py-1 text-[11px] font-bold transition-colors truncate px-1">Dots</button>
-                        <button type="button" data-bg-opt="aurora" id="bg-btn-aurora" class="relative z-10 py-1 text-[11px] font-bold transition-colors truncate px-1">Aurora</button>
-                    </div>
-                </div>
-
-                <div class="w-full h-px bg-black/10 dark:bg-white/10"></div>
-
-                <!-- 5x2 Color Theme Swatch Grid (8 M3 + Liquid Crystal + Custom Picker) -->
+                <!-- Material 3 Color Schemes (8 Presets + Custom Dynamic Picker) -->
                 <div>
-                    <span id="label-color" class="text-xs font-medium text-md-onSurfaceVariant mb-2 block">Farbschema</span>
+                    <span id="label-color" class="text-xs font-medium text-md-onSurfaceVariant mb-2.5 block">Farbschema</span>
                     <div class="grid grid-cols-5 gap-2.5 place-items-center">
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#6750a4] ring-offset-2 ring-offset-md-surfaceContainerHigh hover:scale-110 transition-all" data-target="lavender" aria-label="Lavender"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#0061a4] ring-offset-2 ring-offset-md-surfaceContainerHigh hover:scale-110 transition-all" data-target="blue" aria-label="Blue"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#386a20] ring-offset-2 ring-offset-md-surfaceContainerHigh hover:scale-110 transition-all" data-target="green" aria-label="Green"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#b3261e] ring-offset-2 ring-offset-md-surfaceContainerHigh hover:scale-110 transition-all" data-target="rose" aria-label="Rose"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#984816] ring-offset-2 ring-offset-md-surfaceContainerHigh hover:scale-110 transition-all" data-target="peach" aria-label="Peach"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#006b5b] ring-offset-2 ring-offset-md-surfaceContainerHigh hover:scale-110 transition-all" data-target="mint" aria-label="Mint"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#785900] ring-offset-2 ring-offset-md-surfaceContainerHigh hover:scale-110 transition-all" data-target="amber" aria-label="Amber"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#006874] ring-offset-2 ring-offset-md-surfaceContainerHigh hover:scale-110 transition-all" data-target="cyan" aria-label="Cyan"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full ring-offset-2 ring-offset-md-surfaceContainerHigh hover:scale-110 transition-all border border-white/40" style="background: linear-gradient(135deg, #e0f2fe 0%, #60a5fa 50%, #1e3a8a 100%);" data-target="liquid-crystal" title="Liquid Crystal" aria-label="Liquid Crystal"></button>
-                        <div id="custom-picker-wrap" class="relative w-8 h-8 rounded-full ring-offset-2 ring-offset-md-surfaceContainerHigh hover:scale-110 transition-all flex items-center justify-center overflow-hidden border-2 border-black/30 dark:border-white/20 bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-500">
-                            <input type="color" id="custom-color-picker" value="#a855f7" aria-label="Custom color">
-                            <i class="ph-bold ph-plus absolute text-white pointer-events-none drop-shadow-md"></i>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#6750a4] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="lavender" aria-label="Lavender"></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#0061a4] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="blue" aria-label="Blue"></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#386a20] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="green" aria-label="Green"></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#b3261e] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="rose" aria-label="Rose"></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#984816] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="peach" aria-label="Peach"></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#006b5b] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="mint" aria-label="Mint"></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#785900] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="amber" aria-label="Amber"></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#006874] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="cyan" aria-label="Cyan"></button>
+                        <div id="custom-picker-wrap" class="relative w-8 h-8 rounded-full ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all flex items-center justify-center overflow-hidden border-2 border-md-outline bg-md-primaryContainer">
+                            <input type="color" id="custom-color-picker" value="#6750a4" aria-label="Custom color">
+                            <i class="ph-bold ph-eyedropper absolute text-md-onPrimaryContainer text-sm pointer-events-none"></i>
                         </div>
                     </div>
                 </div>
 
                 <!-- Share Theme URL Button -->
-                <button id="share-theme-btn" type="button" class="press-btn mt-0.5 w-full py-2 px-3 rounded-xl bg-md-primaryContainer/75 hover:bg-md-primaryContainer text-md-onPrimaryContainer text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+                <button id="share-theme-btn" type="button" class="press-btn mt-auto w-full py-2.5 px-3 rounded-full bg-md-primaryContainer hover:opacity-90 text-md-onPrimaryContainer text-xs font-bold flex items-center justify-center gap-1.5 transition-opacity">
                     <i class="ph-bold ph-share-fat text-sm"></i>
                     <span id="share-theme-label">Design teilen</span>
                 </button>
@@ -772,30 +620,25 @@
         </div>
     </div>
 
-    <!-- Bottom Quick-Jump Pill -->
-    <div class="fixed bottom-6 left-0 w-full flex justify-center pointer-events-none z-40 px-4">
-        <div id="bottom-pill" class="glass-floating flex items-center justify-center p-1.5 rounded-full shadow-m3-2 transition-all duration-500 ease-bouncy transform translate-y-24 opacity-0 scale-95 pointer-events-auto"></div>
-    </div>
-
-    <!-- Scannable QR Code Modal -->
-    <div id="qr-modal-backdrop" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-black/45 backdrop-blur-sm opacity-0 transition-opacity duration-200">
-        <div id="qr-modal-card" class="glass-floating glass-sheen w-full max-w-[340px] rounded-[2rem] p-6 flex flex-col items-center gap-4 shadow-m3-3 transform scale-95 transition-transform duration-200 ease-bouncy">
+    <!-- Scannable QR Code Material 3 Dialog -->
+    <div id="qr-modal-backdrop" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-black/50 opacity-0 transition-opacity duration-200">
+        <div id="qr-modal-card" class="m3-floating w-full max-w-[340px] rounded-[28px] p-6 flex flex-col items-center gap-4 shadow-m3-3 transform scale-95 transition-transform duration-200 ease-bouncy">
             <div class="w-full flex items-center justify-between">
                 <h3 id="qr-modal-title" class="font-display text-xl tracking-wide text-md-onSurface">QR-Code teilen</h3>
-                <button id="qr-close-btn" type="button" class="press-btn w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/10 dark:hover:bg-white/10 text-md-onSurfaceVariant" aria-label="Close QR">
+                <button id="qr-close-btn" type="button" class="press-btn w-8 h-8 rounded-full flex items-center justify-center hover:bg-md-surfaceVariant text-md-onSurfaceVariant" aria-label="Close QR">
                     <i class="ph-bold ph-x text-lg"></i>
                 </button>
             </div>
-            <div id="qr-code-box" class="w-52 h-52 rounded-2xl bg-white p-3 shadow-inner flex items-center justify-center overflow-hidden">
+            <div id="qr-code-box" class="w-52 h-52 rounded-2xl bg-white p-3 border border-md-outlineVariant flex items-center justify-center overflow-hidden">
                 <img id="qr-code-img" alt="QR Code" class="w-full h-full object-contain rounded-lg">
             </div>
-            <p id="qr-url-label" class="text-xs text-md-onSurfaceVariant truncate max-w-full opacity-80"></p>
+            <p id="qr-url-label" class="text-xs text-md-onSurfaceVariant truncate max-w-full"></p>
             <div class="w-full grid grid-cols-2 gap-2.5">
-                <button id="qr-copy-btn" type="button" class="press-btn py-2.5 px-3 rounded-xl bg-md-primary text-md-onPrimary text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity">
+                <button id="qr-copy-btn" type="button" class="press-btn py-2.5 px-3 rounded-full bg-md-primary text-md-onPrimary text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity">
                     <i class="ph-bold ph-copy text-sm"></i>
                     <span id="qr-copy-text">Link kopieren</span>
                 </button>
-                <button id="qr-share-btn" type="button" class="press-btn py-2.5 px-3 rounded-xl bg-md-primaryContainer text-md-onPrimaryContainer text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity">
+                <button id="qr-share-btn" type="button" class="press-btn py-2.5 px-3 rounded-full bg-md-primaryContainer text-md-onPrimaryContainer text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity">
                     <i class="ph-bold ph-share-network text-sm"></i>
                     <span id="qr-share-text">Teilen</span>
                 </button>
@@ -803,22 +646,21 @@
         </div>
     </div>
 
-    <!-- Cinema / Theater Mode Video Lightbox Modal -->
-    <div id="cinema-modal-backdrop" class="fixed inset-0 z-[80] hidden items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-md opacity-0 transition-opacity duration-250">
-        <div id="cinema-modal-card" class="glass-floating w-full max-w-[820px] rounded-[2rem] p-4 sm:p-5 flex flex-col gap-3.5 shadow-m3-3 transform scale-95 transition-transform duration-250 ease-bouncy relative overflow-hidden">
-            <div id="cinema-ambient-glow" class="absolute -inset-8 opacity-35 blur-3xl pointer-events-none bg-cover bg-center -z-10"></div>
+    <!-- Cinema / Theater Mode Material 3 Dialog -->
+    <div id="cinema-modal-backdrop" class="fixed inset-0 z-[80] hidden items-center justify-center p-3 sm:p-6 bg-black/65 opacity-0 transition-opacity duration-200">
+        <div id="cinema-modal-card" class="m3-floating w-full max-w-[960px] rounded-[28px] p-4 sm:p-6 flex flex-col gap-3.5 shadow-m3-3 transform scale-95 transition-transform duration-200 ease-bouncy relative overflow-hidden">
             <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-7 h-7 rounded-full bg-red-500/15 text-red-500 flex items-center justify-center shrink-0">
+                    <span class="w-8 h-8 rounded-full bg-md-primaryContainer text-md-onPrimaryContainer flex items-center justify-center shrink-0">
                         <i class="ph-fill ph-youtube-logo text-base"></i>
                     </span>
                     <h3 id="cinema-modal-title" class="font-bold text-sm sm:text-base text-md-onSurface truncate">Spotlight</h3>
                 </div>
-                <button id="cinema-close-btn" type="button" class="press-btn w-8 h-8 rounded-full flex items-center justify-center bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-md-onSurface shrink-0" aria-label="Close Cinema">
+                <button id="cinema-close-btn" type="button" class="press-btn w-8 h-8 rounded-full flex items-center justify-center bg-md-surfaceContainer hover:bg-md-surfaceVariant text-md-onSurface shrink-0" aria-label="Close Cinema">
                     <i class="ph-bold ph-x text-lg"></i>
                 </button>
             </div>
-            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/15 shadow-m3-2">
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-md-outlineVariant">
                 <iframe
                     id="cinema-iframe"
                     class="w-full h-full border-0"
@@ -829,13 +671,13 @@
                 ></iframe>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <span id="cinema-hint-text" class="text-xs text-md-onSurfaceVariant opacity-80">Theater-Modus • ESC zum Schließen</span>
+                <span id="cinema-hint-text" class="text-xs text-md-onSurfaceVariant">Theater-Modus • ESC zum Schließen</span>
                 <div class="flex items-center gap-2 ml-auto">
-                    <button id="cinema-copy-btn" type="button" class="press-btn px-3.5 py-2 rounded-xl bg-black/10 dark:bg-white/10 hover:bg-black/15 dark:hover:bg-white/15 text-md-onSurface text-xs font-bold flex items-center gap-1.5">
+                    <button id="cinema-copy-btn" type="button" class="press-btn px-3.5 py-2 rounded-full bg-md-secondaryContainer text-md-onSecondaryContainer hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
                         <i class="ph-bold ph-link text-sm"></i>
                         <span id="cinema-copy-label">Link</span>
                     </button>
-                    <a id="cinema-yt-link" href="#" target="_blank" rel="noopener" class="press-btn px-4 py-2 rounded-xl bg-md-primary text-md-onPrimary text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition-opacity">
+                    <a id="cinema-yt-link" href="#" target="_blank" rel="noopener" class="press-btn px-4 py-2 rounded-full bg-md-primary text-md-onPrimary text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition-opacity">
                         <i class="ph-bold ph-youtube-logo text-sm"></i>
                         <span id="cinema-yt-label">Auf YouTube öffnen</span>
                     </a>
@@ -851,32 +693,25 @@
             /* =========================================================
                1. CONSTANTS, TRANSLATIONS & CONFIG
                ========================================================= */
-            const STORAGE_KEY = 'ir_fabi_links_prefs_v6';
-            const ALLOWED_THEMES = ['lavender', 'blue', 'green', 'rose', 'peach', 'mint', 'amber', 'cyan', 'liquid-crystal', 'custom'];
-            const ALLOWED_SURFACES = ['solid', 'frosted', 'liquid'];
-            const ALLOWED_BGS = ['blobs', 'dots', 'aurora'];
+            const STORAGE_KEY = 'ir_fabi_links_prefs_m3_v2';
+            const YT_CACHE_KEY = 'ir_fabi_yt_latest_v1';
+            const YT_CACHE_TTL = 15 * 60 * 1000; // 15 minutes
+            const ALLOWED_THEMES = ['lavender', 'blue', 'green', 'rose', 'peach', 'mint', 'amber', 'cyan', 'custom'];
             const ALLOWED_LANGS = ['de', 'en'];
 
             const I18N = {
                 de: {
-                    linksTab: 'Links',
+                    greeting: 'Hi! Ich bin',
+                    linksTab: 'Übersicht',
                     aboutTab: 'Über mich',
                     share: 'Teilen',
                     bio: 'Hier ist ein Link zu jeglicher Form von geistigem Durchfall, den ich so ins Internet schieße 🦄',
                     back: 'Zurück',
                     customization: 'Anpassung',
                     theme: 'Modus',
-                    surface: 'Oberfläche',
-                    bgStyle: 'Hintergrund',
                     colorTheme: 'Farbschema',
                     lightMode: 'Hell',
                     darkMode: 'Dunkel',
-                    solid: 'Solid',
-                    frosted: 'Milchglas',
-                    liquid: 'Liquid',
-                    bgBlobs: 'Blobs',
-                    bgDots: 'Dots',
-                    bgAurora: 'Aurora',
                     shareTheme: 'Design teilen',
                     themeCopied: 'Design-Link kopiert!',
                     copiedToast: 'Link kopiert!',
@@ -884,12 +719,11 @@
                     qrTitle: 'QR-Code teilen',
                     qrCopy: 'Link kopieren',
                     qrShare: 'Teilen',
-                    spotlightTitle: 'Spotlight',
-                    spotlightSub: 'Aktuelles Highlight & Video',
-                    spotlightBadge: 'NEU',
+                    spotlightKicker: 'NEUESTES VIDEO AUF YOUTUBE',
+                    spotlightSyncing: 'SUCHE NEUESTES VIDEO...',
+                    spotlightBadge: 'AUTO-SYNC',
                     spotlightPreviewBadge: 'VORSCHAU',
                     spotlightPlayingBadge: 'LÄUFT',
-                    spotlightTapSound: 'Ton an',
                     spotlightPlay: 'Abspielen',
                     spotlightPause: 'Pause',
                     spotlightMute: 'Stummschalten',
@@ -899,10 +733,20 @@
                     spotlightCopyLink: 'Link',
                     spotlightOpenHint: 'Auf YouTube ansehen',
                     spotlightHeadline: 'Neuestes Video auf YouTube',
-                    spotlightDesc: 'Direkt hier abspielen, spulen oder im Theater-Modus ansehen.',
+                    spotlightDesc: 'Klicke auf das Video zum Abspielen oder öffne es im Theater-Modus.',
                     spotlightCta: 'Auf YouTube ansehen',
+                    twitchKicker: 'LIVESTREAM',
+                    twitchOfflineBadge: 'OFFLINE',
+                    twitchOfflineDesc: 'Schau auf Twitch vorbei für Gaming, Speedruns & Chaos im Chat.',
+                    twitchCta: 'Zu Twitch',
                     nowStreaming: 'JETZT LIVE',
                     watchLive: 'Jetzt live ansehen',
+                    discordKicker: 'COMMUNITY-SERVER',
+                    discordDesc: 'Tritt Fabis Keller bei für Updates, Community-Events & Talk.',
+                    discordCta: 'Server beitreten',
+                    socialsKicker: 'NICHTS MEHR VERPASSEN',
+                    socialsTitle: 'Alle Kanäle & Socials',
+                    socialsSub: 'Videos, Clips, Updates und alles weitere findest du hier:',
                     about: {
                         title: 'Über mich',
                         description: [
@@ -918,24 +762,17 @@
                     }
                 },
                 en: {
-                    linksTab: 'Links',
+                    greeting: "Hi! I'm",
+                    linksTab: 'Overview',
                     aboutTab: 'About',
                     share: 'Share',
                     bio: 'Here is a link to every single form of brainrot I shoot onto the internet 🦄',
                     back: 'Back',
                     customization: 'Customization',
                     theme: 'Theme',
-                    surface: 'Surface',
-                    bgStyle: 'Background',
                     colorTheme: 'Color Theme',
                     lightMode: 'Light',
                     darkMode: 'Dark',
-                    solid: 'Solid',
-                    frosted: 'Frosted',
-                    liquid: 'Liquid',
-                    bgBlobs: 'Blobs',
-                    bgDots: 'Dots',
-                    bgAurora: 'Aurora',
                     shareTheme: 'Share Theme',
                     themeCopied: 'Theme URL copied!',
                     copiedToast: 'Link copied!',
@@ -943,12 +780,11 @@
                     qrTitle: 'Share QR Code',
                     qrCopy: 'Copy Link',
                     qrShare: 'Share',
-                    spotlightTitle: 'Spotlight',
-                    spotlightSub: 'Latest Highlight & Project',
-                    spotlightBadge: 'NEW',
+                    spotlightKicker: 'LATEST VIDEO ON YOUTUBE',
+                    spotlightSyncing: 'FETCHING LATEST VIDEO...',
+                    spotlightBadge: 'AUTO-SYNC',
                     spotlightPreviewBadge: 'PREVIEW',
                     spotlightPlayingBadge: 'PLAYING',
-                    spotlightTapSound: 'Sound On',
                     spotlightPlay: 'Play',
                     spotlightPause: 'Pause',
                     spotlightMute: 'Mute',
@@ -958,10 +794,20 @@
                     spotlightCopyLink: 'Link',
                     spotlightOpenHint: 'Watch on YouTube',
                     spotlightHeadline: 'Latest Video on YouTube',
-                    spotlightDesc: 'Watch right here, scrub the timeline, or expand into Theater Mode.',
+                    spotlightDesc: 'Click the video to play right here or expand into Theater Mode.',
                     spotlightCta: 'Watch on YouTube',
+                    twitchKicker: 'LIVESTREAM',
+                    twitchOfflineBadge: 'OFFLINE',
+                    twitchOfflineDesc: 'Drop by on Twitch for gaming, speedruns & chat chaos.',
+                    twitchCta: 'Go to Twitch',
                     nowStreaming: 'NOW STREAMING',
                     watchLive: 'Watch Live Now',
+                    discordKicker: 'COMMUNITY SERVER',
+                    discordDesc: 'Join Fabis Keller for updates, community events & hangouts.',
+                    discordCta: 'Join Server',
+                    socialsKicker: "DON'T MISS ANYTHING",
+                    socialsTitle: 'All Channels & Socials',
+                    socialsSub: 'Videos, clips, updates, and everything else right here:',
                     about: {
                         title: 'About me',
                         description: [
@@ -978,9 +824,8 @@
                 }
             };
 
-            /* Crisp Inline SVG Brand Logos */
             function getLogoSvg(id, sizeClass) {
-                const sz = sizeClass || 'w-[22px] h-[22px]';
+                const sz = sizeClass || 'w-[24px] h-[24px]';
                 switch (id) {
                     case 'spotlight':
                         return `<svg viewBox="0 0 24 24" class="${sz}" fill="none" aria-hidden="true"><path d="M12 2.2L14.65 8.55L21.4 9.25L16.3 13.75L17.85 20.4L12 16.9L6.15 20.4L7.7 13.75L2.6 9.25L9.35 8.55L12 2.2Z" fill="url(#spot-brand-grad)"/><circle cx="19.5" cy="4.8" r="1.4" fill="#FEF08A"/></svg>`;
@@ -1003,69 +848,35 @@
 
             const CONFIG = {
                 profile: { name: 'ir_Fabi', avatarUrl: './avatar.jpg' },
-                links: [
-                    {
-                        id: 'spotlight',
-                        name: 'Spotlight',
-                        subtitle: 'Aktuelles Highlight & Video',
-                        url: 'https://www.youtube.com/watch?v=TkKmwf9TWnY&list=PLX_6ZeSZ02bk',
-                        videoId: 'TkKmwf9TWnY',
-                        videoTitle: '',
-                        brandColor: '#f59e0b',
-                        isExpandable: true,
-                        isSpotlight: true
-                    },
-                    {
-                        id: 'youtube',
-                        name: 'YouTube',
-                        subtitle: '@ir_Fabi',
-                        url: 'https://youtube.com/@ir_Fabi',
-                        brandColor: '#ff0033',
-                        isExpandable: false
-                    },
-                    {
-                        id: 'twitch',
-                        name: 'Twitch',
-                        subtitle: 'ir_fabi',
-                        url: 'https://twitch.tv/ir_fabi',
-                        brandColor: '#9146ff',
-                        isLive: false,
-                        isExpandable: false,
-                        streamTitle: '',
-                        streamGame: ''
-                    },
-                    {
-                        id: 'instagram',
-                        name: 'Instagram',
-                        subtitle: '@ir_Fabi',
-                        url: 'https://instagram.com/ir_Fabi',
-                        brandColor: '#e1306c',
-                        isExpandable: false
-                    },
-                    {
-                        id: 'twitter',
-                        name: 'X / Twitter',
-                        subtitle: '@ir_Fabi_',
-                        url: 'https://twitter.com/ir_Fabi_',
-                        brandColor: '#1d9bf0',
-                        isExpandable: false
-                    },
-                    {
-                        id: 'tiktok',
-                        name: 'TikTok',
-                        subtitle: '@ir_Fabi',
-                        url: 'https://tiktok.com/@ir_Fabi',
-                        brandColor: '#00f2ea',
-                        isExpandable: false
-                    },
-                    {
-                        id: 'discord',
-                        name: 'DISCORD',
-                        subtitle: 'FABIS KELLER',
-                        url: 'https://discord.gg/wmv3uJexSD',
-                        brandColor: '#5865f2',
-                        isExpandable: false
-                    }
+                spotlight: {
+                    id: 'spotlight',
+                    channelHandle: 'ir_Fabi',
+                    channelId: '', // Optional: paste your UC... channel ID here for instant 1-step RSS sync
+                    url: 'https://www.youtube.com/watch?v=TkKmwf9TWnY',
+                    videoId: 'TkKmwf9TWnY',
+                    videoTitle: '',
+                    publishedAt: ''
+                },
+                twitch: {
+                    id: 'twitch',
+                    name: 'Twitch',
+                    handle: 'ir_fabi',
+                    url: 'https://twitch.tv/ir_fabi',
+                    isLive: false,
+                    streamTitle: '',
+                    streamGame: ''
+                },
+                discord: {
+                    id: 'discord',
+                    name: 'FABIS KELLER',
+                    handle: 'Discord',
+                    url: 'https://discord.gg/wmv3uJexSD'
+                },
+                socials: [
+                    { id: 'youtube', name: 'YouTube', subtitle: '@ir_Fabi', url: 'https://youtube.com/@ir_Fabi' },
+                    { id: 'instagram', name: 'Instagram', subtitle: '@ir_Fabi', url: 'https://instagram.com/ir_Fabi' },
+                    { id: 'twitter', name: 'X / Twitter', subtitle: '@ir_Fabi_', url: 'https://twitter.com/ir_Fabi_' },
+                    { id: 'tiktok', name: 'TikTok', subtitle: '@ir_Fabi', url: 'https://tiktok.com/@ir_Fabi' }
                 ]
             };
 
@@ -1080,24 +891,20 @@
             ];
 
             /* =========================================================
-               2. STATE & SAFE UTILITY HELPERS
+               2. STATE & UTILITY HELPERS
                ========================================================= */
             let currentLang = 'de';
-            let currentSurface = 'liquid';
-            let currentBg = 'blobs';
             let currentShapeIndex = 0;
-            let linkObserver = null;
-            let renderedLinks = [];
             let isInitialRender = true;
             let isAboutPageOpen = false;
             let isFabExpanded = false;
             let isQrOpen = false;
             let isCinemaOpen = false;
+            let isSyncingYouTube = false;
             let pageTransitionTimeout = null;
             let toastTimeout = null;
             let collapseFabFn = null;
 
-            /* Video Player Controller State */
             let ytApiPromise = null;
             let activeSpotlightController = null;
             let cinemaCurrentUrl = '';
@@ -1106,9 +913,7 @@
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
                     return raw ? (JSON.parse(raw) || {}) : {};
-                } catch (e) {
-                    return {};
-                }
+                } catch (e) { return {}; }
             }
 
             function savePrefs(partial) {
@@ -1154,10 +959,19 @@
                 const hrs = Math.floor(total / 3600);
                 const mins = Math.floor((total % 3600) / 60);
                 const secs = total % 60;
-                if (hrs > 0) {
-                    return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-                }
+                if (hrs > 0) return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
                 return `${mins}:${String(secs).padStart(2, '0')}`;
+            }
+
+            function formatPublishedDate(isoString) {
+                if (!isoString) return '';
+                try {
+                    const d = new Date(isoString);
+                    if (Number.isNaN(d.getTime())) return '';
+                    return d.toLocaleDateString(currentLang === 'de' ? 'de-DE' : 'en-US', {
+                        day: 'numeric', month: 'short', year: 'numeric'
+                    });
+                } catch (e) { return ''; }
             }
 
             function buildYouTubeUrlWithTime(baseUrl, seconds) {
@@ -1173,7 +987,7 @@
                 const icon = document.getElementById('m3-toast-icon');
                 if (!toast || !txt || !icon) return;
                 txt.textContent = message;
-                icon.className = `ph-bold ${iconClass || 'ph-check-circle'} text-md-primary text-lg`;
+                icon.className = `ph-bold ${iconClass || 'ph-check-circle'} text-md-primaryContainer text-lg`;
                 clearTimeout(toastTimeout);
                 toast.classList.remove('-translate-y-24', 'opacity-0');
                 toast.classList.add('translate-y-0', 'opacity-100');
@@ -1220,8 +1034,243 @@
                 });
             }
 
+            /* Subtle Magnetic Cursor Pull for Desktop Hover */
+            function attachMagneticBehaviour(el, strength) {
+                if (!el) return;
+                try {
+                    if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
+                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                } catch (e) { return; }
+
+                const pull = strength || 6;
+                el.addEventListener('mousemove', function (e) {
+                    const rect = el.getBoundingClientRect();
+                    const relX = (e.clientX - rect.left) / rect.width - 0.5;
+                    const relY = (e.clientY - rect.top) / rect.height - 0.5;
+                    el.style.transform = `translate3d(${(relX * pull).toFixed(2)}px, ${(relY * pull - 2).toFixed(2)}px, 0)`;
+                });
+                el.addEventListener('mouseleave', function () {
+                    el.style.transform = '';
+                });
+            }
+
+            /* M3 Shape-Particle Burst on Avatar Morph */
+            function spawnAvatarParticles(originEl) {
+                if (!originEl) return;
+                try {
+                    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                } catch (e) {}
+
+                const rect = originEl.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                const radii = ['50%', '2px', '50% 0 50% 50%'];
+
+                for (let i = 0; i < 8; i++) {
+                    const p = document.createElement('span');
+                    p.className = 'm3-particle';
+                    const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.4 - 0.2);
+                    const dist = 48 + Math.random() * 34;
+                    p.style.left = `${cx}px`;
+                    p.style.top = `${cy}px`;
+                    p.style.borderRadius = radii[i % radii.length];
+                    p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                    p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+                    p.style.setProperty('--rot', `${Math.round(Math.random() * 180 - 90)}deg`);
+                    document.body.appendChild(p);
+                    setTimeout(function () { p.remove(); }, 600);
+                }
+            }
+
             /* =========================================================
-               3. YOUTUBE IFRAME API LOADER & ENHANCED SPOTLIGHT PLAYER
+               3. AUTO-FETCH LATEST YOUTUBE VIDEO FROM @ir_Fabi
+               ========================================================= */
+            async function fetchTextWithTimeout(url, ms) {
+                const ctrl = new AbortController();
+                const timer = setTimeout(function () { ctrl.abort(); }, ms || 5500);
+                try {
+                    const res = await fetch(url, { signal: ctrl.signal });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return await res.text();
+                } finally {
+                    clearTimeout(timer);
+                }
+            }
+
+            async function resolveChannelId(handle) {
+                if (CONFIG.spotlight.channelId) return CONFIG.spotlight.channelId;
+
+                const channelUrl = `https://www.youtube.com/@${encodeURIComponent(handle)}`;
+                const proxies = [
+                    `https://api.allorigins.win/raw?url=${encodeURIComponent(channelUrl)}`,
+                    `https://corsproxy.io/?${encodeURIComponent(channelUrl)}`
+                ];
+
+                for (let i = 0; i < proxies.length; i++) {
+                    try {
+                        const html = await fetchTextWithTimeout(proxies[i], 5500);
+                        const match =
+                            html.match(/"channelId":"(UC[\w-]{22})"/) ||
+                            html.match(/"externalId":"(UC[\w-]{22})"/) ||
+                            html.match(/channel\/(UC[\w-]{22})/);
+                        if (match && match[1]) return match[1];
+                    } catch (e) {}
+                }
+                return '';
+            }
+
+            async function fetchLatestFromRss(channelId) {
+                const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`;
+
+                // Strategy 1: rss2json (fast JSON)
+                try {
+                    const raw = await fetchTextWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`, 5000);
+                    const data = JSON.parse(raw);
+                    if (data && data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+                        const item = data.items[0];
+                        const idMatch = (item.link || '').match(/[?&]v=([\w-]{11})/) || (item.guid || '').match(/yt:video:([\w-]{11})/);
+                        if (idMatch && idMatch[1]) {
+                            return {
+                                videoId: idMatch[1],
+                                title: item.title || '',
+                                publishedAt: item.pubDate || '',
+                                url: `https://www.youtube.com/watch?v=${idMatch[1]}`
+                            };
+                        }
+                    }
+                } catch (e) {}
+
+                // Strategy 2: Raw XML via CORS proxy
+                const xmlProxies = [
+                    `https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`,
+                    `https://corsproxy.io/?${encodeURIComponent(feedUrl)}`
+                ];
+                for (let i = 0; i < xmlProxies.length; i++) {
+                    try {
+                        const xmlText = await fetchTextWithTimeout(xmlProxies[i], 5500);
+                        const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+                        const entry = doc.querySelector('entry');
+                        if (!entry) continue;
+                        const vidEl = entry.getElementsByTagName('yt:videoId')[0] || entry.querySelector('videoId');
+                        const titleEl = entry.querySelector('title');
+                        const pubEl = entry.querySelector('published');
+                        const vid = vidEl && vidEl.textContent ? vidEl.textContent.trim() : '';
+                        if (vid && /^[\w-]{11}$/.test(vid)) {
+                            return {
+                                videoId: vid,
+                                title: titleEl ? titleEl.textContent.trim() : '',
+                                publishedAt: pubEl ? pubEl.textContent.trim() : '',
+                                url: `https://www.youtube.com/watch?v=${vid}`
+                            };
+                        }
+                    } catch (e) {}
+                }
+                return null;
+            }
+
+            function applySpotlightVideoData(videoData) {
+                if (!videoData || !videoData.videoId) return;
+                const changed = CONFIG.spotlight.videoId !== videoData.videoId || CONFIG.spotlight.videoTitle !== videoData.title;
+                CONFIG.spotlight.videoId = videoData.videoId;
+                CONFIG.spotlight.url = videoData.url || `https://www.youtube.com/watch?v=${videoData.videoId}`;
+                if (videoData.title) CONFIG.spotlight.videoTitle = videoData.title;
+                if (videoData.publishedAt) CONFIG.spotlight.publishedAt = videoData.publishedAt;
+
+                if (changed && !activeSpotlightController && !isAboutPageOpen) {
+                    const thumbEl = document.querySelector('#spotlight-card .video-thumb-img');
+                    const titleEl = document.querySelector('#spotlight-card .spotlight-headline');
+                    const dateEl = document.getElementById('spotlight-pub-date');
+                    const ctaEl = document.querySelector('#spotlight-card .spotlight-cta-link');
+                    const ytBtn = document.querySelector('#spotlight-card .vp-yt-btn');
+
+                    if (thumbEl) {
+                        const maxUrl = `https://i.ytimg.com/vi/${CONFIG.spotlight.videoId}/maxresdefault.jpg`;
+                        const hqUrl = `https://i.ytimg.com/vi/${CONFIG.spotlight.videoId}/hqdefault.jpg`;
+                        thumbEl.onload = function () { if (thumbEl.naturalWidth <= 120) thumbEl.src = hqUrl; };
+                        thumbEl.onerror = function () { thumbEl.onerror = null; thumbEl.src = hqUrl; };
+                        thumbEl.src = maxUrl;
+                    }
+                    if (titleEl && CONFIG.spotlight.videoTitle) titleEl.textContent = CONFIG.spotlight.videoTitle;
+                    if (dateEl) {
+                        const formatted = formatPublishedDate(CONFIG.spotlight.publishedAt);
+                        dateEl.textContent = formatted;
+                        dateEl.classList.toggle('hidden', !formatted);
+                    }
+                    if (ctaEl) ctaEl.href = CONFIG.spotlight.url;
+                    if (ytBtn) ytBtn.href = CONFIG.spotlight.url;
+                }
+            }
+
+            function setSyncVisualState(syncing) {
+                isSyncingYouTube = syncing;
+                const bar = document.getElementById('spotlight-sync-bar');
+                const kicker = document.getElementById('spotlight-kicker-text');
+                if (bar) bar.classList.toggle('opacity-0', !syncing);
+                if (kicker) {
+                    const t = I18N[currentLang];
+                    kicker.textContent = syncing ? t.spotlightSyncing : t.spotlightKicker;
+                }
+            }
+
+            async function syncLatestYouTubeVideo() {
+                // 1. Apply cached video immediately if fresh
+                try {
+                    const cachedRaw = localStorage.getItem(YT_CACHE_KEY);
+                    if (cachedRaw) {
+                        const cached = JSON.parse(cachedRaw);
+                        if (cached && cached.videoId) {
+                            if (cached.channelId && !CONFIG.spotlight.channelId) {
+                                CONFIG.spotlight.channelId = cached.channelId;
+                            }
+                            applySpotlightVideoData(cached);
+                            if (Date.now() - (cached.ts || 0) < YT_CACHE_TTL) {
+                                return; // Cache is fresh
+                            }
+                        }
+                    }
+                } catch (e) {}
+
+                setSyncVisualState(true);
+                try {
+                    const channelId = await resolveChannelId(CONFIG.spotlight.channelHandle);
+                    if (channelId) {
+                        CONFIG.spotlight.channelId = channelId;
+                        const latest = await fetchLatestFromRss(channelId);
+                        if (latest && latest.videoId) {
+                            applySpotlightVideoData(latest);
+                            try {
+                                localStorage.setItem(YT_CACHE_KEY, JSON.stringify({
+                                    ...latest,
+                                    channelId: channelId,
+                                    ts: Date.now()
+                                }));
+                            } catch (e) {}
+                            setSyncVisualState(false);
+                            return;
+                        }
+                    }
+                } catch (e) {}
+
+                // Fallback: at least fetch title for current fallback videoId
+                try {
+                    const cleanUrl = `https://www.youtube.com/watch?v=${CONFIG.spotlight.videoId}`;
+                    const res = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(cleanUrl)}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && data.title) {
+                            applySpotlightVideoData({
+                                videoId: CONFIG.spotlight.videoId,
+                                title: data.title,
+                                url: CONFIG.spotlight.url
+                            });
+                        }
+                    }
+                } catch (e) {}
+                setSyncVisualState(false);
+            }
+
+            /* =========================================================
+               4. YOUTUBE IFRAME API LOADER & SPOTLIGHT PLAYER
                ========================================================= */
             function loadYouTubeIframeApi() {
                 if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
@@ -1230,33 +1279,20 @@
                 ytApiPromise = new Promise(function (resolve, reject) {
                     let settled = false;
                     const timeoutId = setTimeout(function () {
-                        if (!settled) {
-                            settled = true;
-                            reject(new Error('YT API timeout'));
-                        }
+                        if (!settled) { settled = true; reject(new Error('YT API timeout')); }
                     }, 4500);
 
                     const prevReady = window.onYouTubeIframeAPIReady;
                     window.onYouTubeIframeAPIReady = function () {
-                        if (typeof prevReady === 'function') {
-                            try { prevReady(); } catch (e) {}
-                        }
-                        if (!settled) {
-                            settled = true;
-                            clearTimeout(timeoutId);
-                            resolve(window.YT);
-                        }
+                        if (typeof prevReady === 'function') { try { prevReady(); } catch (e) {} }
+                        if (!settled) { settled = true; clearTimeout(timeoutId); resolve(window.YT); }
                     };
 
                     const script = document.createElement('script');
                     script.src = 'https://www.youtube.com/iframe_api';
                     script.async = true;
                     script.onerror = function () {
-                        if (!settled) {
-                            settled = true;
-                            clearTimeout(timeoutId);
-                            reject(new Error('YT API failed'));
-                        }
+                        if (!settled) { settled = true; clearTimeout(timeoutId); reject(new Error('YT API failed')); }
                     };
                     document.head.appendChild(script);
                 });
@@ -1270,7 +1306,6 @@
                 const iframe = document.getElementById('cinema-iframe');
                 const titleEl = document.getElementById('cinema-modal-title');
                 const ytLink = document.getElementById('cinema-yt-link');
-                const glow = document.getElementById('cinema-ambient-glow');
                 if (!backdrop || !card || !iframe) return;
 
                 hapticTap('medium');
@@ -1281,14 +1316,9 @@
 
                 if (titleEl) titleEl.textContent = link.videoTitle || t.spotlightHeadline;
                 if (ytLink) ytLink.href = fullUrl;
-                if (glow) glow.style.backgroundImage = `url('https://i.ytimg.com/vi/${link.videoId}/hqdefault.jpg')`;
 
                 const embedParams = new URLSearchParams({
-                    autoplay: '1',
-                    rel: '0',
-                    modestbranding: '1',
-                    playsinline: '1',
-                    start: String(sec)
+                    autoplay: '1', rel: '0', modestbranding: '1', playsinline: '1', start: String(sec)
                 });
                 iframe.src = `https://www.youtube.com/embed/${link.videoId}?${embedParams.toString()}`;
 
@@ -1317,7 +1347,7 @@
                     backdrop.classList.add('hidden');
                     backdrop.classList.remove('flex');
                     if (iframe) iframe.removeAttribute('src');
-                }, 240);
+                }, 220);
             }
 
             function destroyActiveSpotlightPlayer() {
@@ -1327,31 +1357,33 @@
                 activeSpotlightController = null;
             }
 
-            function createSpotlightPlayerController(expWrap, link) {
-                const stage = expWrap.querySelector('.video-stage');
-                const mountEl = expWrap.querySelector('.yt-player-mount');
-                const thumbEl = expWrap.querySelector('.video-thumb-img');
-                const tapLayer = expWrap.querySelector('.video-tap-layer');
-                const statusDot = expWrap.querySelector('.video-status-dot');
-                const statusText = expWrap.querySelector('.video-status-text');
-                const unmutePill = expWrap.querySelector('.video-unmute-pill');
-                const centerIconWrap = expWrap.querySelector('.video-center-feedback');
-                const playBtn = expWrap.querySelector('.vp-play-btn');
-                const playIcon = expWrap.querySelector('.vp-play-icon');
-                const muteBtn = expWrap.querySelector('.vp-mute-btn');
-                const muteIcon = expWrap.querySelector('.vp-mute-icon');
-                const cinemaBtn = expWrap.querySelector('.vp-cinema-btn');
-                const ytJumpBtn = expWrap.querySelector('.vp-yt-btn');
-                const ctaBtn = expWrap.querySelector('.spotlight-cta-link');
-                const scrubber = expWrap.querySelector('.video-scrubber');
-                const progressFill = expWrap.querySelector('.vp-progress-fill');
-                const bufferFill = expWrap.querySelector('.vp-buffer-fill');
-                const timeLabel = expWrap.querySelector('.vp-time-label');
+            function createSpotlightPlayerController(containerEl, link) {
+                const stage = containerEl.querySelector('.video-stage');
+                const mountEl = containerEl.querySelector('.yt-player-mount');
+                const thumbEl = containerEl.querySelector('.video-thumb-img');
+                const coverPlayBtn = containerEl.querySelector('.video-cover-play');
+                const tapLayer = containerEl.querySelector('.video-tap-layer');
+                const hudEl = containerEl.querySelector('.video-hud');
+                const topHudEl = containerEl.querySelector('.video-top-hud');
+                const statusDot = containerEl.querySelector('.video-status-dot');
+                const statusText = containerEl.querySelector('.video-status-text');
+                const centerIconWrap = containerEl.querySelector('.video-center-feedback');
+                const playBtn = containerEl.querySelector('.vp-play-btn');
+                const playIcon = containerEl.querySelector('.vp-play-icon');
+                const muteBtn = containerEl.querySelector('.vp-mute-btn');
+                const muteIcon = containerEl.querySelector('.vp-mute-icon');
+                const cinemaBtn = containerEl.querySelector('.vp-cinema-btn');
+                const ytJumpBtn = containerEl.querySelector('.vp-yt-btn');
+                const ctaBtn = containerEl.querySelector('.spotlight-cta-link');
+                const scrubber = containerEl.querySelector('.video-scrubber');
+                const progressFill = containerEl.querySelector('.vp-progress-fill');
+                const bufferFill = containerEl.querySelector('.vp-buffer-fill');
+                const timeLabel = containerEl.querySelector('.vp-time-label');
 
                 let player = null;
                 let isReady = false;
                 let isPlaying = false;
-                let isMuted = true;
+                let isMuted = false;
                 let isScrubbing = false;
                 let isDestroyed = false;
                 let progressInterval = null;
@@ -1359,10 +1391,15 @@
                 let lastKnownTime = 0;
                 let fallbackActive = false;
 
+                if (coverPlayBtn) coverPlayBtn.classList.add('hidden');
+                if (tapLayer) tapLayer.classList.remove('hidden');
+                if (hudEl) hudEl.classList.remove('hidden');
+                if (topHudEl) topHudEl.classList.remove('hidden');
+
                 function flashCenterIcon(iconClass) {
                     if (!centerIconWrap) return;
                     centerIconWrap.innerHTML = `
-                        <div class="center-feedback-pop w-12 h-12 rounded-full bg-black/65 backdrop-blur-md border border-white/25 text-white flex items-center justify-center shadow-lg">
+                        <div class="center-feedback-pop w-12 h-12 rounded-full bg-black/75 text-white flex items-center justify-center shadow-m3-2">
                             <i class="ph-fill ${iconClass} text-xl"></i>
                         </div>
                     `;
@@ -1370,38 +1407,21 @@
 
                 function updateStatusUI() {
                     const t = I18N[currentLang];
-                    if (playIcon) {
-                        playIcon.className = `vp-play-icon ph-fill ${isPlaying ? 'ph-pause' : 'ph-play'} text-sm`;
-                    }
+                    if (playIcon) playIcon.className = `vp-play-icon ph-fill ${isPlaying ? 'ph-pause' : 'ph-play'} text-sm`;
                     if (playBtn) {
                         playBtn.title = isPlaying ? t.spotlightPause : t.spotlightPlay;
                         playBtn.setAttribute('aria-label', isPlaying ? t.spotlightPause : t.spotlightPlay);
                     }
-                    if (muteIcon) {
-                        muteIcon.className = `vp-mute-icon ph-bold ${isMuted ? 'ph-speaker-slash' : 'ph-speaker-high'} text-sm`;
-                    }
+                    if (muteIcon) muteIcon.className = `vp-mute-icon ph-bold ${isMuted ? 'ph-speaker-slash' : 'ph-speaker-high'} text-sm`;
                     if (muteBtn) {
                         muteBtn.title = isMuted ? t.spotlightUnmute : t.spotlightMute;
                         muteBtn.setAttribute('aria-label', isMuted ? t.spotlightUnmute : t.spotlightMute);
                     }
-                    if (unmutePill) {
-                        const showPill = isReady && isPlaying && isMuted;
-                        unmutePill.classList.toggle('opacity-0', !showPill);
-                        unmutePill.classList.toggle('pointer-events-none', !showPill);
-                        unmutePill.classList.toggle('scale-90', !showPill);
-                    }
                     if (statusText && statusDot) {
-                        if (isPlaying && !isMuted) {
-                            statusText.textContent = t.spotlightPlayingBadge;
-                            statusDot.className = 'video-status-dot w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
-                        } else {
-                            statusText.textContent = t.spotlightPreviewBadge;
-                            statusDot.className = 'video-status-dot w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse';
-                        }
+                        statusText.textContent = isPlaying ? t.spotlightPlayingBadge : t.spotlightPreviewBadge;
+                        statusDot.className = `video-status-dot w-1.5 h-1.5 rounded-full ${isPlaying ? 'bg-emerald-400' : 'bg-red-500'} animate-pulse`;
                     }
-                    if (!isPlaying && stage) {
-                        stage.classList.remove('hud-hidden');
-                    }
+                    if (!isPlaying && stage) stage.classList.remove('hud-hidden');
                 }
 
                 function bumpHudVisibility() {
@@ -1410,9 +1430,7 @@
                     clearTimeout(hudHideTimer);
                     if (isPlaying) {
                         hudHideTimer = setTimeout(function () {
-                            if (isPlaying && !isScrubbing && stage) {
-                                stage.classList.add('hud-hidden');
-                            }
+                            if (isPlaying && !isScrubbing && stage) stage.classList.add('hud-hidden');
                         }, 2400);
                     }
                 }
@@ -1444,14 +1462,12 @@
                     fallbackActive = true;
                     if (thumbEl) thumbEl.classList.add('opacity-0', 'pointer-events-none');
                     if (tapLayer) tapLayer.classList.add('hidden');
-                    const hud = expWrap.querySelector('.video-hud');
-                    const topHud = expWrap.querySelector('.video-top-hud');
-                    if (hud) hud.classList.add('hidden');
-                    if (topHud) topHud.classList.add('hidden');
+                    if (hudEl) hudEl.classList.add('hidden');
+                    if (topHudEl) topHudEl.classList.add('hidden');
 
                     mountEl.innerHTML = `<iframe
                         class="w-full h-full border-0"
-                        src="https://www.youtube.com/embed/${link.videoId}?autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1"
+                        src="https://www.youtube.com/embed/${link.videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
                         title="${link.videoTitle || 'YouTube Video'}"
                         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                         allowfullscreen
@@ -1464,68 +1480,30 @@
                     hapticTap('light');
                     bumpHudVisibility();
                     try {
-                        if (isPlaying) {
-                            player.pauseVideo();
-                            flashCenterIcon('ph-pause');
-                        } else {
-                            player.playVideo();
-                            flashCenterIcon('ph-play');
-                        }
+                        if (isPlaying) { player.pauseVideo(); flashCenterIcon('ph-pause'); }
+                        else { player.playVideo(); flashCenterIcon('ph-play'); }
                     } catch (e) {}
                 }
 
-                function toggleMute(forceUnmute) {
+                function toggleMute() {
                     if (!player || !isReady) return;
                     hapticTap('light');
                     bumpHudVisibility();
                     try {
-                        const shouldUnmute = forceUnmute === true ? true : isMuted;
-                        if (shouldUnmute) {
-                            player.unMute();
-                            player.setVolume(100);
-                            isMuted = false;
-                            if (!isPlaying) player.playVideo();
+                        if (isMuted) {
+                            player.unMute(); player.setVolume(100); isMuted = false;
                             flashCenterIcon('ph-speaker-high');
                         } else {
-                            player.mute();
-                            isMuted = true;
+                            player.mute(); isMuted = true;
                             flashCenterIcon('ph-speaker-slash');
                         }
                         updateStatusUI();
                     } catch (e) {}
                 }
 
-                if (tapLayer) {
-                    tapLayer.addEventListener('click', function () {
-                        if (!isReady) return;
-                        if (isPlaying && isMuted) {
-                            toggleMute(true);
-                        } else {
-                            togglePlay();
-                        }
-                    });
-                }
-
-                if (unmutePill) {
-                    unmutePill.addEventListener('click', function (e) {
-                        e.stopPropagation();
-                        toggleMute(true);
-                    });
-                }
-
-                if (playBtn) {
-                    playBtn.addEventListener('click', function (e) {
-                        e.stopPropagation();
-                        togglePlay();
-                    });
-                }
-
-                if (muteBtn) {
-                    muteBtn.addEventListener('click', function (e) {
-                        e.stopPropagation();
-                        toggleMute();
-                    });
-                }
+                if (tapLayer) tapLayer.addEventListener('click', togglePlay);
+                if (playBtn) playBtn.addEventListener('click', function (e) { e.stopPropagation(); togglePlay(); });
+                if (muteBtn) muteBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleMute(); });
 
                 if (cinemaBtn) {
                     cinemaBtn.addEventListener('click', function (e) {
@@ -1542,19 +1520,14 @@
                 }
 
                 if (scrubber) {
-                    scrubber.addEventListener('pointerdown', function () {
-                        isScrubbing = true;
-                        clearTimeout(hudHideTimer);
-                    });
+                    scrubber.addEventListener('pointerdown', function () { isScrubbing = true; clearTimeout(hudHideTimer); });
                     scrubber.addEventListener('input', function () {
                         const pct = parseFloat(scrubber.value) || 0;
                         if (progressFill) progressFill.style.width = `${pct}%`;
                         if (player && isReady) {
                             try {
                                 const dur = Number(player.getDuration()) || 0;
-                                if (dur > 0 && timeLabel) {
-                                    timeLabel.textContent = `${formatTime((pct / 100) * dur)} / ${formatTime(dur)}`;
-                                }
+                                if (dur > 0 && timeLabel) timeLabel.textContent = `${formatTime((pct / 100) * dur)} / ${formatTime(dur)}`;
                             } catch (e) {}
                         }
                     });
@@ -1595,16 +1568,8 @@
                     loadYouTubeIframeApi().then(function (YT) {
                         if (isDestroyed || !document.getElementById(mountId)) return;
                         const playerVars = {
-                            autoplay: 1,
-                            mute: 1,
-                            controls: 0,
-                            rel: 0,
-                            modestbranding: 1,
-                            playsinline: 1,
-                            iv_load_policy: 3,
-                            disablekb: 1,
-                            fs: 0,
-                            enablejsapi: 1
+                            autoplay: 1, mute: 0, controls: 0, rel: 0, modestbranding: 1,
+                            playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0, enablejsapi: 1
                         };
                         if (window.location.origin && window.location.origin !== 'null' && window.location.protocol.startsWith('http')) {
                             playerVars.origin = window.location.origin;
@@ -1621,7 +1586,6 @@
                                     try {
                                         const iframeEl = ev.target.getIframe && ev.target.getIframe();
                                         if (iframeEl) iframeEl.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-                                        ev.target.mute();
                                         ev.target.playVideo();
                                     } catch (e) {}
                                     updateStatusUI();
@@ -1636,28 +1600,15 @@
                                         if (thumbEl) thumbEl.classList.add('opacity-0');
                                         updateStatusUI();
                                         bumpHudVisibility();
-                                    } else if (state === YT.PlayerState.PAUSED) {
+                                    } else if (state === YT.PlayerState.PAUSED || state === YT.PlayerState.ENDED) {
                                         isPlaying = false;
                                         updateStatusUI();
-                                    } else if (state === YT.PlayerState.ENDED) {
-                                        isPlaying = false;
-                                        updateStatusUI();
-                                        try {
-                                            if (isMuted) {
-                                                ev.target.seekTo(0, true);
-                                                ev.target.playVideo();
-                                            }
-                                        } catch (e) {}
                                     }
                                 },
-                                onError: function () {
-                                    activateFallbackIframe();
-                                }
+                                onError: function () { activateFallbackIframe(); }
                             }
                         });
-                    }).catch(function () {
-                        activateFallbackIframe();
-                    });
+                    }).catch(function () { activateFallbackIframe(); });
                 }
 
                 mountPlayer();
@@ -1667,21 +1618,21 @@
                         isDestroyed = true;
                         clearInterval(progressInterval);
                         clearTimeout(hudHideTimer);
-                        try {
-                            if (player && typeof player.destroy === 'function') {
-                                player.destroy();
-                            }
-                        } catch (e) {}
+                        try { if (player && typeof player.destroy === 'function') player.destroy(); } catch (e) {}
                         player = null;
                         if (mountEl) mountEl.innerHTML = '';
                         if (thumbEl) thumbEl.classList.remove('opacity-0', 'pointer-events-none');
+                        if (coverPlayBtn) coverPlayBtn.classList.remove('hidden');
+                        if (tapLayer) tapLayer.classList.add('hidden');
+                        if (hudEl) hudEl.classList.add('hidden');
+                        if (topHudEl) topHudEl.classList.add('hidden');
                         if (stage) stage.classList.remove('hud-hidden');
                     }
                 };
             }
 
             /* =========================================================
-               4. THEME, SURFACE, BACKGROUND & CHROME TINTING
+               5. MATERIAL 3 THEME & CHROME TINTING
                ========================================================= */
             function updateChromeThemeColor() {
                 const meta = document.getElementById('meta-theme-color');
@@ -1737,28 +1688,6 @@
                 if (!isForced) savePrefs({ dark: next });
             }
 
-            function setSurfaceMode(mode, shouldSave) {
-                if (!ALLOWED_SURFACES.includes(mode)) return;
-                currentSurface = mode;
-                document.documentElement.setAttribute('data-surface', mode);
-                updateFabLabels();
-                if (shouldSave) {
-                    hapticTap('light');
-                    savePrefs({ surface: mode });
-                }
-            }
-
-            function setBackgroundStyle(bg, shouldSave) {
-                if (!ALLOWED_BGS.includes(bg)) return;
-                currentBg = bg;
-                document.documentElement.setAttribute('data-bg', bg);
-                updateFabLabels();
-                if (shouldSave) {
-                    hapticTap('light');
-                    savePrefs({ bg: bg });
-                }
-            }
-
             function toggleLanguage(forceLang) {
                 const isForced = typeof forceLang === 'string' && ALLOWED_LANGS.includes(forceLang);
                 currentLang = isForced ? forceLang : (currentLang === 'de' ? 'en' : 'de');
@@ -1767,7 +1696,7 @@
                 renderHeader();
                 renderAboutPage();
                 setupAboutAccordions();
-                renderLinks();
+                renderBentoLinks();
                 if (!isForced) {
                     hapticTap('light');
                     savePrefs({ lang: currentLang });
@@ -1786,7 +1715,7 @@
                 const wrap = document.getElementById('custom-picker-wrap');
                 if (wrap) {
                     wrap.classList.remove('ring-2', 'ring-md-primary');
-                    wrap.classList.add('border-2', 'border-black/30', 'dark:border-white/20');
+                    wrap.classList.add('border-2', 'border-md-outline');
                 }
                 updateChromeThemeColor();
                 if (shouldSave) savePrefs({ theme: themeName });
@@ -1817,23 +1746,25 @@
                 const css = !isDark
                     ? `:root[data-theme="custom"], [data-theme="custom"] {
                         --md-primary: hsl(${h},${s}%,40%); --md-on-primary: #fff;
-                        --md-primary-container: hsl(${h},${c(50)}%,92%); --md-on-primary-container: hsl(${h},${s}%,10%);
-                        --md-secondary-container: hsl(${h},${c(60)}%,94%); --md-on-secondary-container: hsl(${h},${s}%,15%);
-                        --md-surface: hsl(${h},${c(40)}%,99%); --md-on-surface: hsl(${h},${c(10)}%,10%);
+                        --md-primary-container: hsl(${h},${c(45)}%,90%); --md-on-primary-container: hsl(${h},${s}%,12%);
+                        --md-secondary-container: hsl(${h},${c(55)}%,92%); --md-on-secondary-container: hsl(${h},${s}%,16%);
+                        --md-surface: hsl(${h},${c(40)}%,99%); --md-on-surface: hsl(${h},${c(15)}%,12%);
                         --md-surface-variant: hsl(${h},${c(30)}%,90%); --md-on-surface-variant: hsl(${h},${c(20)}%,30%);
                         --md-surface-container-low: hsl(${h},${c(40)}%,97%); --md-surface-container: hsl(${h},${c(40)}%,95%);
-                        --md-surface-container-high: hsl(${h},${c(30)}%,92%); --md-surface-container-highest: hsl(${h},${c(30)}%,88%);
-                        --md-outline: hsl(${h},${c(40)}%,50%); --md-body-bg: hsl(${h},${c(40)}%,96%);
+                        --md-surface-container-high: hsl(${h},${c(35)}%,92%); --md-surface-container-highest: hsl(${h},${c(35)}%,89%);
+                        --md-outline: hsl(${h},${c(40)}%,48%); --md-outline-variant: hsl(${h},${c(35)}%,80%);
+                        --md-body-bg: hsl(${h},${c(40)}%,95%);
                     }`
                     : `.dark[data-theme="custom"] {
-                        --md-primary: hsl(${h},${s}%,72%); --md-on-primary: hsl(${h},${s}%,10%);
-                        --md-primary-container: hsl(${h},${s}%,25%); --md-on-primary-container: hsl(${h},${s}%,95%);
-                        --md-secondary-container: hsl(${h},${c(15)}%,22%); --md-on-secondary-container: hsl(${h},${c(10)}%,95%);
-                        --md-surface: hsl(${h},${c(15)}%,12%); --md-on-surface: hsl(${h},${c(10)}%,95%);
-                        --md-surface-variant: hsl(${h},${c(10)}%,35%); --md-on-surface-variant: hsl(${h},${c(20)}%,80%);
-                        --md-surface-container-low: hsl(${h},${c(10)}%,10%); --md-surface-container: hsl(${h},${c(10)}%,14%);
-                        --md-surface-container-high: hsl(${h},${c(10)}%,18%); --md-surface-container-highest: hsl(${h},${c(10)}%,23%);
-                        --md-outline: hsl(${h},${c(10)}%,60%); --md-body-bg: hsl(${h},${c(15)}%,9%);
+                        --md-primary: hsl(${h},${s}%,75%); --md-on-primary: hsl(${h},${s}%,12%);
+                        --md-primary-container: hsl(${h},${s}%,26%); --md-on-primary-container: hsl(${h},${s}%,94%);
+                        --md-secondary-container: hsl(${h},${c(20)}%,24%); --md-on-secondary-container: hsl(${h},${c(10)}%,92%);
+                        --md-surface: hsl(${h},${c(15)}%,9%); --md-on-surface: hsl(${h},${c(10)}%,92%);
+                        --md-surface-variant: hsl(${h},${c(15)}%,30%); --md-on-surface-variant: hsl(${h},${c(20)}%,78%);
+                        --md-surface-container-low: hsl(${h},${c(12)}%,12%); --md-surface-container: hsl(${h},${c(12)}%,14%);
+                        --md-surface-container-high: hsl(${h},${c(12)}%,18%); --md-surface-container-highest: hsl(${h},${c(12)}%,22%);
+                        --md-outline: hsl(${h},${c(15)}%,58%); --md-outline-variant: hsl(${h},${c(15)}%,30%);
+                        --md-body-bg: hsl(${h},${c(15)}%,9%);
                     }`;
 
                 const styleTag = document.getElementById('custom-theme-style');
@@ -1845,7 +1776,7 @@
                 });
                 const wrap = document.getElementById('custom-picker-wrap');
                 if (wrap) {
-                    wrap.classList.remove('border-2', 'border-black/30', 'dark:border-white/20');
+                    wrap.classList.remove('border-2', 'border-md-outline');
                     wrap.classList.add('ring-2', 'ring-md-primary');
                 }
                 updateChromeThemeColor();
@@ -1857,8 +1788,6 @@
                     const params = new URLSearchParams();
                     const activeTheme = document.documentElement.getAttribute('data-theme') || 'lavender';
                     params.set('theme', activeTheme);
-                    params.set('surface', currentSurface);
-                    params.set('bg', currentBg);
                     params.set('mode', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
                     if (activeTheme === 'custom') {
                         const picker = document.getElementById('custom-color-picker');
@@ -1881,17 +1810,8 @@
 
                     const modeParam = params.get('mode');
                     const darkParam = params.get('dark');
-                    if (modeParam === 'dark' || modeParam === 'light') {
-                        toggleDarkMode(modeParam === 'dark');
-                    } else if (darkParam === '1' || darkParam === '0') {
-                        toggleDarkMode(darkParam === '1');
-                    }
-
-                    const surfParam = params.get('surface');
-                    if (ALLOWED_SURFACES.includes(surfParam)) setSurfaceMode(surfParam, false);
-
-                    const bgParam = params.get('bg');
-                    if (ALLOWED_BGS.includes(bgParam)) setBackgroundStyle(bgParam, false);
+                    if (modeParam === 'dark' || modeParam === 'light') toggleDarkMode(modeParam === 'dark');
+                    else if (darkParam === '1' || darkParam === '0') toggleDarkMode(darkParam === '1');
 
                     const themeParam = params.get('theme');
                     const customCol = params.get('customColor');
@@ -1916,8 +1836,6 @@
 
                 setTxt('fab-title', t.customization);
                 setTxt('label-theme', t.theme);
-                setTxt('label-surface', t.surface);
-                setTxt('label-bg', t.bgStyle);
                 setTxt('label-color', t.colorTheme);
                 setTxt('theme-text', isDark ? t.lightMode : t.darkMode);
                 setTxt('lang-text', currentLang.toUpperCase());
@@ -1932,36 +1850,10 @@
 
                 const themeIcon = document.getElementById('theme-icon');
                 if (themeIcon) themeIcon.className = isDark ? 'ph-bold ph-sun' : 'ph-bold ph-moon';
-
-                setTxt('surface-btn-solid', t.solid);
-                setTxt('surface-btn-frosted', t.frosted);
-                setTxt('surface-btn-liquid', t.liquid);
-                const sIdx = Math.max(0, ALLOWED_SURFACES.indexOf(currentSurface));
-                const sInd = document.getElementById('surface-seg-indicator');
-                if (sInd) sInd.style.transform = `translateX(${sIdx * 100}%)`;
-                ALLOWED_SURFACES.forEach(function (m) {
-                    const b = document.getElementById(`surface-btn-${m}`);
-                    if (b) {
-                        b.className = `relative z-10 py-1 text-[11px] font-bold transition-colors truncate px-1 ${m === currentSurface ? 'text-md-onPrimary' : 'text-md-onSurfaceVariant'}`;
-                    }
-                });
-
-                setTxt('bg-btn-blobs', t.bgBlobs);
-                setTxt('bg-btn-dots', t.bgDots);
-                setTxt('bg-btn-aurora', t.bgAurora);
-                const bIdx = Math.max(0, ALLOWED_BGS.indexOf(currentBg));
-                const bInd = document.getElementById('bg-seg-indicator');
-                if (bInd) bInd.style.transform = `translateX(${bIdx * 100}%)`;
-                ALLOWED_BGS.forEach(function (s) {
-                    const b = document.getElementById(`bg-btn-${s}`);
-                    if (b) {
-                        b.className = `relative z-10 py-1 text-[11px] font-bold transition-colors truncate px-1 ${s === currentBg ? 'text-md-onPrimary' : 'text-md-onSurfaceVariant'}`;
-                    }
-                });
             }
 
             /* =========================================================
-               5. AVATAR MORPH, SHARE & QR CODE MODAL
+               6. AVATAR MORPH, SHARE & QR CODE MODAL
                ========================================================= */
             function getShareablePageUrl() {
                 try {
@@ -1981,8 +1873,9 @@
                 const shapeEl = document.getElementById('profile-shape');
                 if (!shapeEl) return;
                 shapeEl.style.borderRadius = m3Shapes[currentShapeIndex];
-                shapeEl.style.transform = 'scale(0.9)';
-                setTimeout(function () { shapeEl.style.transform = ''; }, 150);
+                shapeEl.style.transform = 'scale(0.88)';
+                spawnAvatarParticles(shapeEl);
+                setTimeout(function () { shapeEl.style.transform = ''; }, 160);
             }
 
             async function shareProfile() {
@@ -2014,9 +1907,7 @@
                 if (urlLabel) urlLabel.textContent = targetUrl;
                 if (img) {
                     img.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=12&data=${encodeURIComponent(targetUrl)}`;
-                    img.onerror = function () {
-                        img.src = 'https://placehold.co/240x240/ffffff/1c1b1f?text=QR+Code';
-                    };
+                    img.onerror = function () { img.src = 'https://placehold.co/240x240/ffffff/1c1b1f?text=QR+Code'; };
                 }
 
                 isQrOpen = true;
@@ -2045,7 +1936,7 @@
             }
 
             /* =========================================================
-               6. HEADER, PAGE SWITCH, ABOUT ME & CAPSULES
+               7. HERO HEADER, PAGE SWITCH, ABOUT ME & BENTO GRID
                ========================================================= */
             function triggerWobbleWave(el) {
                 if (!el) return;
@@ -2057,8 +1948,8 @@
             function renderHeader() {
                 const headerContainer = document.getElementById('profile-header');
                 if (!headerContainer) return;
-                const ytLink = CONFIG.links.find(function (l) { return l.id === 'youtube'; })?.url || 'https://youtube.com/@ir_Fabi';
-                const isTwitchLive = Boolean(CONFIG.links.find(function (l) { return l.id === 'twitch'; })?.isLive);
+                const ytUrl = CONFIG.socials[0].url;
+                const isTwitchLive = CONFIG.twitch.isLive;
                 const t = I18N[currentLang];
 
                 const wobblyNameHtml = CONFIG.profile.name
@@ -2069,42 +1960,45 @@
                     .join('');
 
                 headerContainer.innerHTML = `
-                    <div class="relative group cursor-pointer mb-4 mx-auto flex justify-center items-center touch-manipulation">
-                        <div class="avatar-aura ${isTwitchLive ? 'is-live' : ''} absolute -inset-3 rounded-full blur-xl z-0"></div>
-                        <div id="profile-shape" class="ripple-surface w-24 h-24 bg-md-primaryContainer text-md-onPrimaryContainer flex items-center justify-center overflow-hidden shadow-m3-2 transition-all duration-500 ease-bouncy group-hover:shadow-m3-3 group-hover:scale-105 relative z-10 mx-auto" style="border-radius: ${m3Shapes[currentShapeIndex]};">
-                            <img id="profile-avatar-img" src="${CONFIG.profile.avatarUrl}" alt="${CONFIG.profile.name}" class="w-full h-full object-cover pointer-events-none">
-                            <i class="ph-fill ph-user text-4xl absolute -z-10 pointer-events-none"></i>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-center gap-5 text-center sm:text-left">
+                            <div class="relative group cursor-pointer shrink-0 touch-manipulation">
+                                <div id="profile-shape" class="ripple-surface w-20 h-20 sm:w-24 sm:h-24 bg-md-primaryContainer text-md-onPrimaryContainer flex items-center justify-center overflow-hidden shadow-m3-1 ring-4 ${isTwitchLive ? 'ring-red-500' : 'ring-md-primaryContainer'} transition-all duration-500 ease-bouncy group-hover:scale-105 relative z-10" style="border-radius: ${m3Shapes[currentShapeIndex]};">
+                                    <img id="profile-avatar-img" src="${CONFIG.profile.avatarUrl}" alt="${CONFIG.profile.name}" class="w-full h-full object-cover pointer-events-none">
+                                    <i class="ph-fill ph-user text-4xl absolute -z-10 pointer-events-none"></i>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <span class="text-xs sm:text-sm font-medium text-md-primary tracking-wide">${t.greeting}</span>
+                                <a id="profile-title-link" href="${ytUrl}" target="_blank" rel="noopener" class="w-max mx-auto sm:mx-0 hover:text-md-primary transition-colors touch-manipulation">
+                                    <h1 id="profile-title-heading" class="text-4xl sm:text-5xl font-display font-normal tracking-wide text-md-onSurface leading-none hover:text-md-primary transition-colors">${wobblyNameHtml}</h1>
+                                </a>
+                                <p class="text-md-onSurfaceVariant text-sm sm:text-[15px] mt-1.5 max-w-[480px] leading-relaxed">${t.bio}</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="flex items-center justify-center gap-2">
-                        <a id="profile-title-link" href="${ytLink}" target="_blank" rel="noopener" class="hover:text-md-primary transition-colors touch-manipulation">
-                            <h1 id="profile-title-heading" class="text-3xl font-display font-normal tracking-wide text-md-onSurface text-center hover:text-md-primary transition-colors">${wobblyNameHtml}</h1>
-                        </a>
-                        <div class="flex items-center gap-1">
-                            <button id="hdr-share-btn" type="button" title="${t.share}" class="press-btn w-7 h-7 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/10 text-md-onSurfaceVariant hover:text-md-primary hover:bg-md-primaryContainer/50 transition-colors" aria-label="${t.share}">
-                                <i class="ph-bold ph-share-network text-sm"></i>
-                            </button>
-                            <button id="hdr-qr-btn" type="button" title="${t.qrTitle}" class="press-btn w-7 h-7 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/10 text-md-onSurfaceVariant hover:text-md-primary hover:bg-md-primaryContainer/50 transition-colors" aria-label="${t.qrTitle}">
-                                <i class="ph-bold ph-qr-code text-sm"></i>
-                            </button>
+
+                        <div class="flex flex-wrap sm:flex-nowrap items-center justify-center md:justify-end gap-2.5 shrink-0">
+                            <div class="relative grid grid-cols-2 p-1 rounded-full bg-md-surfaceContainerHigh border border-md-outlineVariant w-[216px]">
+                                <div id="seg-pill-indicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-md-primary transition-transform duration-300 ease-bouncy" style="transform: translateX(${isAboutPageOpen ? '100%' : '0%'});"></div>
+                                <button id="nav-links-btn" type="button" class="press-btn relative z-10 py-2 text-xs font-bold ${!isAboutPageOpen ? 'text-md-onPrimary' : 'text-md-onSurfaceVariant'} transition-colors">${t.linksTab}</button>
+                                <button id="nav-about-btn" type="button" class="press-btn relative z-10 py-2 text-xs font-bold ${isAboutPageOpen ? 'text-md-onPrimary' : 'text-md-onSurfaceVariant'} transition-colors">${t.aboutTab}</button>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button id="hdr-share-btn" type="button" title="${t.share}" class="press-btn w-10 h-10 rounded-full flex items-center justify-center bg-md-surfaceContainerHigh border border-md-outlineVariant text-md-onSurfaceVariant hover:text-md-onPrimaryContainer hover:bg-md-primaryContainer transition-colors" aria-label="${t.share}">
+                                    <i class="ph-bold ph-share-network text-base"></i>
+                                </button>
+                                <button id="hdr-qr-btn" type="button" title="${t.qrTitle}" class="press-btn w-10 h-10 rounded-full flex items-center justify-center bg-md-surfaceContainerHigh border border-md-outlineVariant text-md-onSurfaceVariant hover:text-md-onPrimaryContainer hover:bg-md-primaryContainer transition-colors" aria-label="${t.qrTitle}">
+                                    <i class="ph-bold ph-qr-code text-base"></i>
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                    <p class="text-md-onSurfaceVariant text-sm mt-2.5 max-w-[290px] mx-auto text-center leading-relaxed opacity-90">${t.bio}</p>
-                    <div class="relative grid grid-cols-2 p-1 rounded-full bg-black/10 dark:bg-white/10 w-[216px] mt-4">
-                        <div id="seg-pill-indicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-md-primary shadow-sm transition-transform duration-300 ease-bouncy" style="transform: translateX(${isAboutPageOpen ? '100%' : '0%'});"></div>
-                        <button id="nav-links-btn" type="button" class="press-btn relative z-10 py-1.5 text-xs font-bold ${!isAboutPageOpen ? 'text-md-onPrimary' : 'text-md-onSurfaceVariant'} transition-colors">${t.linksTab}</button>
-                        <button id="nav-about-btn" type="button" class="press-btn relative z-10 py-1.5 text-xs font-bold ${isAboutPageOpen ? 'text-md-onPrimary' : 'text-md-onSurfaceVariant'} transition-colors">${t.aboutTab}</button>
                     </div>
                 `;
 
                 headerContainer.classList.toggle('fade-in-up', isInitialRender);
 
                 const avatarImg = document.getElementById('profile-avatar-img');
-                if (avatarImg) {
-                    avatarImg.addEventListener('error', function () {
-                        avatarImg.style.display = 'none';
-                    });
-                }
+                if (avatarImg) avatarImg.addEventListener('error', function () { avatarImg.style.display = 'none'; });
 
                 const shapeEl = document.getElementById('profile-shape');
                 if (shapeEl) shapeEl.addEventListener('click', morphProfileShape);
@@ -2118,10 +2012,10 @@
                 }
 
                 const shareBtn = document.getElementById('hdr-share-btn');
-                if (shareBtn) shareBtn.addEventListener('click', shareProfile);
+                if (shareBtn) { shareBtn.addEventListener('click', shareProfile); attachMagneticBehaviour(shareBtn, 5); }
 
                 const qrBtn = document.getElementById('hdr-qr-btn');
-                if (qrBtn) qrBtn.addEventListener('click', openQrModal);
+                if (qrBtn) { qrBtn.addEventListener('click', openQrModal); attachMagneticBehaviour(qrBtn, 5); }
 
                 const navLinks = document.getElementById('nav-links-btn');
                 if (navLinks) navLinks.addEventListener('click', function () { setPage('links'); });
@@ -2139,7 +2033,6 @@
                 hapticTap('medium');
                 const linksContainer = document.getElementById('links-container');
                 const aboutContainer = document.getElementById('about-container');
-                const bottomPill = document.getElementById('bottom-pill');
                 if (!linksContainer || !aboutContainer) return;
 
                 if (pageTransitionTimeout) {
@@ -2154,43 +2047,36 @@
                 const incoming = wantAbout ? aboutContainer : linksContainer;
 
                 outgoing.style.willChange = 'opacity, transform';
-                outgoing.style.transition = 'opacity 130ms ease-out, transform 130ms ease-out';
+                outgoing.style.transition = 'opacity 140ms ease-out, transform 140ms ease-out';
                 outgoing.style.opacity = '0';
-                outgoing.style.transform = wantAbout ? 'translateX(-16px)' : 'translateX(16px)';
-
-                if (wantAbout && bottomPill) {
-                    bottomPill.classList.add('translate-y-24', 'opacity-0', 'scale-95');
-                    bottomPill.classList.remove('translate-y-0', 'opacity-100', 'scale-100');
-                }
+                outgoing.style.transform = wantAbout ? 'translateX(-18px)' : 'translateX(18px)';
 
                 pageTransitionTimeout = setTimeout(function () {
                     outgoing.classList.add('hidden');
-                    outgoing.classList.remove('flex');
+                    outgoing.classList.remove(wantAbout ? 'grid' : 'flex');
                     outgoing.style.willChange = '';
                     outgoing.style.transition = '';
                     outgoing.style.transform = '';
 
                     incoming.classList.remove('hidden');
-                    incoming.classList.add('flex');
+                    incoming.classList.add(wantAbout ? 'flex' : 'grid');
                     incoming.style.willChange = 'opacity, transform';
                     incoming.style.opacity = '0';
-                    incoming.style.transform = wantAbout ? 'translateX(16px)' : 'translateX(-16px)';
-
-                    if (!wantAbout) renderBottomPill();
+                    incoming.style.transform = wantAbout ? 'translateX(18px)' : 'translateX(-18px)';
 
                     requestAnimationFrame(function () {
                         requestAnimationFrame(function () {
-                            incoming.style.transition = 'opacity 220ms cubic-bezier(0.34, 1.56, 0.64, 1), transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1)';
+                            incoming.style.transition = 'opacity 260ms cubic-bezier(0.05, 0.7, 0.1, 1), transform 260ms cubic-bezier(0.05, 0.7, 0.1, 1)';
                             incoming.style.opacity = '1';
                             incoming.style.transform = 'translateX(0)';
                             pageTransitionTimeout = setTimeout(function () {
                                 incoming.style.willChange = '';
                                 incoming.style.transition = '';
                                 pageTransitionTimeout = null;
-                            }, 230);
+                            }, 270);
                         });
                     });
-                }, 130);
+                }, 140);
             }
 
             function renderAboutPage() {
@@ -2199,19 +2085,19 @@
                 const data = I18N[currentLang].about;
 
                 container.innerHTML = `
-                    <h2 class="text-3xl font-display font-normal tracking-wide text-md-onSurface">${data.title}</h2>
-                    <div class="text-md-onSurfaceVariant text-base leading-relaxed flex flex-col gap-4 mt-1">
+                    <h2 class="text-3xl lg:text-4xl font-display font-normal tracking-wide text-md-onSurface">${data.title}</h2>
+                    <div class="text-md-onSurfaceVariant text-base lg:text-[17px] leading-relaxed flex flex-col gap-4 mt-1">
                         ${data.description.map(function (p) { return `<p>${p}</p>`; }).join('')}
                     </div>
-                    <div class="glass-button glass-sheen w-full rounded-2xl overflow-hidden mt-2 mb-2">
-                        <div class="accordion-header group ripple-surface flex items-center justify-between p-4 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 select-none">
+                    <div class="m3-tile w-full rounded-[20px] overflow-hidden mt-2 mb-2">
+                        <div class="accordion-header group ripple-surface flex items-center justify-between p-4 lg:p-5 cursor-pointer hover:bg-md-surfaceContainerHighest transition-colors select-none">
                             <span class="text-lg font-display font-normal tracking-wide text-md-primary">${data.deeper.title}</span>
-                            <div class="w-8 h-8 flex items-center justify-center rounded-full bg-md-surfaceVariant/50 text-md-onSurfaceVariant group-hover:bg-md-primaryContainer group-hover:text-md-primary transition-all">
+                            <div class="w-8 h-8 flex items-center justify-center rounded-full bg-md-surfaceContainer text-md-onSurfaceVariant group-hover:bg-md-primaryContainer group-hover:text-md-onPrimaryContainer transition-colors">
                                 <i class="accordion-icon ph-bold ph-caret-down text-lg transition-transform duration-300"></i>
                             </div>
                         </div>
                         <div class="expand-wrapper">
-                            <div class="expand-inner px-4 pt-1 pb-4 text-base text-md-onSurfaceVariant">
+                            <div class="expand-inner px-4 lg:px-5 pt-1 pb-4 lg:pb-5 text-base text-md-onSurfaceVariant">
                                 ${data.deeper.content.map(function (p) { return `<p>${p}</p>`; }).join('')}
                             </div>
                         </div>
@@ -2242,313 +2128,242 @@
                             if (icon) icon.style.transform = 'rotate(180deg)';
                             setTimeout(function () {
                                 if (wrapper.classList.contains('expanded')) wrapper.style.height = 'auto';
-                            }, 360);
+                            }, 340);
                         }
                     });
                 });
             }
 
-            function createLinkCardElement(link, index) {
+            function renderBentoLinks() {
+                destroyActiveSpotlightPlayer();
+                const container = document.getElementById('links-container');
+                if (!container) return;
+
                 const t = I18N[currentLang];
-                const linkId = `link-${index}`;
-                const displayName = link.isSpotlight ? t.spotlightTitle : link.name;
-                const displaySub = link.isSpotlight ? t.spotlightSub : link.subtitle;
+                const spot = CONFIG.spotlight;
+                const tw = CONFIG.twitch;
+                const dc = CONFIG.discord;
+                const thumbUrl = `https://i.ytimg.com/vi/${spot.videoId}/maxresdefault.jpg`;
+                const fallbackThumbUrl = `https://i.ytimg.com/vi/${spot.videoId}/hqdefault.jpg`;
+                const headline = spot.videoTitle || t.spotlightHeadline;
+                const pubDateText = formatPublishedDate(spot.publishedAt);
 
-                const card = document.createElement('div');
-                card.className = 'link-card glass-button glass-sheen relative flex flex-col w-full rounded-[20px] shadow-m3-1 transition-all duration-300 ease-bouncy hover:shadow-m3-2 overflow-hidden transform-gpu';
-                card.style.setProperty('--brand-color', link.brandColor || 'var(--md-primary)');
-                card.dataset.id = linkId;
-
-                if (isInitialRender) {
-                    card.classList.add('fade-in-up');
-                    card.style.animationDelay = `${0.04 + index * 0.045}s`;
-                }
-
-                const rowHtml = `
-                    <div class="brand-icon-box w-11 h-11 shrink-0 flex items-center justify-center bg-md-secondaryContainer/40 text-md-onSecondaryContainer rounded-[16px] shadow-sm transition-all duration-300 ease-bouncy group-hover:w-[68px] group-hover:rounded-[14px] group-hover:bg-md-primaryContainer/50 z-10 relative">
-                        <div class="transition-transform duration-300 ease-bouncy group-hover:scale-110 flex items-center justify-center">
-                            ${getLogoSvg(link.id, 'w-[22px] h-[22px]')}
+                container.innerHTML = `
+                    <!-- BENTO ROW 1 LEFT (7 cols): Featured Spotlight Video Card -->
+                    <article id="spotlight-card" class="lg:col-span-7 m3-card m3-card-interactive rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex flex-col gap-4 relative overflow-hidden ${isInitialRender ? 'fade-in-up' : ''}" style="${isInitialRender ? 'animation-delay:0.05s' : ''}">
+                        <!-- Subtle M3 Top Sync Progress Bar -->
+                        <div id="spotlight-sync-bar" class="absolute top-0 left-0 right-0 h-[3px] overflow-hidden transition-opacity duration-300 ${isSyncingYouTube ? 'opacity-100' : 'opacity-0'}">
+                            <div class="m3-sync-bar w-1/2 h-full bg-md-primary rounded-full"></div>
                         </div>
-                    </div>
-                    <div class="ml-3 flex flex-col justify-center flex-grow z-10 overflow-hidden">
-                        <div class="flex items-center gap-2">
-                            <span class="font-display font-normal text-base sm:text-[17px] leading-snug tracking-wide group-hover:text-md-primary transition-colors truncate">${displayName}</span>
-                            ${link.isSpotlight ? `<span class="text-[9px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-500 px-1.5 py-0.5 rounded-full border border-amber-500/35">${t.spotlightBadge}</span>` : ''}
-                            ${link.isLive ? `<span class="flex items-center gap-1 text-[9px] font-bold bg-red-500/15 text-red-500 px-1.5 py-0.5 rounded-full border border-red-500/30"><span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>LIVE</span>` : ''}
+
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-md-onSurfaceVariant flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-md-primary ${isSyncingYouTube ? 'animate-ping' : ''}"></span>
+                                <span id="spotlight-kicker-text">${isSyncingYouTube ? t.spotlightSyncing : t.spotlightKicker}</span>
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="spotlight-pub-date" class="${pubDateText ? '' : 'hidden'} text-[10px] font-medium text-md-onSurfaceVariant bg-md-surfaceContainerHigh px-2.5 py-1 rounded-full">${pubDateText}</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider bg-md-primaryContainer text-md-onPrimaryContainer px-2.5 py-1 rounded-full">${t.spotlightBadge}</span>
+                            </div>
                         </div>
-                        ${displaySub ? `<span class="text-xs opacity-75 mt-0.5 leading-tight truncate text-md-onSurfaceVariant">${displaySub}</span>` : ''}
-                    </div>
-                    <div class="ml-auto pl-2 pr-1.5 flex items-center justify-center z-10">
-                        <div class="w-7 h-7 flex items-center justify-center rounded-full bg-md-surfaceVariant/50 text-md-onSurfaceVariant group-hover:bg-md-primaryContainer group-hover:text-md-primary transition-all">
-                            <i class="ph-bold ${link.isExpandable ? 'ph-caret-down expand-icon transition-transform duration-300' : 'ph-caret-right'} text-sm"></i>
-                        </div>
-                    </div>
-                `;
 
-                if (link.isExpandable) {
-                    const header = document.createElement('div');
-                    header.className = 'group ripple-surface flex items-center p-2 w-full cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors relative touch-manipulation select-none';
-                    header.innerHTML = rowHtml;
+                        <!-- Always-Visible 16:9 Video Stage -->
+                        <div class="video-stage relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-md-outlineVariant select-none group/video">
+                            <div class="yt-player-mount absolute inset-0 w-full h-full pointer-events-none"></div>
 
-                    const expWrap = document.createElement('div');
-                    expWrap.className = 'expand-wrapper';
-                    let expInnerHtml = '';
+                            <img
+                                src="${thumbUrl}"
+                                onload="if(this.naturalWidth<=120){this.src='${fallbackThumbUrl}';}"
+                                onerror="this.onerror=null;this.src='${fallbackThumbUrl}';"
+                                alt="${headline}"
+                                class="video-thumb-img absolute inset-0 w-full h-full object-cover transition-all duration-500 group-hover/video:scale-[1.03] pointer-events-none z-[2]"
+                            >
 
-                    if (link.isSpotlight) {
-                        const thumbUrl = `https://i.ytimg.com/vi/${link.videoId}/maxresdefault.jpg`;
-                        const fallbackThumbUrl = `https://i.ytimg.com/vi/${link.videoId}/hqdefault.jpg`;
-                        const headline = link.videoTitle || t.spotlightHeadline;
+                            <!-- Initial Click-to-Play Overlay -->
+                            <button type="button" class="video-cover-play group absolute inset-0 z-[6] flex items-center justify-center bg-black/25 hover:bg-black/35 transition-colors cursor-pointer" aria-label="${t.spotlightPlay}">
+                                <span class="w-16 h-16 rounded-full bg-md-primary text-md-onPrimary shadow-m3-3 flex items-center justify-center transition-transform duration-300 ease-bouncy group-hover:scale-110">
+                                    <i class="ph-fill ph-play text-2xl ml-0.5"></i>
+                                </span>
+                            </button>
 
-                        expInnerHtml = `
-                            <div class="relative rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 p-3 flex flex-col gap-2.5 bg-black/5 dark:bg-white/5">
-                                <!-- Ambient Glow Backdrop -->
-                                <div class="absolute -top-6 -left-6 -right-6 h-40 opacity-35 dark:opacity-45 blur-2xl pointer-events-none bg-cover bg-center -z-0" style="background-image: url('${fallbackThumbUrl}');"></div>
+                            <!-- Active Player Tap Layer -->
+                            <button type="button" class="video-tap-layer hidden absolute inset-0 z-[5] w-full h-full bg-transparent cursor-pointer focus:outline-none" aria-label="${t.spotlightPlay}"></button>
+                            <div class="video-center-feedback absolute inset-0 z-[8] flex items-center justify-center pointer-events-none"></div>
 
-                                <!-- Interactive Video Stage -->
-                                <div class="video-stage relative z-10 w-full aspect-video rounded-xl overflow-hidden bg-black border border-white/15 shadow-m3-2 select-none">
-                                    <!-- YouTube API Mount -->
-                                    <div class="yt-player-mount absolute inset-0 w-full h-full pointer-events-none"></div>
+                            <!-- Active Top HUD -->
+                            <div class="video-top-hud hidden absolute top-0 left-0 right-0 z-[10] flex items-center justify-between gap-2 p-2.5 bg-gradient-to-b from-black/75 to-transparent pointer-events-none">
+                                <span class="video-status-badge flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/75 text-white">
+                                    <span class="video-status-dot w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    <span class="video-status-text">${t.spotlightPlayingBadge}</span>
+                                </span>
+                            </div>
 
-                                    <!-- Crisp Thumbnail (Crossfades out once video actually starts playing) -->
-                                    <img
-                                        src="${thumbUrl}"
-                                        onload="if(this.naturalWidth<=120){this.src='${fallbackThumbUrl}';}"
-                                        onerror="this.onerror=null;this.src='${fallbackThumbUrl}';"
-                                        alt="${headline}"
-                                        class="video-thumb-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 pointer-events-none z-[2]"
-                                        loading="lazy"
-                                    >
-
-                                    <!-- Tap Surface (Unmutes on first tap if muted, otherwise toggles play/pause) -->
-                                    <button type="button" class="video-tap-layer absolute inset-0 z-[5] w-full h-full bg-transparent cursor-pointer focus:outline-none" aria-label="${t.spotlightPlay}"></button>
-
-                                    <!-- Center Play/Pause/Volume Pop Feedback -->
-                                    <div class="video-center-feedback absolute inset-0 z-[8] flex items-center justify-center pointer-events-none"></div>
-
-                                    <!-- Top Floating HUD -->
-                                    <div class="video-top-hud absolute top-0 left-0 right-0 z-[10] flex items-center justify-between gap-2 p-2.5 bg-gradient-to-b from-black/70 via-black/25 to-transparent pointer-events-none">
-                                        <span class="video-status-badge flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/55 text-white backdrop-blur-md border border-white/15">
-                                            <span class="video-status-dot w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                                            <span class="video-status-text">${t.spotlightPreviewBadge}</span>
-                                        </span>
-                                        <button type="button" class="video-unmute-pill press-btn pointer-events-auto opacity-0 pointer-events-none scale-90 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/65 hover:bg-black/80 text-white backdrop-blur-md border border-white/20 shadow-md transition-all">
-                                            <i class="ph-bold ph-speaker-high text-xs text-amber-300"></i>
-                                            <span>${t.spotlightTapSound}</span>
+                            <!-- Active Bottom HUD -->
+                            <div class="video-hud hidden absolute bottom-0 left-0 right-0 z-[12] px-3 pt-6 pb-2.5 bg-gradient-to-t from-black/85 via-black/55 to-transparent flex flex-col gap-1.5">
+                                <div class="relative w-full h-4 flex items-center">
+                                    <div class="w-full h-1 rounded-full bg-white/25 overflow-hidden relative">
+                                        <div class="vp-buffer-fill absolute inset-y-0 left-0 bg-white/35 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                                        <div class="vp-progress-fill absolute inset-y-0 left-0 bg-md-primary rounded-full" style="width: 0%;"></div>
+                                    </div>
+                                    <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek" class="video-scrubber absolute inset-0 w-full m-0">
+                                </div>
+                                <div class="flex items-center justify-between gap-1.5 text-white">
+                                    <div class="flex items-center gap-1">
+                                        <button type="button" class="vp-play-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" title="${t.spotlightPause}">
+                                            <i class="vp-play-icon ph-fill ph-pause text-sm"></i>
                                         </button>
+                                        <button type="button" class="vp-mute-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" title="${t.spotlightMute}">
+                                            <i class="vp-mute-icon ph-bold ph-speaker-high text-sm"></i>
+                                        </button>
+                                        <span class="vp-time-label text-[10px] font-medium tabular-nums text-white/90 ml-1">0:00 / 0:00</span>
                                     </div>
-
-                                    <!-- Bottom Liquid Glass Media Control Bar -->
-                                    <div class="video-hud absolute bottom-0 left-0 right-0 z-[12] px-2.5 pt-6 pb-2 bg-gradient-to-t from-black/85 via-black/50 to-transparent flex flex-col gap-1.5">
-                                        <!-- Timeline Scrubber -->
-                                        <div class="relative w-full h-4 flex items-center group/scrub">
-                                            <div class="w-full h-1 rounded-full bg-white/25 overflow-hidden relative">
-                                                <div class="vp-buffer-fill absolute inset-y-0 left-0 bg-white/35 rounded-full transition-all duration-300" style="width: 0%;"></div>
-                                                <div class="vp-progress-fill absolute inset-y-0 left-0 bg-md-primary rounded-full" style="width: 0%;"></div>
-                                            </div>
-                                            <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek" class="video-scrubber absolute inset-0 w-full m-0">
-                                        </div>
-
-                                        <!-- Controls Row -->
-                                        <div class="flex items-center justify-between gap-1.5 text-white">
-                                            <div class="flex items-center gap-1">
-                                                <button type="button" class="vp-play-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/15 flex items-center justify-center transition-colors" title="${t.spotlightPause}" aria-label="${t.spotlightPause}">
-                                                    <i class="vp-play-icon ph-fill ph-play text-sm"></i>
-                                                </button>
-                                                <button type="button" class="vp-mute-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/15 flex items-center justify-center transition-colors" title="${t.spotlightUnmute}" aria-label="${t.spotlightUnmute}">
-                                                    <i class="vp-mute-icon ph-bold ph-speaker-slash text-sm"></i>
-                                                </button>
-                                                <span class="vp-time-label text-[10px] font-medium tabular-nums text-white/90 ml-1">0:00 / 0:00</span>
-                                            </div>
-
-                                            <div class="flex items-center gap-1">
-                                                <button type="button" class="vp-cinema-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/15 flex items-center justify-center transition-colors" title="${t.spotlightCinema}" aria-label="${t.spotlightCinema}">
-                                                    <i class="ph-bold ph-arrows-out text-sm"></i>
-                                                </button>
-                                                <a href="${link.url}" target="_blank" rel="noopener" class="vp-yt-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-red-500/80 backdrop-blur-md border border-white/15 flex items-center justify-center transition-colors" title="${t.spotlightOpenHint}" aria-label="${t.spotlightOpenHint}">
-                                                    <i class="ph-bold ph-arrow-up-right text-sm"></i>
-                                                </a>
-                                            </div>
-                                        </div>
+                                    <div class="flex items-center gap-1">
+                                        <button type="button" class="vp-cinema-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" title="${t.spotlightCinema}">
+                                            <i class="ph-bold ph-arrows-out text-sm"></i>
+                                        </button>
+                                        <a href="${spot.url}" target="_blank" rel="noopener" class="vp-yt-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-red-500 flex items-center justify-center transition-colors" title="${t.spotlightOpenHint}">
+                                            <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                                        </a>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
 
-                                <div class="relative z-10 flex flex-col gap-1 px-0.5">
-                                    <span class="spotlight-headline text-md-onSurface font-bold text-sm sm:text-base leading-snug line-clamp-2">${headline}</span>
-                                    <span class="text-xs text-md-onSurfaceVariant opacity-85 leading-relaxed">${t.spotlightDesc}</span>
-                                </div>
-                                <a href="${link.url}" target="_blank" rel="noopener" class="spotlight-cta-link relative z-10 press-btn w-full py-2.5 bg-md-primary text-md-onPrimary rounded-xl flex items-center justify-center gap-2 text-xs font-bold hover:opacity-90 transition-opacity">
-                                    <i class="ph-bold ph-youtube-logo text-base"></i> ${t.spotlightCta}
+                        <!-- Video Info & Actions -->
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-0.5">
+                            <div class="flex flex-col gap-1 min-w-0">
+                                <h2 class="spotlight-headline text-md-onSurface font-bold text-base sm:text-lg leading-snug line-clamp-2">${headline}</h2>
+                                <p class="text-xs sm:text-sm text-md-onSurfaceVariant">${t.spotlightDesc}</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" id="spotlight-theater-btn" class="press-btn px-3.5 py-2.5 rounded-full bg-md-secondaryContainer text-md-onSecondaryContainer hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
+                                    <i class="ph-bold ph-arrows-out text-sm"></i>
+                                    <span>${t.spotlightCinema}</span>
+                                </button>
+                                <a href="${spot.url}" target="_blank" rel="noopener" class="spotlight-cta-link press-btn px-4 py-2.5 rounded-full bg-md-primary text-md-onPrimary hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
+                                    <i class="ph-bold ph-youtube-logo text-sm"></i>
+                                    <span>YouTube</span>
                                 </a>
                             </div>
-                        `;
-                    } else if (link.id === 'twitch' && link.isLive) {
-                        expInnerHtml = `
-                            <div class="bg-black/5 dark:bg-white/5 p-4 rounded-xl border border-black/10 dark:border-white/10 flex flex-col gap-1">
-                                <span class="text-xs font-bold text-red-500 uppercase tracking-widest flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span> ${t.nowStreaming}</span>
-                                <span class="text-md-onSurface font-bold text-base leading-tight mt-1">${link.streamTitle || 'Live on Twitch!'}</span>
-                                <div class="flex items-center gap-1.5 mt-1"><i class="ph-fill ph-game-controller text-md-primary text-sm"></i><span class="text-md-onSurface font-medium opacity-80 text-sm">${link.streamGame || 'Just Chatting'}</span></div>
+                        </div>
+                    </article>
+
+                    <!-- BENTO ROW 1 RIGHT (5 cols): Stacked Twitch + Discord Cards -->
+                    <div class="lg:col-span-5 flex flex-col gap-4 lg:gap-5">
+                        <!-- Twitch Card -->
+                        <article class="m3-card m3-card-interactive rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex-1 flex flex-col justify-between gap-4 ${isInitialRender ? 'fade-in-up' : ''}" style="${isInitialRender ? 'animation-delay:0.1s' : ''}">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-md-onSurfaceVariant">${t.twitchKicker}</span>
+                                ${tw.isLive
+                                    ? `<span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-red-500/15 text-red-500 px-2.5 py-1 rounded-full border border-red-500/30"><span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>${t.nowStreaming}</span>`
+                                    : `<span class="text-[10px] font-bold uppercase tracking-wider bg-md-surfaceContainerHigh text-md-onSurfaceVariant px-2.5 py-1 rounded-full">${t.twitchOfflineBadge}</span>`
+                                }
                             </div>
-                            <a href="${link.url}" target="_blank" rel="noopener" class="press-btn w-full py-2.5 bg-md-primary text-md-onPrimary rounded-xl flex items-center justify-center gap-2 text-sm font-bold hover:opacity-90 transition-opacity">
-                                <i class="ph-bold ph-video-camera text-base"></i> ${t.watchLive}
-                            </a>
-                        `;
-                    }
-
-                    expWrap.innerHTML = `<div class="expand-inner px-3 pb-3 w-full flex flex-col gap-2.5">${expInnerHtml}</div>`;
-
-                    header.addEventListener('click', function (e) {
-                        hapticTap('light');
-                        createRipple(e);
-                        const isOpen = expWrap.classList.contains('expanded');
-                        const icon = header.querySelector('.expand-icon');
-                        const inner = expWrap.querySelector('.expand-inner');
-                        if (!inner) return;
-
-                        if (isOpen) {
-                            expWrap.style.height = `${expWrap.scrollHeight}px`;
-                            void expWrap.offsetHeight;
-                            expWrap.style.height = '0px';
-                            expWrap.classList.remove('expanded');
-                            if (icon) icon.style.transform = 'rotate(0deg)';
-                            if (link.isSpotlight) {
-                                setTimeout(function () {
-                                    if (!expWrap.classList.contains('expanded')) {
-                                        destroyActiveSpotlightPlayer();
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-md-secondaryContainer flex items-center justify-center shrink-0">
+                                    ${getLogoSvg('twitch', 'w-6 h-6')}
+                                </div>
+                                <div class="flex flex-col gap-1 min-w-0">
+                                    <h2 class="font-display text-2xl tracking-wide text-md-onSurface leading-none">ir_fabi</h2>
+                                    ${tw.isLive
+                                        ? `<p class="text-sm font-bold text-md-onSurface line-clamp-2 mt-1">${tw.streamTitle || 'Live on Twitch!'}</p>
+                                           <span class="text-xs text-md-primary font-medium flex items-center gap-1"><i class="ph-fill ph-game-controller"></i>${tw.streamGame || 'Just Chatting'}</span>`
+                                        : `<p class="text-xs sm:text-sm text-md-onSurfaceVariant leading-relaxed mt-1">${t.twitchOfflineDesc}</p>`
                                     }
-                                }, 300);
-                            }
-                        } else {
-                            expWrap.classList.add('expanded');
-                            expWrap.style.height = `${inner.scrollHeight}px`;
-                            if (icon) icon.style.transform = 'rotate(180deg)';
-                            if (link.isSpotlight && link.videoId) {
-                                destroyActiveSpotlightPlayer();
-                                activeSpotlightController = createSpotlightPlayerController(expWrap, link);
-                            }
-                            setTimeout(function () {
-                                if (expWrap.classList.contains('expanded')) expWrap.style.height = 'auto';
-                            }, 360);
-                        }
-                    });
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pt-1">
+                                <a href="${tw.url}" target="_blank" rel="noopener" class="magnetic-cta press-btn w-full sm:w-max px-5 py-2.5 rounded-full bg-md-primary text-md-onPrimary hover:opacity-90 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                                    <i class="ph-bold ${tw.isLive ? 'ph-video-camera' : 'ph-arrow-up-right'} text-base"></i>
+                                    <span>${tw.isLive ? t.watchLive : t.twitchCta}</span>
+                                </a>
+                            </div>
+                        </article>
 
-                    card.appendChild(header);
-                    card.appendChild(expWrap);
-                } else {
-                    const a = document.createElement('a');
-                    a.href = link.url;
-                    a.target = '_blank';
-                    a.rel = 'noopener';
-                    a.className = 'group ripple-surface flex items-center p-2 w-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors no-underline touch-manipulation select-none';
-                    a.innerHTML = rowHtml;
-                    attachRippleListeners(a);
-                    card.appendChild(a);
+                        <!-- Discord Community Card -->
+                        <article class="m3-card m3-card-interactive rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex-1 flex flex-col justify-between gap-4 ${isInitialRender ? 'fade-in-up' : ''}" style="${isInitialRender ? 'animation-delay:0.15s' : ''}">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-md-onSurfaceVariant">${t.discordKicker}</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider bg-md-secondaryContainer text-md-onSecondaryContainer px-2.5 py-1 rounded-full">DISCORD</span>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-md-secondaryContainer flex items-center justify-center shrink-0">
+                                    ${getLogoSvg('discord', 'w-6 h-6')}
+                                </div>
+                                <div class="flex flex-col gap-1 min-w-0">
+                                    <h2 class="font-display text-2xl tracking-wide text-md-onSurface leading-none">${dc.name}</h2>
+                                    <p class="text-xs sm:text-sm text-md-onSurfaceVariant leading-relaxed mt-1">${t.discordDesc}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pt-1">
+                                <a href="${dc.url}" target="_blank" rel="noopener" class="magnetic-cta press-btn w-full sm:w-max px-5 py-2.5 rounded-full bg-md-primaryContainer text-md-onPrimaryContainer hover:opacity-90 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                                    <i class="ph-bold ph-chats-circle text-base"></i>
+                                    <span>${t.discordCta}</span>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- BENTO ROW 2 (12 cols): Full-Width Socials & Channels Dock -->
+                    <section class="lg:col-span-12 m3-card rounded-[28px] p-5 sm:p-6 lg:p-7 shadow-m3-1 flex flex-col gap-4 ${isInitialRender ? 'fade-in-up' : ''}" style="${isInitialRender ? 'animation-delay:0.2s' : ''}">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-md-onSurfaceVariant">${t.socialsKicker}</span>
+                            <h2 class="font-display text-2xl sm:text-3xl tracking-wide text-md-onSurface leading-tight">${t.socialsTitle}</h2>
+                            <p class="text-xs sm:text-sm text-md-onSurfaceVariant">${t.socialsSub}</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            ${CONFIG.socials.map(function (s) {
+                                return `
+                                    <a href="${s.url}" target="_blank" rel="noopener" class="bento-tile group ripple-surface m3-tile rounded-[20px] p-3.5 sm:p-4 flex items-center gap-3.5 hover:bg-md-surfaceContainerHighest no-underline touch-manipulation select-none">
+                                        <div class="w-11 h-11 rounded-[14px] bg-md-secondaryContainer text-md-onSecondaryContainer group-hover:bg-md-primaryContainer group-hover:text-md-onPrimaryContainer flex items-center justify-center shrink-0 transition-all duration-300 ease-bouncy group-hover:scale-110">
+                                            ${getLogoSvg(s.id, 'w-6 h-6')}
+                                        </div>
+                                        <div class="flex flex-col min-w-0 flex-1">
+                                            <span class="font-display text-base sm:text-lg tracking-wide text-md-onSurface group-hover:text-md-primary transition-colors truncate">${s.name}</span>
+                                            <span class="text-xs text-md-onSurfaceVariant truncate">${s.subtitle}</span>
+                                        </div>
+                                        <div class="w-8 h-8 rounded-full bg-md-surfaceContainer text-md-onSurfaceVariant group-hover:bg-md-primaryContainer group-hover:text-md-onPrimaryContainer flex items-center justify-center shrink-0 transition-colors">
+                                            <i class="ph-bold ph-arrow-up-right text-sm transition-transform duration-300 ease-bouncy group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                                        </div>
+                                    </a>
+                                `;
+                            }).join('')}
+                        </div>
+                    </section>
+                `;
+
+                // Attach ripples & magnetic pull
+                container.querySelectorAll('.bento-tile').forEach(function (tile) {
+                    attachRippleListeners(tile);
+                    attachMagneticBehaviour(tile, 7);
+                });
+                container.querySelectorAll('.magnetic-cta').forEach(function (cta) {
+                    attachMagneticBehaviour(cta, 5);
+                });
+
+                // Spotlight click-to-play & Theater Mode button
+                const spotlightCard = document.getElementById('spotlight-card');
+                const coverPlayBtn = spotlightCard && spotlightCard.querySelector('.video-cover-play');
+                if (coverPlayBtn && spotlightCard) {
+                    coverPlayBtn.addEventListener('click', function () {
+                        hapticTap('medium');
+                        destroyActiveSpotlightPlayer();
+                        activeSpotlightController = createSpotlightPlayerController(spotlightCard, spot);
+                    });
                 }
 
-                return { card: card, linkId: linkId, displayName: displayName };
-            }
-
-            function renderLinks() {
-                destroyActiveSpotlightPlayer();
-
-                const container = document.getElementById('links-container');
-                const pillContainer = document.getElementById('bottom-pill');
-                if (!container || !pillContainer) return;
-
-                container.innerHTML = '';
-                pillContainer.innerHTML = '';
-
-                if (linkObserver) linkObserver.disconnect();
-                renderedLinks = [];
-
-                if ('IntersectionObserver' in window) {
-                    linkObserver = new IntersectionObserver(function (entries) {
-                        entries.forEach(function (entry) {
-                            const item = renderedLinks.find(function (x) { return x.id === entry.target.dataset.id; });
-                            if (item) item.isVisible = entry.isIntersecting;
-                        });
-                        renderBottomPill();
-                    }, { threshold: 0.1 });
-                }
-
-                // Live Twitch floats to top; all 7 links render as separate uniform compact capsules
-                const sorted = [...CONFIG.links].sort(function (a, b) {
-                    if (a.isLive && !b.isLive) return -1;
-                    if (!a.isLive && b.isLive) return 1;
-                    return 0;
-                });
-
-                sorted.forEach(function (link, idx) {
-                    const created = createLinkCardElement(link, idx);
-                    container.appendChild(created.card);
-                    renderedLinks.push({ id: created.linkId, isVisible: true, element: created.card });
-                    if (linkObserver) linkObserver.observe(created.card);
-
-                    const pillBtn = document.createElement('button');
-                    pillBtn.type = 'button';
-                    pillBtn.id = `pill-btn-${created.linkId}`;
-                    pillBtn.title = created.displayName;
-                    pillBtn.setAttribute('aria-label', created.displayName);
-                    pillBtn.className = 'overflow-hidden min-w-0 p-0 transition-all duration-500 ease-bouncy flex items-center justify-center shrink-0 rounded-full bg-md-secondaryContainer/40 hover:bg-md-primaryContainer/60 w-0 h-10 opacity-0 scale-50 mx-0 pointer-events-none touch-manipulation';
-                    pillBtn.innerHTML = `<div class="w-5 h-5 shrink-0 flex items-center justify-center">${getLogoSvg(link.id, 'w-5 h-5')}</div>`;
-                    pillBtn.addEventListener('click', function () {
-                        if (isAboutPageOpen) setPage('links');
-                        created.card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        created.card.classList.add('ring-4', 'ring-md-primary/50', 'scale-[1.02]');
-                        setTimeout(function () {
-                            created.card.classList.remove('ring-4', 'ring-md-primary/50', 'scale-[1.02]');
-                        }, 750);
+                const theaterBtn = document.getElementById('spotlight-theater-btn');
+                if (theaterBtn) {
+                    theaterBtn.addEventListener('click', function () {
+                        destroyActiveSpotlightPlayer();
+                        openCinemaModal(spot, 0);
                     });
-                    pillContainer.appendChild(pillBtn);
-                });
-            }
-
-            function renderBottomPill() {
-                const pill = document.getElementById('bottom-pill');
-                if (!pill) return;
-                let hiddenCount = 0;
-                renderedLinks.forEach(function (item) {
-                    const btn = document.getElementById(`pill-btn-${item.id}`);
-                    if (!btn) return;
-                    if (!item.isVisible) {
-                        hiddenCount++;
-                        btn.style.width = '40px';
-                        btn.style.margin = '0 4px';
-                        btn.style.opacity = '1';
-                        btn.style.transform = 'scale(1)';
-                        btn.style.pointerEvents = 'auto';
-                    } else {
-                        btn.style.width = '0px';
-                        btn.style.margin = '0px';
-                        btn.style.opacity = '0';
-                        btn.style.transform = 'scale(0.5)';
-                        btn.style.pointerEvents = 'none';
-                    }
-                });
-                const show = hiddenCount > 0 && !isAboutPageOpen;
-                pill.classList.toggle('translate-y-0', show);
-                pill.classList.toggle('opacity-100', show);
-                pill.classList.toggle('scale-100', show);
-                pill.classList.toggle('translate-y-24', !show);
-                pill.classList.toggle('opacity-0', !show);
-                pill.classList.toggle('scale-95', !show);
+                }
             }
 
             /* =========================================================
-               7. POINTER SHEEN, OVERSCROLL & DRAGGABLE FAB
+               8. DRAGGABLE MATERIAL 3 FAB
                ========================================================= */
-            function setupGlassSheen() {
-                try {
-                    if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
-                } catch (e) { return; }
-                document.addEventListener('pointermove', function (e) {
-                    const target = e.target && e.target.closest ? e.target.closest('.glass-sheen') : null;
-                    if (!target) return;
-                    const r = target.getBoundingClientRect();
-                    target.style.setProperty('--mouse-x', `${e.clientX - r.left}px`);
-                    target.style.setProperty('--mouse-y', `${e.clientY - r.top}px`);
-                }, { passive: true });
-            }
-
             function setupDraggableFAB() {
                 const fab = document.getElementById('fab-container');
                 const iconView = document.getElementById('fab-icon-view');
@@ -2581,7 +2396,7 @@
                         if (!isFabExpanded) return;
                         panelView.style.opacity = '1';
                         panelView.style.pointerEvents = 'auto';
-                    }, 140);
+                    }, 120);
                 }
 
                 function collapseFAB(e) {
@@ -2595,7 +2410,7 @@
                     setTimeout(function () {
                         if (isFabExpanded) return;
                         iconView.style.opacity = '1';
-                    }, 140);
+                    }, 120);
                 }
 
                 collapseFabFn = collapseFAB;
@@ -2637,17 +2452,11 @@
                         const winH = window.innerHeight;
                         const pos = { left: 'auto', right: 'auto', top: 'auto', bottom: 'auto' };
 
-                        if (rect.left + rect.width / 2 > winW / 2) {
-                            pos.right = `${Math.max(16, Math.round(winW - rect.right))}px`;
-                        } else {
-                            pos.left = `${Math.max(16, Math.round(rect.left))}px`;
-                        }
+                        if (rect.left + rect.width / 2 > winW / 2) pos.right = `${Math.max(16, Math.round(winW - rect.right))}px`;
+                        else pos.left = `${Math.max(16, Math.round(rect.left))}px`;
 
-                        if (rect.top + rect.height / 2 > winH / 2) {
-                            pos.bottom = `${Math.max(16, Math.round(winH - rect.bottom))}px`;
-                        } else {
-                            pos.top = `${Math.max(16, Math.round(rect.top))}px`;
-                        }
+                        if (rect.top + rect.height / 2 > winH / 2) pos.bottom = `${Math.max(16, Math.round(winH - rect.bottom))}px`;
+                        else pos.top = `${Math.max(16, Math.round(rect.top))}px`;
 
                         fab.style.left = pos.left;
                         fab.style.right = pos.right;
@@ -2681,47 +2490,24 @@
                 closeBtn.addEventListener('click', collapseFAB);
 
                 function onOutsideInteraction(e) {
-                    if (isFabExpanded && !fab.contains(e.target)) {
-                        collapseFAB(e);
-                    }
+                    if (isFabExpanded && !fab.contains(e.target)) collapseFAB(e);
                 }
                 document.addEventListener('mousedown', onOutsideInteraction);
                 document.addEventListener('touchstart', onOutsideInteraction, { passive: true });
             }
 
             /* =========================================================
-               8. SPOTLIGHT METADATA, TWITCH LIVE CHECK & STATIC CONTROLS
+               9. TWITCH LIVE CHECK & KEYBOARD / STATIC CONTROLS
                ========================================================= */
-            async function fetchSpotlightMetadata() {
-                const spotlight = CONFIG.links.find(function (l) { return l.isSpotlight && l.videoId; });
-                if (!spotlight) return;
-                try {
-                    const cleanUrl = `https://www.youtube.com/watch?v=${spotlight.videoId}`;
-                    const res = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(cleanUrl)}`);
-                    if (!res.ok) return;
-                    const data = await res.json();
-                    if (data && data.title) {
-                        spotlight.videoTitle = data.title;
-                        document.querySelectorAll('.spotlight-headline').forEach(function (el) {
-                            el.textContent = data.title;
-                        });
-                    }
-                } catch (e) {}
-            }
-
             async function checkTwitchLiveStatus() {
-                const twitchLink = CONFIG.links.find(function (l) { return l.id === 'twitch'; });
-                if (!twitchLink) return;
-
                 try {
                     const params = new URLSearchParams(window.location.search);
                     if (params.get('live') === '1') {
-                        twitchLink.isLive = true;
-                        twitchLink.isExpandable = true;
-                        twitchLink.streamTitle = 'LIVE TEST: Mario Odyssey Chaos & Chatting!';
-                        twitchLink.streamGame = 'Super Mario Odyssey';
+                        CONFIG.twitch.isLive = true;
+                        CONFIG.twitch.streamTitle = 'LIVE TEST: Mario Odyssey Chaos & Chatting!';
+                        CONFIG.twitch.streamGame = 'Super Mario Odyssey';
                         renderHeader();
-                        renderLinks();
+                        renderBentoLinks();
                         return;
                     }
                 } catch (e) {}
@@ -2735,12 +2521,11 @@
                             fetch('https://decapi.me/twitch/title/ir_fabi').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }),
                             fetch('https://decapi.me/twitch/game/ir_fabi').then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; })
                         ]);
-                        twitchLink.isLive = true;
-                        twitchLink.isExpandable = true;
-                        twitchLink.streamTitle = resPair[0] || 'Live on Twitch!';
-                        twitchLink.streamGame = resPair[1] || 'Just Chatting';
+                        CONFIG.twitch.isLive = true;
+                        CONFIG.twitch.streamTitle = resPair[0] || 'Live on Twitch!';
+                        CONFIG.twitch.streamGame = resPair[1] || 'Just Chatting';
                         renderHeader();
-                        renderLinks();
+                        renderBentoLinks();
                     }
                 } catch (e) {}
             }
@@ -2758,18 +2543,6 @@
 
                 const langBtn = document.getElementById('lang-toggle');
                 if (langBtn) langBtn.addEventListener('click', function () { toggleLanguage(); });
-
-                document.querySelectorAll('[data-surface-opt]').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        setSurfaceMode(btn.getAttribute('data-surface-opt'), true);
-                    });
-                });
-
-                document.querySelectorAll('[data-bg-opt]').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        setBackgroundStyle(btn.getAttribute('data-bg-opt'), true);
-                    });
-                });
 
                 document.querySelectorAll('.theme-btn').forEach(function (btn) {
                     btn.addEventListener('click', function (e) {
@@ -2830,24 +2603,36 @@
                     });
                 }
 
+                /* Desktop Keyboard Shortcuts */
                 document.addEventListener('keydown', function (e) {
-                    if (e.key === 'Escape') {
+                    if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+                    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+                    const key = e.key.toLowerCase();
+                    if (key === 'escape') {
                         if (isCinemaOpen) closeCinemaModal();
                         else if (isQrOpen) closeQrModal();
                         else if (isFabExpanded && typeof collapseFabFn === 'function') collapseFabFn();
                         else if (isAboutPageOpen) setPage('links');
+                    } else if (key === 't' && !isCinemaOpen) {
+                        executeThemeTransition(function () { toggleDarkMode(); }, { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 });
+                    } else if (key === 'l' && !isCinemaOpen) {
+                        toggleLanguage();
+                    } else if (key === 'a' && !isCinemaOpen && !isQrOpen) {
+                        setPage(isAboutPageOpen ? 'links' : 'about');
+                    } else if (key === 'q' && !isCinemaOpen) {
+                        if (isQrOpen) closeQrModal();
+                        else openQrModal();
                     }
                 });
             }
 
             /* =========================================================
-               9. PREFERENCES & INITIALIZATION
+               10. PREFERENCES & INITIALIZATION
                ========================================================= */
             function applySavedPreferences() {
                 const prefs = loadPrefs();
                 if (typeof prefs.dark === 'boolean') toggleDarkMode(prefs.dark);
-                setSurfaceMode(ALLOWED_SURFACES.includes(prefs.surface) ? prefs.surface : 'liquid', false);
-                setBackgroundStyle(ALLOWED_BGS.includes(prefs.bg) ? prefs.bg : 'blobs', false);
 
                 if (ALLOWED_LANGS.includes(prefs.lang)) {
                     currentLang = prefs.lang;
@@ -2876,10 +2661,9 @@
                     renderHeader();
                     renderAboutPage();
                     setupAboutAccordions();
-                    renderLinks();
+                    renderBentoLinks();
                     setupDraggableFAB();
-                    setupGlassSheen();
-                    fetchSpotlightMetadata();
+                    syncLatestYouTubeVideo();
                     checkTwitchLiveStatus();
                     setTimeout(function () { isInitialRender = false; }, 160);
                 } catch (err) {
