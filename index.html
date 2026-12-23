@@ -50,8 +50,9 @@
                         }
                     },
                     transitionTimingFunction: {
-                        bouncy: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-                        m3: 'cubic-bezier(0.05, 0.7, 0.1, 1)'
+                        m3: 'cubic-bezier(0.2, 0, 0, 1)',
+                        m3Decel: 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+                        expressive: 'cubic-bezier(0.28, 1.18, 0.32, 1)'
                     }
                 }
             }
@@ -247,7 +248,7 @@
         }
 
         /* =========================================================
-           2. PURE MATERIAL 3 SURFACES & ELEVATION
+           2. PURE MATERIAL 3 SURFACES & FLUID ELEVATION
            ========================================================= */
         ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
         ::view-transition-old(root) { z-index: 1; }
@@ -256,52 +257,125 @@
         body {
             -webkit-tap-highlight-color: transparent;
             overscroll-behavior-y: none;
-            transition: background-color 0.24s ease, color 0.24s ease;
+            transition: background-color 0.36s cubic-bezier(0.2, 0, 0, 1), color 0.3s ease;
         }
 
         :root { --shadow-op-1: 0.12; --shadow-op-2: 0.08; }
         .dark { --shadow-op-1: 0.42; --shadow-op-2: 0.28; }
         .shadow-m3-1 { box-shadow: 0 1px 2px rgba(0, 0, 0, var(--shadow-op-1)), 0 1px 3px 1px rgba(0, 0, 0, var(--shadow-op-2)); }
         .shadow-m3-2 { box-shadow: 0 2px 6px 2px rgba(0, 0, 0, var(--shadow-op-2)), 0 1px 2px rgba(0, 0, 0, var(--shadow-op-1)); }
-        .shadow-m3-3 { box-shadow: 0 4px 8px 3px rgba(0, 0, 0, var(--shadow-op-2)), 0 1px 3px rgba(0, 0, 0, var(--shadow-op-1)); }
+        .shadow-m3-3 { box-shadow: 0 4px 10px 3px rgba(0, 0, 0, var(--shadow-op-2)), 0 1px 3px rgba(0, 0, 0, var(--shadow-op-1)); }
 
         .m3-card {
             background-color: var(--md-surface-container-low);
             border: 1px solid var(--md-outline-variant);
-            transition: transform 280ms cubic-bezier(0.05, 0.7, 0.1, 1),
-                        box-shadow 280ms cubic-bezier(0.05, 0.7, 0.1, 1),
-                        border-color 240ms ease,
-                        background-color 240ms ease;
+            transition: transform 360ms cubic-bezier(0.05, 0.7, 0.1, 1),
+                        box-shadow 340ms cubic-bezier(0.2, 0, 0, 1),
+                        border-color 280ms ease,
+                        background-color 320ms ease;
         }
         .m3-card-interactive:hover {
-            transform: translateY(-2px);
-            border-color: color-mix(in srgb, var(--md-primary) 42%, var(--md-outline-variant));
-            box-shadow: 0 4px 12px 2px rgba(0, 0, 0, var(--shadow-op-2)), 0 2px 4px rgba(0, 0, 0, var(--shadow-op-1));
+            transform: translateY(-2.5px);
+            border-color: color-mix(in srgb, var(--md-primary) 45%, var(--md-outline-variant));
+            box-shadow: 0 8px 20px 2px rgba(0, 0, 0, var(--shadow-op-2)), 0 2px 6px rgba(0, 0, 0, var(--shadow-op-1));
         }
+        .m3-card-interactive:hover .card-badge-icon {
+            transform: scale(1.08) rotate(-4deg);
+            border-radius: 18px;
+            background-color: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+        }
+        .card-badge-icon {
+            transition: transform 340ms cubic-bezier(0.28, 1.18, 0.32, 1),
+                        border-radius 320ms cubic-bezier(0.2, 0, 0, 1),
+                        background-color 260ms ease,
+                        color 260ms ease;
+        }
+
         .m3-tile {
             background-color: var(--md-surface-container-high);
             border: 1px solid color-mix(in srgb, var(--md-outline-variant) 65%, transparent);
-            transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
-                        background-color 220ms ease,
-                        border-color 220ms ease,
-                        box-shadow 220ms ease;
+            transition: background-color 260ms ease,
+                        border-color 260ms ease,
+                        border-radius 280ms cubic-bezier(0.2, 0, 0, 1),
+                        transform 240ms cubic-bezier(0.2, 0, 0, 1),
+                        box-shadow 280ms ease;
+            will-change: translate, transform;
         }
         .m3-tile:hover {
-            border-color: color-mix(in srgb, var(--md-primary) 45%, var(--md-outline-variant));
+            border-color: color-mix(in srgb, var(--md-primary) 50%, var(--md-outline-variant));
+            box-shadow: 0 5px 14px rgba(0, 0, 0, var(--shadow-op-2));
         }
         .m3-floating {
             background-color: var(--md-surface-container-highest);
             border: 1px solid var(--md-outline-variant);
+            transition: background-color 300ms ease, border-color 300ms ease;
         }
 
         /* =========================================================
-           3. MATERIAL 3 MOTION, MAGNETIC PULL, PARTICLES & RIPPLE
+           3. FLUID MATERIAL 3 MOTION IN ALL PLACES
            ========================================================= */
+        .m3-morph-pill {
+            border-radius: 9999px;
+            transition: transform 260ms cubic-bezier(0.28, 1.18, 0.32, 1),
+                        border-radius 260ms cubic-bezier(0.2, 0, 0, 1),
+                        background-color 220ms ease,
+                        color 220ms ease,
+                        opacity 200ms ease,
+                        box-shadow 240ms ease;
+            will-change: translate, transform;
+        }
+        .m3-morph-pill:hover { box-shadow: 0 3px 10px rgba(0, 0, 0, var(--shadow-op-2)); }
+        .m3-morph-pill:hover .cta-arrow { transform: translate(2px, -2px); }
+        .m3-morph-pill:active {
+            transform: scale(0.955);
+            border-radius: 14px;
+        }
+        .cta-arrow { transition: transform 260ms cubic-bezier(0.28, 1.18, 0.32, 1); }
+
+        .bento-tile:active {
+            transform: scale(0.975);
+            border-radius: 14px;
+        }
+
+        .press-btn {
+            transition: transform 240ms cubic-bezier(0.28, 1.18, 0.32, 1),
+                        border-radius 240ms cubic-bezier(0.2, 0, 0, 1),
+                        opacity 180ms ease,
+                        background-color 220ms ease,
+                        color 220ms ease;
+        }
+        .press-btn:active { transform: scale(0.93); }
+
+        @keyframes gentleBreath {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.028); }
+        }
+        .avatar-breath { animation: gentleBreath 5.5s ease-in-out infinite; }
+        .avatar-breath:hover { animation-play-state: paused; }
+
+        @keyframes playRingPulse {
+            0% { transform: scale(1); opacity: 0.55; }
+            70% { transform: scale(1.42); opacity: 0; }
+            100% { transform: scale(1.42); opacity: 0; }
+        }
+        .play-ring-pulse::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            border: 2px solid var(--md-primary);
+            animation: playRingPulse 2.4s cubic-bezier(0.2, 0, 0, 1) infinite;
+            pointer-events: none;
+        }
+
+        .hdr-icon-btn:hover i { transform: scale(1.14) rotate(-8deg); }
+        .hdr-icon-btn i { transition: transform 260ms cubic-bezier(0.28, 1.18, 0.32, 1); }
+
         @keyframes letterWobble {
             0%   { transform: translateY(0) rotate(0deg) scale(1); }
-            30%  { transform: translateY(-8px) rotate(-6deg) scale(1.12); color: var(--md-primary); }
-            55%  { transform: translateY(2px) rotate(5deg) scale(0.96); color: var(--md-primary); }
-            80%  { transform: translateY(-2px) rotate(-2deg) scale(1.03); }
+            35%  { transform: translateY(-7px) rotate(-4deg) scale(1.08); color: var(--md-primary); }
+            65%  { transform: translateY(1.5px) rotate(3deg) scale(0.98); color: var(--md-primary); }
             100% { transform: translateY(0) rotate(0deg) scale(1); }
         }
         .wobble-char {
@@ -310,25 +384,17 @@
             will-change: transform;
         }
         .wobble-wave-active .wobble-char {
-            animation: letterWobble 560ms cubic-bezier(0.34, 1.56, 0.64, 1);
-            animation-delay: calc(var(--char-index, 0) * 42ms);
+            animation: letterWobble 520ms cubic-bezier(0.2, 0, 0, 1);
+            animation-delay: calc(var(--char-index, 0) * 38ms);
         }
 
-        .press-btn {
-            transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
-                        opacity 180ms ease,
-                        background-color 200ms ease,
-                        color 200ms ease;
-        }
-        .press-btn:active { transform: scale(0.94); }
-        .bento-tile:active { transform: scale(0.975) !important; }
-
+        /* M3 Ripple */
         .ripple-surface { position: relative; overflow: hidden; transform: translateZ(0); }
         .ripple {
             position: absolute;
             border-radius: 50%;
             transform: scale(0);
-            animation: rippleAnim 420ms linear;
+            animation: rippleAnim 500ms cubic-bezier(0.2, 0, 0, 1);
             background-color: currentColor;
             opacity: 0;
             pointer-events: none;
@@ -339,42 +405,58 @@
             100% { transform: scale(4); opacity: 0; }
         }
 
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(18px) scale(0.985);
-            animation: fadeInUp 0.48s cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
-        }
-        @keyframes fadeInUp {
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        /* Avatar Morph Confetti Particles */
+        /* M3 Geometric Particle Burst */
         @keyframes shapeParticleBurst {
-            0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
-            100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot)); opacity: 0; }
+            0%   { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 0.95; }
+            70%  { opacity: 0.75; }
+            100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.95) rotate(var(--rot)); opacity: 0; }
         }
         .m3-particle {
             position: fixed;
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             background-color: var(--md-primary);
             pointer-events: none;
-            z-index: 95;
-            animation: shapeParticleBurst 580ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            z-index: 10000;
+            animation: shapeParticleBurst 560ms cubic-bezier(0.2, 0, 0, 1) forwards;
+        }
+
+        /* Active Color Swatch Checkmark */
+        .theme-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 260ms cubic-bezier(0.28, 1.18, 0.32, 1), box-shadow 220ms ease;
+        }
+        .theme-btn:hover { transform: scale(1.14); }
+        .theme-btn:active { transform: scale(0.9); }
+        .theme-btn .swatch-check {
+            opacity: 0;
+            transform: scale(0.35) rotate(-24deg);
+            transition: transform 280ms cubic-bezier(0.28, 1.18, 0.32, 1), opacity 180ms ease;
+            color: #ffffff;
+            font-size: 14px;
+            pointer-events: none;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+        }
+        .theme-btn.is-active .swatch-check {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
         }
 
         /* M3 Indeterminate Linear Progress Bar (YouTube Sync) */
         @keyframes m3ProgressSlide {
-            0% { transform: translateX(-100%) scaleX(0.35); }
-            50% { transform: translateX(30%) scaleX(0.6); }
+            0%   { transform: translateX(-100%) scaleX(0.35); }
+            50%  { transform: translateX(30%) scaleX(0.6); }
             100% { transform: translateX(120%) scaleX(0.35); }
         }
         .m3-sync-bar {
             animation: m3ProgressSlide 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
         }
 
-        .expand-wrapper { height: 0; overflow: hidden; transition: height 320ms cubic-bezier(0.2, 0, 0, 1); will-change: height; }
-        .expand-inner { opacity: 0; transform: translateY(-4px); transform-origin: top; transition: transform 300ms cubic-bezier(0.2, 0, 0, 1), opacity 220ms ease-out; }
+        .expand-wrapper { height: 0; overflow: hidden; transition: height 360ms cubic-bezier(0.05, 0.7, 0.1, 1); will-change: height; }
+        .expand-inner { opacity: 0; transform: translateY(-6px); transform-origin: top; transition: transform 340ms cubic-bezier(0.05, 0.7, 0.1, 1), opacity 240ms ease-out; }
         .expand-wrapper.expanded .expand-inner { opacity: 1; transform: translateY(0); }
 
         @media (prefers-reduced-motion: reduce) {
@@ -388,85 +470,43 @@
         /* =========================================================
            4. SPOTLIGHT VIDEO PLAYER STYLES
            ========================================================= */
-        .video-stage iframe {
-            width: 100% !important;
-            height: 100% !important;
-            border: 0;
-        }
-        .video-hud, .video-top-hud {
-            transition: opacity 220ms ease, transform 240ms cubic-bezier(0.2, 0, 0, 1);
-        }
-        .video-stage.hud-hidden .video-hud {
-            opacity: 0;
-            transform: translateY(8px);
-            pointer-events: none;
-        }
-        .video-stage.hud-hidden .video-top-hud {
-            opacity: 0;
-            transform: translateY(-6px);
-            pointer-events: none;
-        }
-        .video-scrubber {
-            -webkit-appearance: none;
-            appearance: none;
-            background: transparent;
-            cursor: pointer;
-            height: 18px;
-        }
+        .video-stage iframe { width: 100% !important; height: 100% !important; border: 0; }
+        .video-hud, .video-top-hud { transition: opacity 260ms ease, transform 280ms cubic-bezier(0.2, 0, 0, 1); }
+        .video-stage.hud-hidden .video-hud { opacity: 0; transform: translateY(8px); pointer-events: none; }
+        .video-stage.hud-hidden .video-top-hud { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+        .video-scrubber { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; height: 18px; }
         .video-scrubber:focus { outline: none; }
-        .video-scrubber::-webkit-slider-runnable-track {
-            height: 4px;
-            border-radius: 9999px;
-            background: transparent;
-        }
+        .video-scrubber::-webkit-slider-runnable-track { height: 4px; border-radius: 9999px; background: transparent; }
         .video-scrubber::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 2px solid var(--md-primary);
-            margin-top: -4px;
-            transform: scale(0.9);
-            transition: transform 160ms ease;
+            -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 50%;
+            background: #ffffff; border: 2px solid var(--md-primary); margin-top: -4px;
+            transform: scale(0.9); transition: transform 200ms cubic-bezier(0.28, 1.18, 0.32, 1);
         }
-        .video-scrubber:hover::-webkit-slider-thumb,
-        .video-scrubber:active::-webkit-slider-thumb {
-            transform: scale(1.2);
-        }
-        .video-scrubber::-moz-range-track {
-            height: 4px;
-            border-radius: 9999px;
-            background: transparent;
-        }
-        .video-scrubber::-moz-range-thumb {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 2px solid var(--md-primary);
-        }
+        .video-scrubber:hover::-webkit-slider-thumb, .video-scrubber:active::-webkit-slider-thumb { transform: scale(1.25); }
+        .video-scrubber::-moz-range-track { height: 4px; border-radius: 9999px; background: transparent; }
+        .video-scrubber::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #ffffff; border: 2px solid var(--md-primary); }
         @keyframes centerPop {
             0% { transform: scale(0.76); opacity: 0.95; }
             60% { transform: scale(1.06); opacity: 0.9; }
             100% { transform: scale(1.2); opacity: 0; }
         }
-        .center-feedback-pop {
-            animation: centerPop 420ms cubic-bezier(0.2, 0, 0, 1) forwards;
-        }
+        .center-feedback-pop { animation: centerPop 420ms cubic-bezier(0.2, 0, 0, 1) forwards; }
 
         /* =========================================================
-           5. DRAGGABLE MATERIAL 3 FAB
+           5. DRAGGABLE MATERIAL 3 FAB WITH FLUID MORPH
            ========================================================= */
         #fab-container {
             touch-action: none;
             position: fixed;
-            transition: width 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        height 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        border-radius 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        background-color 0.24s ease,
-                        left 0.32s ease, right 0.32s ease, top 0.32s ease, bottom 0.32s ease;
+            transition: width 0.38s cubic-bezier(0.05, 0.7, 0.1, 1),
+                        height 0.38s cubic-bezier(0.05, 0.7, 0.1, 1),
+                        border-radius 0.38s cubic-bezier(0.05, 0.7, 0.1, 1),
+                        background-color 0.28s ease,
+                        transform 0.26s cubic-bezier(0.28, 1.18, 0.32, 1),
+                        left 0.4s cubic-bezier(0.05, 0.7, 0.1, 1),
+                        right 0.4s cubic-bezier(0.05, 0.7, 0.1, 1),
+                        top 0.4s cubic-bezier(0.05, 0.7, 0.1, 1),
+                        bottom 0.4s cubic-bezier(0.05, 0.7, 0.1, 1);
         }
         .fab-collapsed {
             width: 56px !important;
@@ -477,8 +517,9 @@
             border-color: transparent !important;
             cursor: grab !important;
         }
-        .fab-collapsed:hover { transform: scale(1.06); }
-        .fab-collapsed:active { cursor: grabbing !important; transform: scale(0.95); }
+        .fab-collapsed:hover { transform: scale(1.07); border-radius: 20px !important; }
+        .fab-collapsed:hover #fab-palette-icon { transform: rotate(20deg) scale(1.08); }
+        .fab-collapsed:active { cursor: grabbing !important; transform: scale(0.93); border-radius: 14px !important; }
         .fab-expanded {
             width: 312px !important;
             height: 292px !important;
@@ -486,6 +527,7 @@
             border-radius: 28px !important;
             cursor: default !important;
         }
+        #fab-palette-icon { transition: transform 300ms cubic-bezier(0.28, 1.18, 0.32, 1); }
 
         @media (max-width: 639px) {
             #fab-container.fab-expanded {
@@ -504,7 +546,7 @@
     </style>
     <style id="custom-theme-style"></style>
 </head>
-<body class="text-md-onSurface bg-md-bodyBg min-h-screen w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10 relative selection:bg-md-primaryContainer selection:text-md-onPrimaryContainer overflow-x-hidden flex flex-col">
+<body class="text-md-onSurface bg-md-bodyBg min-h-screen w-full px-4 pt-6 pb-24 sm:px-6 sm:pt-8 lg:px-10 lg:py-10 relative selection:bg-md-primaryContainer selection:text-md-onPrimaryContainer overflow-x-hidden flex flex-col">
 
     <!-- Shared SVG Brand Gradients -->
     <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
@@ -525,7 +567,7 @@
     </svg>
 
     <!-- Top M3 Snackbar / Toast Notification -->
-    <div id="m3-toast" class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-24 opacity-0 pointer-events-none z-[85] bg-md-onSurface text-md-surface px-5 py-3 rounded-full shadow-m3-3 flex items-center gap-2.5 text-sm font-medium transition-all duration-300 ease-bouncy">
+    <div id="m3-toast" class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-24 scale-95 opacity-0 pointer-events-none z-[85] bg-md-onSurface text-md-surface px-5 py-3 rounded-full shadow-m3-3 flex items-center gap-2.5 text-sm font-medium transition-all duration-300 ease-m3Decel">
         <i id="m3-toast-icon" class="ph-bold ph-check-circle text-md-primaryContainer text-lg"></i>
         <span id="m3-toast-text">Link kopiert!</span>
     </div>
@@ -534,7 +576,7 @@
     <div class="w-full max-w-[1160px] mx-auto flex-1 flex flex-col gap-5 lg:gap-6">
 
         <!-- Hero Header Card -->
-        <header id="profile-header" class="m3-card rounded-[28px] p-5 sm:p-7 lg:px-9 lg:py-7 shadow-m3-1"></header>
+        <header id="profile-header" class="m3-card bento-cascade rounded-[28px] p-5 sm:p-7 lg:px-9 lg:py-7 shadow-m3-1"></header>
 
         <!-- Main Content Area -->
         <main id="page-content" class="w-full flex-1 flex flex-col">
@@ -542,9 +584,9 @@
             <section id="links-container" class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 w-full"></section>
 
             <!-- About Me View -->
-            <section id="about-container" class="hidden flex-col gap-5 w-full m3-card rounded-[28px] p-6 sm:p-8 lg:p-10 shadow-m3-1">
-                <button id="about-back-btn" type="button" class="flex items-center gap-2 text-md-primary font-bold text-sm w-max hover:opacity-80 transition-opacity touch-manipulation">
-                    <i class="ph-bold ph-arrow-left text-lg"></i>
+            <section id="about-container" class="hidden flex-col gap-5 w-full m3-card bento-cascade rounded-[28px] p-6 sm:p-8 lg:p-10 shadow-m3-1">
+                <button id="about-back-btn" type="button" class="group flex items-center gap-2 text-md-primary font-bold text-sm w-max hover:opacity-80 transition-opacity touch-manipulation">
+                    <i class="ph-bold ph-arrow-left text-lg transition-transform duration-300 ease-expressive group-hover:-translate-x-1"></i>
                     <span id="about-back-label">Zurück</span>
                 </button>
                 <div id="about-dynamic-content" class="flex flex-col gap-5 w-full max-w-3xl"></div>
@@ -558,16 +600,21 @@
         </footer>
     </div>
 
+    <!-- Mobile-Only Floating Quick-Jump Dock (Shows Off-Screen Links) -->
+    <div class="fixed bottom-5 left-0 w-full flex justify-center pointer-events-none z-40 px-4 lg:hidden">
+        <div id="bottom-pill" class="m3-floating flex items-center justify-center p-1.5 rounded-full shadow-m3-3 transition-all duration-400 ease-m3Decel transform translate-y-24 opacity-0 scale-95 pointer-events-auto max-w-full overflow-x-auto no-scrollbar"></div>
+    </div>
+
     <!-- Draggable Material 3 Customization FAB -->
-    <div id="fab-container" class="m3-floating fixed bottom-6 right-6 z-50 flex items-center justify-center text-md-onSurface shadow-m3-3 fab-collapsed overflow-hidden touch-manipulation">
+    <div id="fab-container" class="m3-floating fixed bottom-24 right-5 lg:bottom-6 lg:right-6 z-50 flex items-center justify-center text-md-onSurface shadow-m3-3 fab-collapsed overflow-hidden touch-manipulation">
         <!-- Collapsed M3 FAB Icon -->
         <div id="fab-icon-view" class="absolute inset-0 flex items-center justify-center opacity-100 transition-opacity duration-200 pointer-events-none">
-            <i class="ph-bold ph-palette text-2xl"></i>
+            <i id="fab-palette-icon" class="ph-bold ph-palette text-2xl"></i>
         </div>
 
         <!-- Expanded Material 3 Theme Panel -->
         <div id="fab-panel-view" class="absolute inset-0 p-5 opacity-0 transition-opacity duration-200 pointer-events-none flex flex-col gap-3.5">
-            <div class="flex justify-between items-center pb-0.5 shrink-0">
+            <div class="fab-stagger flex justify-between items-center pb-0.5 shrink-0">
                 <h3 id="fab-title" class="font-bold text-base text-md-onSurface">Anpassung</h3>
                 <button id="close-fab-btn" type="button" class="press-btn w-8 h-8 rounded-full flex items-center justify-center hover:bg-md-surfaceVariant transition-colors text-md-onSurfaceVariant" aria-label="Close">
                     <i class="ph-bold ph-x text-lg"></i>
@@ -576,34 +623,34 @@
 
             <div class="flex flex-col gap-3.5 overflow-y-auto no-scrollbar flex-1">
                 <!-- Mode (Dark/Light) + Language (DE/EN) -->
-                <div class="flex items-center justify-between gap-2">
+                <div class="fab-stagger flex items-center justify-between gap-2">
                     <span id="label-theme" class="text-xs font-medium text-md-onSurfaceVariant">Modus</span>
                     <div class="flex items-center gap-1.5">
-                        <button id="dark-mode-toggle" type="button" class="press-btn px-3 py-1.5 rounded-full flex items-center gap-1.5 bg-md-surfaceContainer text-md-onSurface border border-md-outlineVariant hover:bg-md-surfaceVariant text-xs font-medium transition-colors">
+                        <button id="dark-mode-toggle" type="button" class="m3-morph-pill px-3 py-1.5 flex items-center gap-1.5 bg-md-surfaceContainer text-md-onSurface border border-md-outlineVariant hover:bg-md-surfaceVariant text-xs font-medium">
                             <i id="theme-icon" class="ph-bold ph-sun"></i>
                             <span id="theme-text">Hell</span>
                         </button>
-                        <button id="lang-toggle" type="button" class="press-btn px-2.5 py-1.5 rounded-full flex items-center gap-1 bg-md-surfaceContainer text-md-onSurface border border-md-outlineVariant hover:bg-md-surfaceVariant text-xs font-bold transition-colors">
+                        <button id="lang-toggle" type="button" class="m3-morph-pill px-2.5 py-1.5 flex items-center gap-1 bg-md-surfaceContainer text-md-onSurface border border-md-outlineVariant hover:bg-md-surfaceVariant text-xs font-bold">
                             <i class="ph-bold ph-translate"></i>
                             <span id="lang-text">DE</span>
                         </button>
                     </div>
                 </div>
 
-                <div class="w-full h-px bg-md-outlineVariant"></div>
+                <div class="fab-stagger w-full h-px bg-md-outlineVariant"></div>
 
                 <!-- Material 3 Color Schemes (8 Presets + Custom Dynamic Picker) -->
-                <div>
+                <div class="fab-stagger">
                     <span id="label-color" class="text-xs font-medium text-md-onSurfaceVariant mb-2.5 block">Farbschema</span>
                     <div class="grid grid-cols-5 gap-2.5 place-items-center">
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#6750a4] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="lavender" aria-label="Lavender"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#0061a4] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="blue" aria-label="Blue"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#386a20] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="green" aria-label="Green"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#b3261e] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="rose" aria-label="Rose"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#984816] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="peach" aria-label="Peach"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#006b5b] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="mint" aria-label="Mint"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#785900] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="amber" aria-label="Amber"></button>
-                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#006874] ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all" data-target="cyan" aria-label="Cyan"></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#6750a4] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="lavender" aria-label="Lavender"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#0061a4] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="blue" aria-label="Blue"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#386a20] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="green" aria-label="Green"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#b3261e] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="rose" aria-label="Rose"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#984816] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="peach" aria-label="Peach"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#006b5b] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="mint" aria-label="Mint"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#785900] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="amber" aria-label="Amber"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#006874] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="cyan" aria-label="Cyan"><i class="swatch-check ph-bold ph-check"></i></button>
                         <div id="custom-picker-wrap" class="relative w-8 h-8 rounded-full ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-110 transition-all flex items-center justify-center overflow-hidden border-2 border-md-outline bg-md-primaryContainer">
                             <input type="color" id="custom-color-picker" value="#6750a4" aria-label="Custom color">
                             <i class="ph-bold ph-eyedropper absolute text-md-onPrimaryContainer text-sm pointer-events-none"></i>
@@ -612,7 +659,7 @@
                 </div>
 
                 <!-- Share Theme URL Button -->
-                <button id="share-theme-btn" type="button" class="press-btn mt-auto w-full py-2.5 px-3 rounded-full bg-md-primaryContainer hover:opacity-90 text-md-onPrimaryContainer text-xs font-bold flex items-center justify-center gap-1.5 transition-opacity">
+                <button id="share-theme-btn" type="button" class="fab-stagger m3-morph-pill mt-auto w-full py-2.5 px-3 bg-md-primaryContainer hover:opacity-90 text-md-onPrimaryContainer text-xs font-bold flex items-center justify-center gap-1.5">
                     <i class="ph-bold ph-share-fat text-sm"></i>
                     <span id="share-theme-label">Design teilen</span>
                 </button>
@@ -621,8 +668,8 @@
     </div>
 
     <!-- Scannable QR Code Material 3 Dialog -->
-    <div id="qr-modal-backdrop" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-black/50 opacity-0 transition-opacity duration-200">
-        <div id="qr-modal-card" class="m3-floating w-full max-w-[340px] rounded-[28px] p-6 flex flex-col items-center gap-4 shadow-m3-3 transform scale-95 transition-transform duration-200 ease-bouncy">
+    <div id="qr-modal-backdrop" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-black/50 opacity-0 transition-opacity duration-250">
+        <div id="qr-modal-card" class="m3-floating w-full max-w-[340px] rounded-[28px] p-6 flex flex-col items-center gap-4 shadow-m3-3 transform scale-95 translate-y-2 transition-all duration-300 ease-m3Decel">
             <div class="w-full flex items-center justify-between">
                 <h3 id="qr-modal-title" class="font-display text-xl tracking-wide text-md-onSurface">QR-Code teilen</h3>
                 <button id="qr-close-btn" type="button" class="press-btn w-8 h-8 rounded-full flex items-center justify-center hover:bg-md-surfaceVariant text-md-onSurfaceVariant" aria-label="Close QR">
@@ -634,11 +681,11 @@
             </div>
             <p id="qr-url-label" class="text-xs text-md-onSurfaceVariant truncate max-w-full"></p>
             <div class="w-full grid grid-cols-2 gap-2.5">
-                <button id="qr-copy-btn" type="button" class="press-btn py-2.5 px-3 rounded-full bg-md-primary text-md-onPrimary text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity">
+                <button id="qr-copy-btn" type="button" class="m3-morph-pill py-2.5 px-3 bg-md-primary text-md-onPrimary text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90">
                     <i class="ph-bold ph-copy text-sm"></i>
                     <span id="qr-copy-text">Link kopieren</span>
                 </button>
-                <button id="qr-share-btn" type="button" class="press-btn py-2.5 px-3 rounded-full bg-md-primaryContainer text-md-onPrimaryContainer text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity">
+                <button id="qr-share-btn" type="button" class="m3-morph-pill py-2.5 px-3 bg-md-primaryContainer text-md-onPrimaryContainer text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90">
                     <i class="ph-bold ph-share-network text-sm"></i>
                     <span id="qr-share-text">Teilen</span>
                 </button>
@@ -647,8 +694,8 @@
     </div>
 
     <!-- Cinema / Theater Mode Material 3 Dialog -->
-    <div id="cinema-modal-backdrop" class="fixed inset-0 z-[80] hidden items-center justify-center p-3 sm:p-6 bg-black/65 opacity-0 transition-opacity duration-200">
-        <div id="cinema-modal-card" class="m3-floating w-full max-w-[960px] rounded-[28px] p-4 sm:p-6 flex flex-col gap-3.5 shadow-m3-3 transform scale-95 transition-transform duration-200 ease-bouncy relative overflow-hidden">
+    <div id="cinema-modal-backdrop" class="fixed inset-0 z-[80] hidden items-center justify-center p-3 sm:p-6 bg-black/65 opacity-0 transition-opacity duration-250">
+        <div id="cinema-modal-card" class="m3-floating w-full max-w-[960px] rounded-[28px] p-4 sm:p-6 flex flex-col gap-3.5 shadow-m3-3 transform scale-95 translate-y-2 transition-all duration-300 ease-m3Decel relative overflow-hidden">
             <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <span class="w-8 h-8 rounded-full bg-md-primaryContainer text-md-onPrimaryContainer flex items-center justify-center shrink-0">
@@ -673,11 +720,11 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <span id="cinema-hint-text" class="text-xs text-md-onSurfaceVariant">Theater-Modus • ESC zum Schließen</span>
                 <div class="flex items-center gap-2 ml-auto">
-                    <button id="cinema-copy-btn" type="button" class="press-btn px-3.5 py-2 rounded-full bg-md-secondaryContainer text-md-onSecondaryContainer hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
+                    <button id="cinema-copy-btn" type="button" class="m3-morph-pill px-3.5 py-2 bg-md-secondaryContainer text-md-onSecondaryContainer hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
                         <i class="ph-bold ph-link text-sm"></i>
                         <span id="cinema-copy-label">Link</span>
                     </button>
-                    <a id="cinema-yt-link" href="#" target="_blank" rel="noopener" class="press-btn px-4 py-2 rounded-full bg-md-primary text-md-onPrimary text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition-opacity">
+                    <a id="cinema-yt-link" href="#" target="_blank" rel="noopener" class="m3-morph-pill px-4 py-2 bg-md-primary text-md-onPrimary text-xs font-bold flex items-center gap-1.5 hover:opacity-90">
                         <i class="ph-bold ph-youtube-logo text-sm"></i>
                         <span id="cinema-yt-label">Auf YouTube öffnen</span>
                     </a>
@@ -695,7 +742,7 @@
                ========================================================= */
             const STORAGE_KEY = 'ir_fabi_links_prefs_m3_v2';
             const YT_CACHE_KEY = 'ir_fabi_yt_latest_v1';
-            const YT_CACHE_TTL = 15 * 60 * 1000; // 15 minutes
+            const YT_CACHE_TTL = 15 * 60 * 1000;
             const ALLOWED_THEMES = ['lavender', 'blue', 'green', 'rose', 'peach', 'mint', 'amber', 'cyan', 'custom'];
             const ALLOWED_LANGS = ['de', 'en'];
 
@@ -851,7 +898,7 @@
                 spotlight: {
                     id: 'spotlight',
                     channelHandle: 'ir_Fabi',
-                    channelId: '', // Optional: paste your UC... channel ID here for instant 1-step RSS sync
+                    channelId: '',
                     url: 'https://www.youtube.com/watch?v=TkKmwf9TWnY',
                     videoId: 'TkKmwf9TWnY',
                     videoTitle: '',
@@ -891,11 +938,10 @@
             ];
 
             /* =========================================================
-               2. STATE & UTILITY HELPERS
+               2. STATE, FLUID LERP PHYSICS & WAAPI ANIMATION ENGINE
                ========================================================= */
             let currentLang = 'de';
             let currentShapeIndex = 0;
-            let isInitialRender = true;
             let isAboutPageOpen = false;
             let isFabExpanded = false;
             let isQrOpen = false;
@@ -905,9 +951,17 @@
             let toastTimeout = null;
             let collapseFabFn = null;
 
+            let dockObserver = null;
+            let dockItems = [];
+
             let ytApiPromise = null;
             let activeSpotlightController = null;
             let cinemaCurrentUrl = '';
+
+            function prefersReducedMotion() {
+                try { return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+                catch (e) { return false; }
+            }
 
             function loadPrefs() {
                 try {
@@ -989,11 +1043,17 @@
                 txt.textContent = message;
                 icon.className = `ph-bold ${iconClass || 'ph-check-circle'} text-md-primaryContainer text-lg`;
                 clearTimeout(toastTimeout);
-                toast.classList.remove('-translate-y-24', 'opacity-0');
-                toast.classList.add('translate-y-0', 'opacity-100');
+                toast.classList.remove('-translate-y-24', 'opacity-0', 'scale-95');
+                toast.classList.add('translate-y-0', 'opacity-100', 'scale-100');
+                if (!prefersReducedMotion() && typeof icon.animate === 'function') {
+                    icon.animate(
+                        [{ transform: 'scale(0.5) rotate(-20deg)' }, { transform: 'scale(1.15) rotate(4deg)' }, { transform: 'scale(1) rotate(0deg)' }],
+                        { duration: 360, easing: 'cubic-bezier(0.28, 1.18, 0.32, 1)' }
+                    );
+                }
                 toastTimeout = setTimeout(function () {
-                    toast.classList.add('-translate-y-24', 'opacity-0');
-                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    toast.classList.add('-translate-y-24', 'opacity-0', 'scale-95');
+                    toast.classList.remove('translate-y-0', 'opacity-100', 'scale-100');
                 }, 2200);
             }
 
@@ -1016,7 +1076,7 @@
                 const old = btn.querySelector('.ripple');
                 if (old) old.remove();
                 btn.appendChild(circle);
-                setTimeout(function () { circle.remove(); }, 500);
+                setTimeout(function () { circle.remove(); }, 520);
             }
 
             function attachRippleListeners(el) {
@@ -1034,56 +1094,228 @@
                 });
             }
 
-            /* Subtle Magnetic Cursor Pull for Desktop Hover */
-            function attachMagneticBehaviour(el, strength) {
-                if (!el) return;
+            function attachFluidMagnetic(el, maxOffset) {
+                if (!el || prefersReducedMotion()) return;
                 try {
                     if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
-                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                 } catch (e) { return; }
 
-                const pull = strength || 6;
+                const limit = maxOffset || 3.5;
+                let tx = 0, ty = 0, cx = 0, cy = 0;
+                let rafId = null;
+                let lastTime = 0;
+
+                function step(now) {
+                    const dt = Math.min(32, now - (lastTime || now));
+                    lastTime = now;
+                    const factor = 1 - Math.exp(-0.011 * dt);
+
+                    cx += (tx - cx) * factor;
+                    cy += (ty - cy) * factor;
+
+                    if (Math.abs(tx - cx) < 0.025 && Math.abs(ty - cy) < 0.025) {
+                        cx = tx; cy = ty;
+                        el.style.translate = (cx === 0 && cy === 0) ? '' : `${cx.toFixed(2)}px ${cy.toFixed(2)}px`;
+                        rafId = null;
+                        lastTime = 0;
+                        return;
+                    }
+                    el.style.translate = `${cx.toFixed(2)}px ${cy.toFixed(2)}px`;
+                    rafId = requestAnimationFrame(step);
+                }
+
+                function wake() {
+                    if (!rafId) {
+                        lastTime = performance.now();
+                        rafId = requestAnimationFrame(step);
+                    }
+                }
+
                 el.addEventListener('mousemove', function (e) {
                     const rect = el.getBoundingClientRect();
                     const relX = (e.clientX - rect.left) / rect.width - 0.5;
                     const relY = (e.clientY - rect.top) / rect.height - 0.5;
-                    el.style.transform = `translate3d(${(relX * pull).toFixed(2)}px, ${(relY * pull - 2).toFixed(2)}px, 0)`;
+                    tx = relX * limit * 2;
+                    ty = relY * limit * 2;
+                    wake();
                 });
+
                 el.addEventListener('mouseleave', function () {
-                    el.style.transform = '';
+                    tx = 0; ty = 0;
+                    wake();
                 });
             }
 
-            /* M3 Shape-Particle Burst on Avatar Morph */
-            function spawnAvatarParticles(originEl) {
-                if (!originEl) return;
-                try {
-                    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                } catch (e) {}
+            function animateStagger(elements, opts) {
+                if (prefersReducedMotion() || !elements || !elements.length) return;
+                const delayStep = (opts && opts.step) || 50;
+                const baseDelay = (opts && opts.baseDelay) || 0;
+                const duration = (opts && opts.duration) || 460;
+                const yOffset = (opts && opts.y !== undefined) ? opts.y : 16;
 
-                const rect = originEl.getBoundingClientRect();
-                const cx = rect.left + rect.width / 2;
-                const cy = rect.top + rect.height / 2;
+                elements.forEach(function (el, idx) {
+                    if (typeof el.animate !== 'function') return;
+                    el.animate(
+                        [
+                            { opacity: 0, transform: `translateY(${yOffset}px) scale(0.985)` },
+                            { opacity: 1, transform: 'translateY(0) scale(1)' }
+                        ],
+                        {
+                            duration: duration,
+                            delay: baseDelay + idx * delayStep,
+                            easing: 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+                            fill: 'backwards'
+                        }
+                    );
+                });
+            }
+
+            function runInitialEntrance() {
+                if (prefersReducedMotion()) return;
+                animateStagger(document.querySelectorAll('.bento-cascade'), { step: 60, duration: 520, y: 20 });
+                animateStagger(document.querySelectorAll('.bento-tile'), { baseDelay: 220, step: 45, duration: 420, y: 12 });
+            }
+
+            function spawnM3Particles(cx, cy, count, spread) {
+                if (prefersReducedMotion()) return;
+                const total = count || 8;
+                const distBase = spread || 44;
                 const radii = ['50%', '2px', '50% 0 50% 50%'];
 
-                for (let i = 0; i < 8; i++) {
+                for (let i = 0; i < total; i++) {
                     const p = document.createElement('span');
                     p.className = 'm3-particle';
-                    const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.4 - 0.2);
-                    const dist = 48 + Math.random() * 34;
+                    const angle = (Math.PI * 2 * i) / total + (Math.random() * 0.35 - 0.175);
+                    const dist = distBase + Math.random() * 26;
                     p.style.left = `${cx}px`;
                     p.style.top = `${cy}px`;
                     p.style.borderRadius = radii[i % radii.length];
                     p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
                     p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
-                    p.style.setProperty('--rot', `${Math.round(Math.random() * 180 - 90)}deg`);
+                    p.style.setProperty('--rot', `${Math.round(Math.random() * 160 - 80)}deg`);
                     document.body.appendChild(p);
-                    setTimeout(function () { p.remove(); }, 600);
+                    setTimeout(function () { p.remove(); }, 580);
                 }
             }
 
+            function triggerColorChangeCascade(event) {
+                if (prefersReducedMotion()) return;
+                const x = (event && event.clientX !== undefined) ? event.clientX : window.innerWidth / 2;
+                const y = (event && event.clientY !== undefined) ? event.clientY : window.innerHeight / 2;
+
+                spawnM3Particles(x, y, 8, 36);
+
+                const cards = document.querySelectorAll('.bento-cascade');
+                cards.forEach(function (card, idx) {
+                    if (card.offsetParent === null || typeof card.animate !== 'function') return;
+                    card.animate(
+                        [{ transform: 'scale(1)' }, { transform: 'scale(1.012)' }, { transform: 'scale(1)' }],
+                        { duration: 380, delay: idx * 42, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
+                    );
+                });
+            }
+
             /* =========================================================
-               3. AUTO-FETCH LATEST YOUTUBE VIDEO FROM @ir_Fabi
+               3. MOBILE FLOATING QUICK-JUMP DOCK (OFF-SCREEN LINKS)
+               ========================================================= */
+            function setupMobileDock() {
+                const pill = document.getElementById('bottom-pill');
+                if (!pill) return;
+
+                if (dockObserver) {
+                    dockObserver.disconnect();
+                    dockObserver = null;
+                }
+                pill.innerHTML = '';
+                dockItems = [];
+
+                const targets = document.querySelectorAll('#links-container [data-dock-id]');
+                if (!targets.length) return;
+
+                targets.forEach(function (el) {
+                    const id = el.getAttribute('data-dock-id');
+                    const label = el.getAttribute('data-dock-label') || id;
+                    const item = { id: id, element: el, isVisible: true };
+                    dockItems.push(item);
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.id = `dock-btn-${id}`;
+                    btn.title = label;
+                    btn.setAttribute('aria-label', label);
+                    btn.className = 'press-btn overflow-hidden min-w-0 p-0 transition-all duration-300 ease-m3Decel flex items-center justify-center shrink-0 rounded-full bg-md-secondaryContainer hover:bg-md-primaryContainer w-0 h-10 opacity-0 scale-50 mx-0 pointer-events-none touch-manipulation';
+                    btn.innerHTML = `<div class="w-5 h-5 shrink-0 flex items-center justify-center">${getLogoSvg(id, 'w-5 h-5')}</div>`;
+
+                    btn.addEventListener('click', function () {
+                        hapticTap('medium');
+                        if (isAboutPageOpen) setPage('links');
+                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        el.classList.add('ring-2', 'ring-md-primary');
+                        if (!prefersReducedMotion() && typeof el.animate === 'function') {
+                            el.animate(
+                                [{ transform: 'scale(1)' }, { transform: 'scale(1.02)' }, { transform: 'scale(1)' }],
+                                { duration: 420, easing: 'cubic-bezier(0.28, 1.18, 0.32, 1)' }
+                            );
+                        }
+                        setTimeout(function () {
+                            el.classList.remove('ring-2', 'ring-md-primary');
+                        }, 800);
+                    });
+
+                    pill.appendChild(btn);
+                });
+
+                if ('IntersectionObserver' in window) {
+                    dockObserver = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            const id = entry.target.getAttribute('data-dock-id');
+                            const found = dockItems.find(function (x) { return x.id === id; });
+                            if (found) found.isVisible = entry.isIntersecting;
+                        });
+                        renderBottomPill();
+                    }, { threshold: 0.12 });
+
+                    dockItems.forEach(function (item) {
+                        dockObserver.observe(item.element);
+                    });
+                }
+            }
+
+            function renderBottomPill() {
+                const pill = document.getElementById('bottom-pill');
+                if (!pill) return;
+
+                let hiddenCount = 0;
+                dockItems.forEach(function (item) {
+                    const btn = document.getElementById(`dock-btn-${item.id}`);
+                    if (!btn) return;
+                    if (!item.isVisible) {
+                        hiddenCount++;
+                        btn.style.width = '40px';
+                        btn.style.margin = '0 3px';
+                        btn.style.opacity = '1';
+                        btn.style.transform = 'scale(1)';
+                        btn.style.pointerEvents = 'auto';
+                    } else {
+                        btn.style.width = '0px';
+                        btn.style.margin = '0px';
+                        btn.style.opacity = '0';
+                        btn.style.transform = 'scale(0.5)';
+                        btn.style.pointerEvents = 'none';
+                    }
+                });
+
+                const show = hiddenCount > 0 && !isAboutPageOpen;
+                pill.classList.toggle('translate-y-0', show);
+                pill.classList.toggle('opacity-100', show);
+                pill.classList.toggle('scale-100', show);
+                pill.classList.toggle('translate-y-24', !show);
+                pill.classList.toggle('opacity-0', !show);
+                pill.classList.toggle('scale-95', !show);
+            }
+
+            /* =========================================================
+               4. AUTO-FETCH LATEST YOUTUBE VIDEO FROM @ir_Fabi
                ========================================================= */
             async function fetchTextWithTimeout(url, ms) {
                 const ctrl = new AbortController();
@@ -1122,7 +1354,6 @@
             async function fetchLatestFromRss(channelId) {
                 const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`;
 
-                // Strategy 1: rss2json (fast JSON)
                 try {
                     const raw = await fetchTextWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`, 5000);
                     const data = JSON.parse(raw);
@@ -1140,7 +1371,6 @@
                     }
                 } catch (e) {}
 
-                // Strategy 2: Raw XML via CORS proxy
                 const xmlProxies = [
                     `https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`,
                     `https://corsproxy.io/?${encodeURIComponent(feedUrl)}`
@@ -1186,11 +1416,21 @@
                     if (thumbEl) {
                         const maxUrl = `https://i.ytimg.com/vi/${CONFIG.spotlight.videoId}/maxresdefault.jpg`;
                         const hqUrl = `https://i.ytimg.com/vi/${CONFIG.spotlight.videoId}/hqdefault.jpg`;
-                        thumbEl.onload = function () { if (thumbEl.naturalWidth <= 120) thumbEl.src = hqUrl; };
+                        thumbEl.onload = function () {
+                            if (thumbEl.naturalWidth <= 120) { thumbEl.src = hqUrl; return; }
+                            if (!prefersReducedMotion() && typeof thumbEl.animate === 'function') {
+                                thumbEl.animate([{ opacity: 0.4, transform: 'scale(1.03)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+                            }
+                        };
                         thumbEl.onerror = function () { thumbEl.onerror = null; thumbEl.src = hqUrl; };
                         thumbEl.src = maxUrl;
                     }
-                    if (titleEl && CONFIG.spotlight.videoTitle) titleEl.textContent = CONFIG.spotlight.videoTitle;
+                    if (titleEl && CONFIG.spotlight.videoTitle) {
+                        titleEl.textContent = CONFIG.spotlight.videoTitle;
+                        if (!prefersReducedMotion() && typeof titleEl.animate === 'function') {
+                            titleEl.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 360, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+                        }
+                    }
                     if (dateEl) {
                         const formatted = formatPublishedDate(CONFIG.spotlight.publishedAt);
                         dateEl.textContent = formatted;
@@ -1213,19 +1453,14 @@
             }
 
             async function syncLatestYouTubeVideo() {
-                // 1. Apply cached video immediately if fresh
                 try {
                     const cachedRaw = localStorage.getItem(YT_CACHE_KEY);
                     if (cachedRaw) {
                         const cached = JSON.parse(cachedRaw);
                         if (cached && cached.videoId) {
-                            if (cached.channelId && !CONFIG.spotlight.channelId) {
-                                CONFIG.spotlight.channelId = cached.channelId;
-                            }
+                            if (cached.channelId && !CONFIG.spotlight.channelId) CONFIG.spotlight.channelId = cached.channelId;
                             applySpotlightVideoData(cached);
-                            if (Date.now() - (cached.ts || 0) < YT_CACHE_TTL) {
-                                return; // Cache is fresh
-                            }
+                            if (Date.now() - (cached.ts || 0) < YT_CACHE_TTL) return;
                         }
                     }
                 } catch (e) {}
@@ -1239,11 +1474,7 @@
                         if (latest && latest.videoId) {
                             applySpotlightVideoData(latest);
                             try {
-                                localStorage.setItem(YT_CACHE_KEY, JSON.stringify({
-                                    ...latest,
-                                    channelId: channelId,
-                                    ts: Date.now()
-                                }));
+                                localStorage.setItem(YT_CACHE_KEY, JSON.stringify({ ...latest, channelId: channelId, ts: Date.now() }));
                             } catch (e) {}
                             setSyncVisualState(false);
                             return;
@@ -1251,18 +1482,13 @@
                     }
                 } catch (e) {}
 
-                // Fallback: at least fetch title for current fallback videoId
                 try {
                     const cleanUrl = `https://www.youtube.com/watch?v=${CONFIG.spotlight.videoId}`;
                     const res = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(cleanUrl)}`);
                     if (res.ok) {
                         const data = await res.json();
                         if (data && data.title) {
-                            applySpotlightVideoData({
-                                videoId: CONFIG.spotlight.videoId,
-                                title: data.title,
-                                url: CONFIG.spotlight.url
-                            });
+                            applySpotlightVideoData({ videoId: CONFIG.spotlight.videoId, title: data.title, url: CONFIG.spotlight.url });
                         }
                     }
                 } catch (e) {}
@@ -1270,7 +1496,7 @@
             }
 
             /* =========================================================
-               4. YOUTUBE IFRAME API LOADER & SPOTLIGHT PLAYER
+               5. YOUTUBE IFRAME API LOADER & SPOTLIGHT PLAYER
                ========================================================= */
             function loadYouTubeIframeApi() {
                 if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
@@ -1327,8 +1553,8 @@
                 backdrop.classList.add('flex');
                 requestAnimationFrame(function () {
                     backdrop.classList.remove('opacity-0');
-                    card.classList.remove('scale-95');
-                    card.classList.add('scale-100');
+                    card.classList.remove('scale-95', 'translate-y-2');
+                    card.classList.add('scale-100', 'translate-y-0');
                 });
             }
 
@@ -1341,13 +1567,13 @@
                 if (!backdrop || !card) return;
 
                 backdrop.classList.add('opacity-0');
-                card.classList.remove('scale-100');
-                card.classList.add('scale-95');
+                card.classList.remove('scale-100', 'translate-y-0');
+                card.classList.add('scale-95', 'translate-y-2');
                 setTimeout(function () {
                     backdrop.classList.add('hidden');
                     backdrop.classList.remove('flex');
                     if (iframe) iframe.removeAttribute('src');
-                }, 220);
+                }, 240);
             }
 
             function destroyActiveSpotlightPlayer() {
@@ -1632,7 +1858,7 @@
             }
 
             /* =========================================================
-               5. MATERIAL 3 THEME & CHROME TINTING
+               6. MATERIAL 3 THEME & CHROME TINTING
                ========================================================= */
             function updateChromeThemeColor() {
                 const meta = document.getElementById('meta-theme-color');
@@ -1646,14 +1872,10 @@
             }
 
             function executeThemeTransition(actionCallback, event) {
-                hapticTap('light');
-                let reduced = false;
-                try {
-                    reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                } catch (e) {}
-
-                if (typeof document.startViewTransition !== 'function' || reduced || !event) {
+                hapticTap('medium');
+                if (typeof document.startViewTransition !== 'function' || prefersReducedMotion() || !event) {
                     actionCallback();
+                    triggerColorChangeCascade(event);
                     return;
                 }
 
@@ -1666,11 +1888,15 @@
                     vt.ready.then(function () {
                         document.documentElement.animate(
                             { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
-                            { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+                            { duration: 480, easing: 'cubic-bezier(0.2, 0, 0, 1)', pseudoElement: '::view-transition-new(root)' }
                         );
+                    }).catch(function () {});
+                    vt.finished.then(function () {
+                        triggerColorChangeCascade(event);
                     }).catch(function () {});
                 } catch (e) {
                     actionCallback();
+                    triggerColorChangeCascade(event);
                 }
             }
 
@@ -1708,6 +1934,7 @@
                 document.documentElement.setAttribute('data-theme', themeName);
                 document.querySelectorAll('.theme-btn').forEach(function (btn) {
                     const active = btn.dataset.target === themeName;
+                    btn.classList.toggle('is-active', active);
                     btn.classList.toggle('ring-2', active);
                     btn.classList.toggle('ring-md-primary', active);
                     btn.classList.toggle('ring-transparent', !active);
@@ -1771,7 +1998,7 @@
                 if (styleTag) styleTag.textContent = css;
                 document.documentElement.setAttribute('data-theme', 'custom');
                 document.querySelectorAll('.theme-btn').forEach(function (btn) {
-                    btn.classList.remove('ring-2', 'ring-md-primary');
+                    btn.classList.remove('is-active', 'ring-2', 'ring-md-primary');
                     btn.classList.add('ring-transparent');
                 });
                 const wrap = document.getElementById('custom-picker-wrap');
@@ -1853,7 +2080,7 @@
             }
 
             /* =========================================================
-               6. AVATAR MORPH, SHARE & QR CODE MODAL
+               7. AVATAR MORPH, SHARE & QR CODE MODAL
                ========================================================= */
             function getShareablePageUrl() {
                 try {
@@ -1873,9 +2100,14 @@
                 const shapeEl = document.getElementById('profile-shape');
                 if (!shapeEl) return;
                 shapeEl.style.borderRadius = m3Shapes[currentShapeIndex];
-                shapeEl.style.transform = 'scale(0.88)';
-                spawnAvatarParticles(shapeEl);
-                setTimeout(function () { shapeEl.style.transform = ''; }, 160);
+                if (!prefersReducedMotion() && typeof shapeEl.animate === 'function') {
+                    shapeEl.animate(
+                        [{ transform: 'scale(1)' }, { transform: 'scale(0.88) rotate(-4deg)' }, { transform: 'scale(1.04) rotate(1deg)' }, { transform: 'scale(1) rotate(0deg)' }],
+                        { duration: 420, easing: 'cubic-bezier(0.28, 1.18, 0.32, 1)' }
+                    );
+                }
+                const rect = shapeEl.getBoundingClientRect();
+                spawnM3Particles(rect.left + rect.width / 2, rect.top + rect.height / 2, 8, 46);
             }
 
             async function shareProfile() {
@@ -1899,6 +2131,7 @@
                 hapticTap('medium');
                 const backdrop = document.getElementById('qr-modal-backdrop');
                 const card = document.getElementById('qr-modal-card');
+                const box = document.getElementById('qr-code-box');
                 const img = document.getElementById('qr-code-img');
                 const urlLabel = document.getElementById('qr-url-label');
                 if (!backdrop || !card) return;
@@ -1915,8 +2148,11 @@
                 backdrop.classList.add('flex');
                 requestAnimationFrame(function () {
                     backdrop.classList.remove('opacity-0');
-                    card.classList.remove('scale-95');
-                    card.classList.add('scale-100');
+                    card.classList.remove('scale-95', 'translate-y-2');
+                    card.classList.add('scale-100', 'translate-y-0');
+                    if (box && !prefersReducedMotion() && typeof box.animate === 'function') {
+                        box.animate([{ opacity: 0, transform: 'scale(0.92)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 320, delay: 70, easing: 'cubic-bezier(0.05, 0.7, 0.1, 1)', fill: 'backwards' });
+                    }
                 });
             }
 
@@ -1927,16 +2163,16 @@
                 const card = document.getElementById('qr-modal-card');
                 if (!backdrop || !card) return;
                 backdrop.classList.add('opacity-0');
-                card.classList.remove('scale-100');
-                card.classList.add('scale-95');
+                card.classList.remove('scale-100', 'translate-y-0');
+                card.classList.add('scale-95', 'translate-y-2');
                 setTimeout(function () {
                     backdrop.classList.add('hidden');
                     backdrop.classList.remove('flex');
-                }, 200);
+                }, 220);
             }
 
             /* =========================================================
-               7. HERO HEADER, PAGE SWITCH, ABOUT ME & BENTO GRID
+               8. HERO HEADER, PAGE SWITCH, ABOUT ME & BENTO GRID
                ========================================================= */
             function triggerWobbleWave(el) {
                 if (!el) return;
@@ -1963,7 +2199,7 @@
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
                         <div class="flex flex-col sm:flex-row items-center sm:items-center gap-5 text-center sm:text-left">
                             <div class="relative group cursor-pointer shrink-0 touch-manipulation">
-                                <div id="profile-shape" class="ripple-surface w-20 h-20 sm:w-24 sm:h-24 bg-md-primaryContainer text-md-onPrimaryContainer flex items-center justify-center overflow-hidden shadow-m3-1 ring-4 ${isTwitchLive ? 'ring-red-500' : 'ring-md-primaryContainer'} transition-all duration-500 ease-bouncy group-hover:scale-105 relative z-10" style="border-radius: ${m3Shapes[currentShapeIndex]};">
+                                <div id="profile-shape" class="avatar-breath ripple-surface w-20 h-20 sm:w-24 sm:h-24 bg-md-primaryContainer text-md-onPrimaryContainer flex items-center justify-center overflow-hidden shadow-m3-1 ring-4 ${isTwitchLive ? 'ring-red-500' : 'ring-md-primaryContainer'} transition-all duration-500 ease-m3 group-hover:scale-105 relative z-10" style="border-radius: ${m3Shapes[currentShapeIndex]};">
                                     <img id="profile-avatar-img" src="${CONFIG.profile.avatarUrl}" alt="${CONFIG.profile.name}" class="w-full h-full object-cover pointer-events-none">
                                     <i class="ph-fill ph-user text-4xl absolute -z-10 pointer-events-none"></i>
                                 </div>
@@ -1979,23 +2215,21 @@
 
                         <div class="flex flex-wrap sm:flex-nowrap items-center justify-center md:justify-end gap-2.5 shrink-0">
                             <div class="relative grid grid-cols-2 p-1 rounded-full bg-md-surfaceContainerHigh border border-md-outlineVariant w-[216px]">
-                                <div id="seg-pill-indicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-md-primary transition-transform duration-300 ease-bouncy" style="transform: translateX(${isAboutPageOpen ? '100%' : '0%'});"></div>
+                                <div id="seg-pill-indicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-md-primary transition-transform duration-300 ease-expressive" style="transform: translateX(${isAboutPageOpen ? '100%' : '0%'});"></div>
                                 <button id="nav-links-btn" type="button" class="press-btn relative z-10 py-2 text-xs font-bold ${!isAboutPageOpen ? 'text-md-onPrimary' : 'text-md-onSurfaceVariant'} transition-colors">${t.linksTab}</button>
                                 <button id="nav-about-btn" type="button" class="press-btn relative z-10 py-2 text-xs font-bold ${isAboutPageOpen ? 'text-md-onPrimary' : 'text-md-onSurfaceVariant'} transition-colors">${t.aboutTab}</button>
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <button id="hdr-share-btn" type="button" title="${t.share}" class="press-btn w-10 h-10 rounded-full flex items-center justify-center bg-md-surfaceContainerHigh border border-md-outlineVariant text-md-onSurfaceVariant hover:text-md-onPrimaryContainer hover:bg-md-primaryContainer transition-colors" aria-label="${t.share}">
+                                <button id="hdr-share-btn" type="button" title="${t.share}" class="hdr-icon-btn press-btn w-10 h-10 rounded-full flex items-center justify-center bg-md-surfaceContainerHigh border border-md-outlineVariant text-md-onSurfaceVariant hover:text-md-onPrimaryContainer hover:bg-md-primaryContainer transition-colors" aria-label="${t.share}">
                                     <i class="ph-bold ph-share-network text-base"></i>
                                 </button>
-                                <button id="hdr-qr-btn" type="button" title="${t.qrTitle}" class="press-btn w-10 h-10 rounded-full flex items-center justify-center bg-md-surfaceContainerHigh border border-md-outlineVariant text-md-onSurfaceVariant hover:text-md-onPrimaryContainer hover:bg-md-primaryContainer transition-colors" aria-label="${t.qrTitle}">
+                                <button id="hdr-qr-btn" type="button" title="${t.qrTitle}" class="hdr-icon-btn press-btn w-10 h-10 rounded-full flex items-center justify-center bg-md-surfaceContainerHigh border border-md-outlineVariant text-md-onSurfaceVariant hover:text-md-onPrimaryContainer hover:bg-md-primaryContainer transition-colors" aria-label="${t.qrTitle}">
                                     <i class="ph-bold ph-qr-code text-base"></i>
                                 </button>
                             </div>
                         </div>
                     </div>
                 `;
-
-                headerContainer.classList.toggle('fade-in-up', isInitialRender);
 
                 const avatarImg = document.getElementById('profile-avatar-img');
                 if (avatarImg) avatarImg.addEventListener('error', function () { avatarImg.style.display = 'none'; });
@@ -2012,10 +2246,10 @@
                 }
 
                 const shareBtn = document.getElementById('hdr-share-btn');
-                if (shareBtn) { shareBtn.addEventListener('click', shareProfile); attachMagneticBehaviour(shareBtn, 5); }
+                if (shareBtn) { shareBtn.addEventListener('click', shareProfile); attachFluidMagnetic(shareBtn, 2.5); }
 
                 const qrBtn = document.getElementById('hdr-qr-btn');
-                if (qrBtn) { qrBtn.addEventListener('click', openQrModal); attachMagneticBehaviour(qrBtn, 5); }
+                if (qrBtn) { qrBtn.addEventListener('click', openQrModal); attachFluidMagnetic(qrBtn, 2.5); }
 
                 const navLinks = document.getElementById('nav-links-btn');
                 if (navLinks) navLinks.addEventListener('click', function () { setPage('links'); });
@@ -2042,14 +2276,15 @@
 
                 isAboutPageOpen = wantAbout;
                 renderHeader();
+                renderBottomPill();
 
                 const outgoing = wantAbout ? linksContainer : aboutContainer;
                 const incoming = wantAbout ? aboutContainer : linksContainer;
 
                 outgoing.style.willChange = 'opacity, transform';
-                outgoing.style.transition = 'opacity 140ms ease-out, transform 140ms ease-out';
+                outgoing.style.transition = 'opacity 150ms ease-out, transform 150ms ease-out';
                 outgoing.style.opacity = '0';
-                outgoing.style.transform = wantAbout ? 'translateX(-18px)' : 'translateX(18px)';
+                outgoing.style.transform = wantAbout ? 'translateX(-14px)' : 'translateX(14px)';
 
                 pageTransitionTimeout = setTimeout(function () {
                     outgoing.classList.add('hidden');
@@ -2062,21 +2297,29 @@
                     incoming.classList.add(wantAbout ? 'flex' : 'grid');
                     incoming.style.willChange = 'opacity, transform';
                     incoming.style.opacity = '0';
-                    incoming.style.transform = wantAbout ? 'translateX(18px)' : 'translateX(-18px)';
+                    incoming.style.transform = wantAbout ? 'translateX(14px)' : 'translateX(-14px)';
 
                     requestAnimationFrame(function () {
                         requestAnimationFrame(function () {
-                            incoming.style.transition = 'opacity 260ms cubic-bezier(0.05, 0.7, 0.1, 1), transform 260ms cubic-bezier(0.05, 0.7, 0.1, 1)';
+                            incoming.style.transition = 'opacity 280ms cubic-bezier(0.05, 0.7, 0.1, 1), transform 300ms cubic-bezier(0.05, 0.7, 0.1, 1)';
                             incoming.style.opacity = '1';
                             incoming.style.transform = 'translateX(0)';
+
+                            if (wantAbout) {
+                                animateStagger(document.querySelectorAll('#about-dynamic-content > *'), { baseDelay: 40, step: 45, duration: 400, y: 12 });
+                            } else {
+                                animateStagger(document.querySelectorAll('#links-container .bento-cascade'), { baseDelay: 30, step: 50, duration: 420, y: 12 });
+                                renderBottomPill();
+                            }
+
                             pageTransitionTimeout = setTimeout(function () {
                                 incoming.style.willChange = '';
                                 incoming.style.transition = '';
                                 pageTransitionTimeout = null;
-                            }, 270);
+                            }, 320);
                         });
                     });
-                }, 140);
+                }, 150);
             }
 
             function renderAboutPage() {
@@ -2093,7 +2336,7 @@
                         <div class="accordion-header group ripple-surface flex items-center justify-between p-4 lg:p-5 cursor-pointer hover:bg-md-surfaceContainerHighest transition-colors select-none">
                             <span class="text-lg font-display font-normal tracking-wide text-md-primary">${data.deeper.title}</span>
                             <div class="w-8 h-8 flex items-center justify-center rounded-full bg-md-surfaceContainer text-md-onSurfaceVariant group-hover:bg-md-primaryContainer group-hover:text-md-onPrimaryContainer transition-colors">
-                                <i class="accordion-icon ph-bold ph-caret-down text-lg transition-transform duration-300"></i>
+                                <i class="accordion-icon ph-bold ph-caret-down text-lg transition-transform duration-300 ease-expressive"></i>
                             </div>
                         </div>
                         <div class="expand-wrapper">
@@ -2128,7 +2371,7 @@
                             if (icon) icon.style.transform = 'rotate(180deg)';
                             setTimeout(function () {
                                 if (wrapper.classList.contains('expanded')) wrapper.style.height = 'auto';
-                            }, 340);
+                            }, 360);
                         }
                     });
                 });
@@ -2150,8 +2393,7 @@
 
                 container.innerHTML = `
                     <!-- BENTO ROW 1 LEFT (7 cols): Featured Spotlight Video Card -->
-                    <article id="spotlight-card" class="lg:col-span-7 m3-card m3-card-interactive rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex flex-col gap-4 relative overflow-hidden ${isInitialRender ? 'fade-in-up' : ''}" style="${isInitialRender ? 'animation-delay:0.05s' : ''}">
-                        <!-- Subtle M3 Top Sync Progress Bar -->
+                    <article id="spotlight-card" data-dock-id="spotlight" data-dock-label="Spotlight" class="lg:col-span-7 m3-card m3-card-interactive bento-cascade rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex flex-col gap-4 relative overflow-hidden">
                         <div id="spotlight-sync-bar" class="absolute top-0 left-0 right-0 h-[3px] overflow-hidden transition-opacity duration-300 ${isSyncingYouTube ? 'opacity-100' : 'opacity-0'}">
                             <div class="m3-sync-bar w-1/2 h-full bg-md-primary rounded-full"></div>
                         </div>
@@ -2167,7 +2409,6 @@
                             </div>
                         </div>
 
-                        <!-- Always-Visible 16:9 Video Stage -->
                         <div class="video-stage relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-md-outlineVariant select-none group/video">
                             <div class="yt-player-mount absolute inset-0 w-full h-full pointer-events-none"></div>
 
@@ -2176,21 +2417,18 @@
                                 onload="if(this.naturalWidth<=120){this.src='${fallbackThumbUrl}';}"
                                 onerror="this.onerror=null;this.src='${fallbackThumbUrl}';"
                                 alt="${headline}"
-                                class="video-thumb-img absolute inset-0 w-full h-full object-cover transition-all duration-500 group-hover/video:scale-[1.03] pointer-events-none z-[2]"
+                                class="video-thumb-img absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-m3Decel group-hover/video:scale-[1.035] pointer-events-none z-[2]"
                             >
 
-                            <!-- Initial Click-to-Play Overlay -->
                             <button type="button" class="video-cover-play group absolute inset-0 z-[6] flex items-center justify-center bg-black/25 hover:bg-black/35 transition-colors cursor-pointer" aria-label="${t.spotlightPlay}">
-                                <span class="w-16 h-16 rounded-full bg-md-primary text-md-onPrimary shadow-m3-3 flex items-center justify-center transition-transform duration-300 ease-bouncy group-hover:scale-110">
+                                <span class="play-ring-pulse relative w-16 h-16 rounded-full bg-md-primary text-md-onPrimary shadow-m3-3 flex items-center justify-center transition-all duration-300 ease-expressive group-hover:scale-110 group-active:scale-95">
                                     <i class="ph-fill ph-play text-2xl ml-0.5"></i>
                                 </span>
                             </button>
 
-                            <!-- Active Player Tap Layer -->
                             <button type="button" class="video-tap-layer hidden absolute inset-0 z-[5] w-full h-full bg-transparent cursor-pointer focus:outline-none" aria-label="${t.spotlightPlay}"></button>
                             <div class="video-center-feedback absolute inset-0 z-[8] flex items-center justify-center pointer-events-none"></div>
 
-                            <!-- Active Top HUD -->
                             <div class="video-top-hud hidden absolute top-0 left-0 right-0 z-[10] flex items-center justify-between gap-2 p-2.5 bg-gradient-to-b from-black/75 to-transparent pointer-events-none">
                                 <span class="video-status-badge flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/75 text-white">
                                     <span class="video-status-dot w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -2198,7 +2436,6 @@
                                 </span>
                             </div>
 
-                            <!-- Active Bottom HUD -->
                             <div class="video-hud hidden absolute bottom-0 left-0 right-0 z-[12] px-3 pt-6 pb-2.5 bg-gradient-to-t from-black/85 via-black/55 to-transparent flex flex-col gap-1.5">
                                 <div class="relative w-full h-4 flex items-center">
                                     <div class="w-full h-1 rounded-full bg-white/25 overflow-hidden relative">
@@ -2229,18 +2466,17 @@
                             </div>
                         </div>
 
-                        <!-- Video Info & Actions -->
                         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-0.5">
                             <div class="flex flex-col gap-1 min-w-0">
                                 <h2 class="spotlight-headline text-md-onSurface font-bold text-base sm:text-lg leading-snug line-clamp-2">${headline}</h2>
                                 <p class="text-xs sm:text-sm text-md-onSurfaceVariant">${t.spotlightDesc}</p>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
-                                <button type="button" id="spotlight-theater-btn" class="press-btn px-3.5 py-2.5 rounded-full bg-md-secondaryContainer text-md-onSecondaryContainer hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
+                                <button type="button" id="spotlight-theater-btn" class="fluid-cta m3-morph-pill px-3.5 py-2.5 bg-md-secondaryContainer text-md-onSecondaryContainer hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
                                     <i class="ph-bold ph-arrows-out text-sm"></i>
                                     <span>${t.spotlightCinema}</span>
                                 </button>
-                                <a href="${spot.url}" target="_blank" rel="noopener" class="spotlight-cta-link press-btn px-4 py-2.5 rounded-full bg-md-primary text-md-onPrimary hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
+                                <a href="${spot.url}" target="_blank" rel="noopener" class="spotlight-cta-link fluid-cta m3-morph-pill px-4 py-2.5 bg-md-primary text-md-onPrimary hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
                                     <i class="ph-bold ph-youtube-logo text-sm"></i>
                                     <span>YouTube</span>
                                 </a>
@@ -2250,8 +2486,7 @@
 
                     <!-- BENTO ROW 1 RIGHT (5 cols): Stacked Twitch + Discord Cards -->
                     <div class="lg:col-span-5 flex flex-col gap-4 lg:gap-5">
-                        <!-- Twitch Card -->
-                        <article class="m3-card m3-card-interactive rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex-1 flex flex-col justify-between gap-4 ${isInitialRender ? 'fade-in-up' : ''}" style="${isInitialRender ? 'animation-delay:0.1s' : ''}">
+                        <article data-dock-id="twitch" data-dock-label="Twitch" class="m3-card m3-card-interactive bento-cascade rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex-1 flex flex-col justify-between gap-4">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="text-[11px] font-bold uppercase tracking-widest text-md-onSurfaceVariant">${t.twitchKicker}</span>
                                 ${tw.isLive
@@ -2260,7 +2495,7 @@
                                 }
                             </div>
                             <div class="flex items-start gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl bg-md-secondaryContainer flex items-center justify-center shrink-0">
+                                <div class="card-badge-icon w-12 h-12 rounded-2xl bg-md-secondaryContainer flex items-center justify-center shrink-0">
                                     ${getLogoSvg('twitch', 'w-6 h-6')}
                                 </div>
                                 <div class="flex flex-col gap-1 min-w-0">
@@ -2273,21 +2508,20 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap-2 pt-1">
-                                <a href="${tw.url}" target="_blank" rel="noopener" class="magnetic-cta press-btn w-full sm:w-max px-5 py-2.5 rounded-full bg-md-primary text-md-onPrimary hover:opacity-90 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
-                                    <i class="ph-bold ${tw.isLive ? 'ph-video-camera' : 'ph-arrow-up-right'} text-base"></i>
+                                <a href="${tw.url}" target="_blank" rel="noopener" class="fluid-cta m3-morph-pill w-full sm:w-max px-5 py-2.5 bg-md-primary text-md-onPrimary hover:opacity-90 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                                    <i class="cta-arrow ph-bold ${tw.isLive ? 'ph-video-camera' : 'ph-arrow-up-right'} text-base"></i>
                                     <span>${tw.isLive ? t.watchLive : t.twitchCta}</span>
                                 </a>
                             </div>
                         </article>
 
-                        <!-- Discord Community Card -->
-                        <article class="m3-card m3-card-interactive rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex-1 flex flex-col justify-between gap-4 ${isInitialRender ? 'fade-in-up' : ''}" style="${isInitialRender ? 'animation-delay:0.15s' : ''}">
+                        <article data-dock-id="discord" data-dock-label="Discord" class="m3-card m3-card-interactive bento-cascade rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex-1 flex flex-col justify-between gap-4">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="text-[11px] font-bold uppercase tracking-widest text-md-onSurfaceVariant">${t.discordKicker}</span>
                                 <span class="text-[10px] font-bold uppercase tracking-wider bg-md-secondaryContainer text-md-onSecondaryContainer px-2.5 py-1 rounded-full">DISCORD</span>
                             </div>
                             <div class="flex items-start gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl bg-md-secondaryContainer flex items-center justify-center shrink-0">
+                                <div class="card-badge-icon w-12 h-12 rounded-2xl bg-md-secondaryContainer flex items-center justify-center shrink-0">
                                     ${getLogoSvg('discord', 'w-6 h-6')}
                                 </div>
                                 <div class="flex flex-col gap-1 min-w-0">
@@ -2296,8 +2530,8 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap-2 pt-1">
-                                <a href="${dc.url}" target="_blank" rel="noopener" class="magnetic-cta press-btn w-full sm:w-max px-5 py-2.5 rounded-full bg-md-primaryContainer text-md-onPrimaryContainer hover:opacity-90 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
-                                    <i class="ph-bold ph-chats-circle text-base"></i>
+                                <a href="${dc.url}" target="_blank" rel="noopener" class="fluid-cta m3-morph-pill w-full sm:w-max px-5 py-2.5 bg-md-primaryContainer text-md-onPrimaryContainer hover:opacity-90 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                                    <i class="cta-arrow ph-bold ph-chats-circle text-base"></i>
                                     <span>${t.discordCta}</span>
                                 </a>
                             </div>
@@ -2305,7 +2539,7 @@
                     </div>
 
                     <!-- BENTO ROW 2 (12 cols): Full-Width Socials & Channels Dock -->
-                    <section class="lg:col-span-12 m3-card rounded-[28px] p-5 sm:p-6 lg:p-7 shadow-m3-1 flex flex-col gap-4 ${isInitialRender ? 'fade-in-up' : ''}" style="${isInitialRender ? 'animation-delay:0.2s' : ''}">
+                    <section class="lg:col-span-12 m3-card bento-cascade rounded-[28px] p-5 sm:p-6 lg:p-7 shadow-m3-1 flex flex-col gap-4">
                         <div class="flex flex-col gap-1">
                             <span class="text-[11px] font-bold uppercase tracking-widest text-md-onSurfaceVariant">${t.socialsKicker}</span>
                             <h2 class="font-display text-2xl sm:text-3xl tracking-wide text-md-onSurface leading-tight">${t.socialsTitle}</h2>
@@ -2314,8 +2548,8 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                             ${CONFIG.socials.map(function (s) {
                                 return `
-                                    <a href="${s.url}" target="_blank" rel="noopener" class="bento-tile group ripple-surface m3-tile rounded-[20px] p-3.5 sm:p-4 flex items-center gap-3.5 hover:bg-md-surfaceContainerHighest no-underline touch-manipulation select-none">
-                                        <div class="w-11 h-11 rounded-[14px] bg-md-secondaryContainer text-md-onSecondaryContainer group-hover:bg-md-primaryContainer group-hover:text-md-onPrimaryContainer flex items-center justify-center shrink-0 transition-all duration-300 ease-bouncy group-hover:scale-110">
+                                    <a href="${s.url}" target="_blank" rel="noopener" data-dock-id="${s.id}" data-dock-label="${s.name}" class="bento-tile group ripple-surface m3-tile rounded-[20px] p-3.5 sm:p-4 flex items-center gap-3.5 hover:bg-md-surfaceContainerHighest no-underline touch-manipulation select-none">
+                                        <div class="w-11 h-11 rounded-[14px] bg-md-secondaryContainer text-md-onSecondaryContainer group-hover:bg-md-primaryContainer group-hover:text-md-onPrimaryContainer flex items-center justify-center shrink-0 transition-all duration-300 ease-expressive group-hover:scale-105 group-hover:rounded-[18px]">
                                             ${getLogoSvg(s.id, 'w-6 h-6')}
                                         </div>
                                         <div class="flex flex-col min-w-0 flex-1">
@@ -2323,7 +2557,7 @@
                                             <span class="text-xs text-md-onSurfaceVariant truncate">${s.subtitle}</span>
                                         </div>
                                         <div class="w-8 h-8 rounded-full bg-md-surfaceContainer text-md-onSurfaceVariant group-hover:bg-md-primaryContainer group-hover:text-md-onPrimaryContainer flex items-center justify-center shrink-0 transition-colors">
-                                            <i class="ph-bold ph-arrow-up-right text-sm transition-transform duration-300 ease-bouncy group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                                            <i class="ph-bold ph-arrow-up-right text-sm transition-transform duration-300 ease-expressive group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
                                         </div>
                                     </a>
                                 `;
@@ -2332,16 +2566,14 @@
                     </section>
                 `;
 
-                // Attach ripples & magnetic pull
                 container.querySelectorAll('.bento-tile').forEach(function (tile) {
                     attachRippleListeners(tile);
-                    attachMagneticBehaviour(tile, 7);
+                    attachFluidMagnetic(tile, 3.5);
                 });
-                container.querySelectorAll('.magnetic-cta').forEach(function (cta) {
-                    attachMagneticBehaviour(cta, 5);
+                container.querySelectorAll('.fluid-cta').forEach(function (cta) {
+                    attachFluidMagnetic(cta, 2.5);
                 });
 
-                // Spotlight click-to-play & Theater Mode button
                 const spotlightCard = document.getElementById('spotlight-card');
                 const coverPlayBtn = spotlightCard && spotlightCard.querySelector('.video-cover-play');
                 if (coverPlayBtn && spotlightCard) {
@@ -2359,10 +2591,12 @@
                         openCinemaModal(spot, 0);
                     });
                 }
+
+                setupMobileDock();
             }
 
             /* =========================================================
-               8. DRAGGABLE MATERIAL 3 FAB
+               9. DRAGGABLE MATERIAL 3 FAB WITH STAGGERED PANEL REVEAL
                ========================================================= */
             function setupDraggableFAB() {
                 const fab = document.getElementById('fab-container');
@@ -2396,6 +2630,7 @@
                         if (!isFabExpanded) return;
                         panelView.style.opacity = '1';
                         panelView.style.pointerEvents = 'auto';
+                        animateStagger(panelView.querySelectorAll('.fab-stagger'), { step: 35, duration: 320, y: 8 });
                     }, 120);
                 }
 
@@ -2497,7 +2732,7 @@
             }
 
             /* =========================================================
-               9. TWITCH LIVE CHECK & KEYBOARD / STATIC CONTROLS
+               10. TWITCH LIVE CHECK & KEYBOARD / STATIC CONTROLS
                ========================================================= */
             async function checkTwitchLiveStatus() {
                 try {
@@ -2554,7 +2789,11 @@
                 const customPicker = document.getElementById('custom-color-picker');
                 if (customPicker) {
                     customPicker.addEventListener('input', function () { generateCustomTheme(customPicker.value, true); });
-                    customPicker.addEventListener('change', function () { generateCustomTheme(customPicker.value, true); });
+                    customPicker.addEventListener('change', function () {
+                        generateCustomTheme(customPicker.value, true);
+                        const rect = customPicker.getBoundingClientRect();
+                        triggerColorChangeCascade({ clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 });
+                    });
                 }
 
                 const shareThemeBtn = document.getElementById('share-theme-btn');
@@ -2603,7 +2842,6 @@
                     });
                 }
 
-                /* Desktop Keyboard Shortcuts */
                 document.addEventListener('keydown', function (e) {
                     if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
                     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -2628,7 +2866,7 @@
             }
 
             /* =========================================================
-               10. PREFERENCES & INITIALIZATION
+               11. PREFERENCES & INITIALIZATION
                ========================================================= */
             function applySavedPreferences() {
                 const prefs = loadPrefs();
@@ -2663,9 +2901,9 @@
                     setupAboutAccordions();
                     renderBentoLinks();
                     setupDraggableFAB();
+                    runInitialEntrance();
                     syncLatestYouTubeVideo();
                     checkTwitchLiveStatus();
-                    setTimeout(function () { isInitialRender = false; }, 160);
                 } catch (err) {
                     console.error('App initialization error:', err);
                 }
