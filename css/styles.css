@@ -638,12 +638,151 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
     transform: scale(1);
 }
 
+/* =========================================================
+   10. PIXEL-STYLE FROSTED GLASS OVERLAYS
+   ========================================================= */
+.m3-floating {
+    background-color: color-mix(in srgb, var(--md-surface-container-highest) 65%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid color-mix(in srgb, var(--md-outline-variant) 50%, transparent);
+    box-shadow:
+        0 10px 30px -6px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.dark .m3-floating {
+    background-color: color-mix(in srgb, var(--md-surface-container-highest) 72%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    backdrop-filter: blur(24px) saturate(165%);
+    border: 1px solid color-mix(in srgb, var(--md-outline-variant) 60%, transparent);
+    box-shadow:
+        0 12px 34px -6px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Soft background blur behind modals & mobile bottom sheet */
+#qr-modal-backdrop,
+#cinema-modal-backdrop,
+#m3-bottom-sheet-backdrop {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+/* Matching frosted snackbar / toast */
+#m3-toast {
+    background-color: color-mix(in srgb, var(--md-on-surface) 3%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+}
+
+/* Fallback for browsers without backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .m3-floating {
+        background-color: var(--md-surface-container-highest);
+    }
+}
+
+/* =========================================================
+   11. PIXEL THEMED ICONS & FLOATING MINI-PLAYER
+   ========================================================= */
+/* Monochrome Material You Themed Icons */
+html.themed-icons-on .bento-tile svg,
+html.themed-icons-on .card-badge-icon svg,
+html.themed-icons-on #bottom-pill .dock-icon-btn svg {
+    fill: var(--md-on-secondary-container) !important;
+    color: var(--md-on-secondary-container) !important;
+    transition: fill 220ms ease, color 220ms ease;
+}
+
+html.themed-icons-on .bento-tile svg path,
+html.themed-icons-on .bento-tile svg circle,
+html.themed-icons-on .bento-tile svg rect,
+html.themed-icons-on .card-badge-icon svg path,
+html.themed-icons-on #bottom-pill .dock-icon-btn svg path {
+    fill: currentColor !important;
+}
+
+html.themed-icons-on .bento-tile:hover svg {
+    fill: var(--md-on-primary-container) !important;
+    color: var(--md-on-primary-container) !important;
+}
+
+/* Fallback monochrome tint for PNG logos */
+html.themed-icons-on .bento-tile img,
+html.themed-icons-on .card-badge-icon img,
+html.themed-icons-on #bottom-pill .dock-icon-btn img {
+    filter: grayscale(100%) contrast(1.15);
+    opacity: 0.9;
+    transition: filter 220ms ease, opacity 220ms ease;
+}
+
+/* Floating Mini-Player on Scroll */
+.video-stage.is-mini-player {
+    position: fixed !important;
+    bottom: 24px;
+    left: 24px;
+    width: min(340px, calc(100vw - 32px));
+    aspect-ratio: 16 / 9;
+    z-index: 65;
+    border-radius: 20px;
+    padding: 4px;
+    box-shadow: 0 18px 42px -8px rgba(0, 0, 0, 0.52);
+    animation: miniPlayerPop 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (max-width: 1023px) {
+    .video-stage.is-mini-player {
+        bottom: auto;
+        top: 16px;
+        left: 16px;
+        width: min(260px, calc(100vw - 32px));
+    }
+}
+
+.video-stage.is-mini-player .video-top-hud {
+    display: none !important;
+}
+
+@keyframes miniPlayerPop {
+    0%   { opacity: 0; transform: scale(0.84) translateY(16px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* =========================================================
+   12. FAB PANEL & COLOR PICKER FIXES
+   ========================================================= */
+#fab-container.fab-collapsed {
+    width: 56px !important;
+    height: 56px !important;
+    border-radius: 20px !important;
+}
+
+#fab-container.fab-collapsed #fab-panel-view {
+    display: none;
+}
+
+#fab-container.fab-expanded {
+    width: min(310px, calc(100vw - 24px)) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    border-radius: 28px !important;
+    touch-action: manipulation;
+}
+
+#fab-container.fab-expanded #fab-icon-view {
+    display: none;
+}
+
 #custom-color-picker {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0 !important;
+    appearance: none;
+    -webkit-appearance: none;
     cursor: pointer;
     z-index: 10;
     margin: 0;
@@ -651,4 +790,120 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
     border: 0;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================================
+   LIGHT & DARK MODE SURFACE TOKENS
+   ========================================================= */
+:root {
+    --md-surface: #fef7ff;
+    --md-on-surface: #1d1b20;
+    --md-on-surface-variant: #49454f;
+    --md-surface-container-low: #f7f2fa;
+    --md-surface-container: #f3edf7;
+    --md-surface-container-high: #ece6f0;
+    --md-surface-container-highest: #e6e0e9;
+    --md-surface-variant: #e7e0ec;
+    --md-outline: #79747e;
+    --md-outline-variant: #cac4d0;
+}
+
+html.dark {
+    --md-surface: #141218;
+    --md-on-surface: #e6e0e9;
+    --md-on-surface-variant: #cac4d0;
+    --md-surface-container-low: #1d1b20;
+    --md-surface-container: #211f26;
+    --md-surface-container-high: #2b2930;
+    --md-surface-container-highest: #36343b;
+    --md-surface-variant: #49454f;
+    --md-outline: #938f99;
+    --md-outline-variant: #49454f;
+}
+
+.m3-card {
+    background-color: var(--md-surface-container);
+    border: 1px solid var(--md-outline-variant);
+}
+
+.m3-tile {
+    background-color: var(--md-surface-container-high);
+    border: 1px solid var(--md-outline-variant);
+}
+
+/* =========================================================
+   13. SOCIALS FOCUS ROW (EXPAND + BLUR OTHERS ON HOVER)
+   ========================================================= */
+@media (min-width: 1024px) {
+    .socials-focus-grid {
+        display: flex !important;
+        align-items: stretch;
+    }
+
+    .socials-focus-grid .bento-tile {
+        flex: 1 1 0%;
+        min-width: 0;
+        transition:
+            flex-grow 380ms cubic-bezier(0.34, 1.4, 0.64, 1),
+            transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1),
+            filter 260ms ease,
+            opacity 260ms ease,
+            background-color 220ms ease;
+    }
+
+    .socials-focus-grid:has(.bento-tile:hover) .bento-tile:not(:hover) {
+        flex-grow: 0.72;
+        transform: scale(0.94);
+        filter: blur(2.5px);
+        opacity: 0.55;
+        z-index: 1;
+    }
+
+    .socials-focus-grid .bento-tile:hover {
+        flex-grow: 1.55;
+        transform: scale(1.03);
+        filter: blur(0);
+        opacity: 1;
+        z-index: 20;
+    }
+}
+
+/* =========================================================
+   14. CINEMA MODE — FROSTED / LIQUID GLASS OVERHAUL
+   ========================================================= */
+.cinema-backdrop {
+    background: rgba(8, 7, 12, 0.58);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.cinema-glass-card {
+    background: color-mix(in srgb, var(--md-surface-container) 62%, transparent);
+    backdrop-filter: blur(32px) saturate(185%);
+    -webkit-backdrop-filter: blur(32px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+        0 28px 70px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+html:not(.dark) .cinema-glass-card {
+    background: color-mix(in srgb, var(--md-surface-container) 74%, transparent);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow:
+        0 24px 60px -12px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.cinema-ambient-glow {
+    position: absolute;
+    inset: -25%;
+    background: radial-gradient(
+        circle at 50% 45%,
+        color-mix(in srgb, var(--md-primary) 26%, transparent) 0%,
+        transparent 62%
+    );
+    filter: blur(48px);
+    opacity: 0.9;
+    z-index: 0;
 }

@@ -25,6 +25,7 @@ import { initBottomSheet, isBottomSheetOpen } from './bottomsheet.js';
 import { initProximityBorderGlow } from './borderglow.js';
 import { initGridShockwave } from './shockwave.js';
 import { attachAvatarSupernova } from './supernova.js';
+import { initMiniPlayer } from './miniplayer.js';
 
 let currentLang = 'de';
 let currentShapeIndex = 0;
@@ -520,43 +521,45 @@ function renderBentoLinks() {
                 </div>
             </div>
 
-            <div class="video-stage relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-md-outlineVariant select-none group/video">
-                <div class="yt-player-mount absolute inset-0 w-full h-full pointer-events-none"></div>
-                <img src="${thumbUrl}" onload="if(this.naturalWidth<=120){this.src='${fallbackThumbUrl}';}" onerror="this.onerror=null;this.src='${fallbackThumbUrl}';" alt="${headline}" class="video-thumb-img absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-bouncy group-hover/video:scale-[1.04] pointer-events-none z-[2]">
+            <div id="spotlight-stage-slot" class="relative w-full aspect-video rounded-2xl bg-md-surfaceContainerHigh/60">
+                <div class="video-stage relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-md-outlineVariant select-none group/video">
+                    <div class="yt-player-mount absolute inset-0 w-full h-full pointer-events-none"></div>
+                    <img src="${thumbUrl}" onload="if(this.naturalWidth<=120){this.src='${fallbackThumbUrl}';}" onerror="this.onerror=null;this.src='${fallbackThumbUrl}';" alt="${headline}" class="video-thumb-img absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-bouncy group-hover/video:scale-[1.04] pointer-events-none z-[2]">
 
-                <button type="button" class="video-cover-play group absolute inset-0 z-[6] flex items-center justify-center bg-black/25 hover:bg-black/35 transition-colors cursor-pointer" aria-label="${t.spotlightPlay}">
-                    <span class="play-ring-pulse relative w-16 h-16 rounded-full bg-md-primary text-md-onPrimary shadow-m3-3 flex items-center justify-center transition-all duration-350 ease-extraBouncy group-hover:scale-115 group-active:scale-90">
-                        <i class="ph-fill ph-play text-2xl ml-0.5"></i>
-                    </span>
-                </button>
+                    <button type="button" class="video-cover-play group absolute inset-0 z-[6] flex items-center justify-center bg-black/25 hover:bg-black/35 transition-colors cursor-pointer" aria-label="${t.spotlightPlay}">
+                        <span class="play-ring-pulse relative w-16 h-16 rounded-full bg-md-primary text-md-onPrimary shadow-m3-3 flex items-center justify-center transition-all duration-350 ease-extraBouncy group-hover:scale-115 group-active:scale-90">
+                            <i class="ph-fill ph-play text-2xl ml-0.5"></i>
+                        </span>
+                    </button>
 
-                <button type="button" class="video-tap-layer hidden absolute inset-0 z-[5] w-full h-full bg-transparent cursor-pointer focus:outline-none" aria-label="${t.spotlightPlay}"></button>
-                <div class="video-center-feedback absolute inset-0 z-[8] flex items-center justify-center pointer-events-none"></div>
+                    <button type="button" class="video-tap-layer hidden absolute inset-0 z-[5] w-full h-full bg-transparent cursor-pointer focus:outline-none" aria-label="${t.spotlightPlay}"></button>
+                    <div class="video-center-feedback absolute inset-0 z-[8] flex items-center justify-center pointer-events-none"></div>
 
-                <div class="video-top-hud hidden absolute top-0 left-0 right-0 z-[10] flex items-center justify-between gap-2 p-2.5 bg-gradient-to-b from-black/75 to-transparent pointer-events-none">
-                    <span class="video-status-badge flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/75 text-white">
-                        <span class="video-status-dot w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span class="video-status-text">${t.spotlightPlayingBadge}</span>
-                    </span>
-                </div>
-
-                <div class="video-hud hidden absolute bottom-0 left-0 right-0 z-[12] px-3 pt-6 pb-2.5 bg-gradient-to-t from-black/85 via-black/55 to-transparent flex flex-col gap-1.5">
-                    <div class="relative w-full h-4 flex items-center">
-                        <div class="w-full h-1 rounded-full bg-white/25 overflow-hidden relative">
-                            <div class="vp-buffer-fill absolute inset-y-0 left-0 bg-white/35 rounded-full transition-all duration-300" style="width: 0%;"></div>
-                            <div class="vp-progress-fill absolute inset-y-0 left-0 bg-md-primary rounded-full" style="width: 0%;"></div>
-                        </div>
-                        <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek" class="video-scrubber absolute inset-0 w-full m-0">
+                    <div class="video-top-hud hidden absolute top-0 left-0 right-0 z-[10] flex items-center justify-between gap-2 p-2.5 bg-gradient-to-b from-black/75 to-transparent pointer-events-none">
+                        <span class="video-status-badge flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/75 text-white">
+                            <span class="video-status-dot w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="video-status-text">${t.spotlightPlayingBadge}</span>
+                        </span>
                     </div>
-                    <div class="flex items-center justify-between gap-1.5 text-white">
-                        <div class="flex items-center gap-1">
-                            <button type="button" class="vp-play-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" title="${t.spotlightPause}"><i class="vp-play-icon ph-fill ph-pause text-sm"></i></button>
-                            <button type="button" class="vp-mute-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" title="${t.spotlightMute}"><i class="vp-mute-icon ph-bold ph-speaker-high text-sm"></i></button>
-                            <span class="vp-time-label text-[10px] font-medium tabular-nums text-white/90 ml-1">0:00 / 0:00</span>
+
+                    <div class="video-hud hidden absolute bottom-0 left-0 right-0 z-[12] px-3 pt-6 pb-2.5 bg-gradient-to-t from-black/85 via-black/55 to-transparent flex flex-col gap-1.5">
+                        <div class="relative w-full h-4 flex items-center">
+                            <div class="w-full h-1 rounded-full bg-white/25 overflow-hidden relative">
+                                <div class="vp-buffer-fill absolute inset-y-0 left-0 bg-white/35 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                                <div class="vp-progress-fill absolute inset-y-0 left-0 bg-md-primary rounded-full" style="width: 0%;"></div>
+                            </div>
+                            <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek" class="video-scrubber absolute inset-0 w-full m-0">
                         </div>
-                        <div class="flex items-center gap-1">
-                            <button type="button" class="vp-cinema-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" title="${t.spotlightCinema}"><i class="ph-bold ph-arrows-out text-sm"></i></button>
-                            <a href="${spot.url}" target="_blank" rel="noopener" class="vp-yt-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-red-500 flex items-center justify-center transition-colors" title="${t.spotlightOpenHint}"><i class="ph-bold ph-arrow-up-right text-sm"></i></a>
+                        <div class="flex items-center justify-between gap-1.5 text-white">
+                            <div class="flex items-center gap-1">
+                                <button type="button" class="vp-play-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" title="${t.spotlightPause}"><i class="vp-play-icon ph-fill ph-pause text-sm"></i></button>
+                                <button type="button" class="vp-mute-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" title="${t.spotlightMute}"><i class="vp-mute-icon ph-bold ph-speaker-high text-sm"></i></button>
+                                <span class="vp-time-label text-[10px] font-medium tabular-nums text-white/90 ml-1">0:00 / 0:00</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button type="button" class="vp-cinema-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" title="${t.spotlightCinema}"><i class="ph-bold ph-arrows-out text-sm"></i></button>
+                                <a href="${spot.url}" target="_blank" rel="noopener" class="vp-yt-btn press-btn w-7 h-7 rounded-full bg-white/15 hover:bg-red-500 flex items-center justify-center transition-colors" title="${t.spotlightOpenHint}"><i class="ph-bold ph-arrow-up-right text-sm"></i></a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -639,25 +642,25 @@ function renderBentoLinks() {
                 <h2 class="font-display text-2xl sm:text-3xl tracking-wide text-md-onSurface leading-tight">${t.socialsTitle}</h2>
                 <p class="text-xs sm:text-sm text-md-onSurfaceVariant">${t.socialsSub}</p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="socials-focus-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 ${CONFIG.socials.map((s) => `
-                    <div data-dock-id="${s.id}" data-dock-label="${s.name}" data-sheet-title="${s.name}" data-sheet-url="${s.url}" data-sheet-handle="${s.subtitle}" class="bento-tile group ripple-surface m3-tile relative rounded-[20px] p-3.5 sm:p-4 flex items-center gap-3.5 hover:bg-md-surfaceContainerHighest touch-manipulation select-none">
+                    <div data-dock-id="${s.id}" data-dock-label="${s.name}" data-sheet-title="${s.name}" data-sheet-url="${s.url}" data-sheet-handle="${s.subtitle}" class="bento-tile group ripple-surface m3-tile relative rounded-[20px] p-3 sm:p-3.5 flex items-center gap-2.5 hover:bg-md-surfaceContainerHighest touch-manipulation select-none">
                         <a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}" class="absolute inset-0 z-10 rounded-[inherit]"></a>
-                        <div class="magnetic-inner pointer-events-none w-11 h-11 rounded-[14px] bg-md-secondaryContainer text-md-onSecondaryContainer group-hover:bg-md-primaryContainer group-hover:text-md-onPrimaryContainer flex items-center justify-center shrink-0 transition-all duration-350 ease-extraBouncy group-hover:scale-110 group-hover:rotate-[-4deg] group-hover:rounded-[18px]">
-                            ${getLogoSvg(s.id, 'w-6 h-6')}
+                        <div class="magnetic-inner pointer-events-none w-10 h-10 rounded-[14px] bg-md-secondaryContainer text-md-onSecondaryContainer group-hover:bg-md-primaryContainer group-hover:text-md-onPrimaryContainer flex items-center justify-center shrink-0 transition-all duration-350 ease-extraBouncy group-hover:scale-110 group-hover:rotate-[-4deg] group-hover:rounded-[18px]">
+                            ${getLogoSvg(s.id, 'w-5 h-5')}
                         </div>
-                        <div class="tile-text-slide pointer-events-none flex flex-col min-w-0 flex-1">
-                            <span class="font-display text-base sm:text-lg tracking-wide text-md-onSurface group-hover:text-md-primary transition-colors truncate">${s.name}</span>
-                            <span class="text-xs text-md-onSurfaceVariant truncate">${s.subtitle}</span>
+                        <div class="tile-text-slide pointer-events-none flex flex-col min-w-0 flex-1 overflow-hidden">
+                            <span class="font-display text-[15px] sm:text-base tracking-wide leading-tight text-md-onSurface group-hover:text-md-primary transition-colors whitespace-nowrap">${s.name}</span>
+                            <span class="text-xs text-md-onSurfaceVariant leading-tight mt-0.5 truncate">${s.subtitle}</span>
                         </div>
                         <div class="flex items-center shrink-0 relative z-20">
-                            <button type="button" data-copy-handle="${s.subtitle}" title="${currentLang === 'de' ? 'Handle kopieren' : 'Copy handle'}" aria-label="${s.subtitle}" class="copy-handle-btn press-btn h-8 rounded-full bg-md-surfaceContainer text-md-onSurfaceVariant hover:bg-md-primary hover:text-md-onPrimary flex items-center justify-center shrink-0">
+                            <button type="button" data-copy-handle="${s.subtitle}" title="${currentLang === 'de' ? 'Handle kopieren' : 'Copy handle'}" aria-label="${s.subtitle}" class="copy-handle-btn press-btn h-7 rounded-full bg-md-surfaceContainer text-md-onSurfaceVariant hover:bg-md-primary hover:text-md-onPrimary flex items-center justify-center shrink-0">
                                 <i class="ph-bold ph-copy text-xs"></i>
                             </button>
-                            <div class="pointer-events-none w-8 h-8 rounded-full bg-md-surfaceContainer text-md-onSurfaceVariant group-hover:bg-md-primaryContainer group-hover:text-md-onPrimaryContainer flex items-center justify-center shrink-0 transition-colors">
+                            <div class="pointer-events-none w-7 h-7 rounded-full bg-md-surfaceContainer text-md-onSurfaceVariant group-hover:bg-md-primaryContainer group-hover:text-md-onPrimaryContainer flex items-center justify-center shrink-0 transition-colors">
                                 <span class="slide-arrow-wrap">
-                                    <i class="slide-arrow-primary ph-bold ph-arrow-up-right text-sm"></i>
-                                    <i class="slide-arrow-secondary ph-bold ph-arrow-up-right text-sm"></i>
+                                    <i class="slide-arrow-primary ph-bold ph-arrow-up-right text-xs"></i>
+                                    <i class="slide-arrow-secondary ph-bold ph-arrow-up-right text-xs"></i>
                                 </span>
                             </div>
                         </div>
@@ -710,6 +713,7 @@ function renderBentoLinks() {
     });
 
     setupMobileDock();
+    initMiniPlayer();
 }
 
 function setupDraggableFAB() {
@@ -736,12 +740,22 @@ function setupDraggableFAB() {
         fab.classList.remove('fab-collapsed');
         fab.classList.add('fab-expanded');
         iconView.style.opacity = '0';
+
+        // Keep expanded panel cleanly inside the viewport on mobile
+        if (window.innerWidth < 640) {
+            fab.style.left = '12px';
+            fab.style.right = '12px';
+            fab.style.width = 'auto';
+            fab.style.top = 'auto';
+            fab.style.bottom = '16px';
+        }
+
         setTimeout(() => {
             if (!isFabExpanded) return;
             panelView.style.opacity = '1';
             panelView.style.pointerEvents = 'auto';
             animateSlideStagger(panelView.querySelectorAll('.fab-stagger'), { step: 40, duration: 380, x: 16, y: 0 });
-        }, 120);
+        }, 80);
     };
 
     const collapseFAB = (e) => {
@@ -752,6 +766,17 @@ function setupDraggableFAB() {
         fab.classList.add('fab-collapsed');
         panelView.style.opacity = '0';
         panelView.style.pointerEvents = 'none';
+
+        // Restore saved corner position on mobile
+        if (window.innerWidth < 640) {
+            const saved = loadPrefs().fabPos;
+            fab.style.width = '';
+            fab.style.left = saved?.left || 'auto';
+            fab.style.right = saved?.right || '20px';
+            fab.style.top = saved?.top || 'auto';
+            fab.style.bottom = saved?.bottom || '20px';
+        }
+
         setTimeout(() => { if (!isFabExpanded) iconView.style.opacity = '1'; }, 120);
     };
 
@@ -895,12 +920,10 @@ function setupStaticControls() {
         let colorRaf = null;
         let pendingColor = null;
 
-        // Prevent FAB touch/mouse handlers from swallowing the first tap on mobile
         const stopFabBubble = (e) => e.stopPropagation();
         customPicker.addEventListener('touchstart', stopFabBubble, { passive: true });
         customPicker.addEventListener('mousedown', stopFabBubble);
 
-        // Smooth 60fps live preview without spamming localStorage
         customPicker.addEventListener('input', () => {
             pendingColor = customPicker.value;
             if (colorRaf) return;
@@ -912,7 +935,6 @@ function setupStaticControls() {
             });
         });
 
-        // Save preference + run cascade only when the user finishes picking
         customPicker.addEventListener('change', () => {
             if (colorRaf) {
                 cancelAnimationFrame(colorRaf);
@@ -963,13 +985,13 @@ function setupStaticControls() {
             else if (isQrOpen) closeQrModal();
             else if (isFabExpanded) collapseFabFn?.();
             else if (isAboutPageOpen) setPage('links');
-        } else if (key === 't' && !isCinemaOpen) {
+        } else if (key === 't' && !isCinemaOpen()) {
             executeThemeTransition(() => toggleDarkMode(undefined, updateFabLabels), { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 });
-        } else if (key === 'l' && !isCinemaOpen) {
+        } else if (key === 'l' && !isCinemaOpen()) {
             toggleLanguage();
-        } else if (key === 'a' && !isCinemaOpen && !isQrOpen) {
+        } else if (key === 'a' && !isCinemaOpen() && !isQrOpen) {
             setPage(isAboutPageOpen ? 'links' : 'about');
-        } else if (key === 'q' && !isCinemaOpen) {
+        } else if (key === 'q' && !isCinemaOpen()) {
             isQrOpen ? closeQrModal() : openQrModal();
         }
     });

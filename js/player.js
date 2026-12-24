@@ -1,251 +1,282 @@
 import { CONFIG, I18N, YT_CACHE_KEY, YT_CACHE_TTL } from './config.js';
-import { prefersReducedMotion, hapticTap } from './motion.js';
+import { hapticTap } from './motion.js';
 
-let ytApiPromise = null;
-let activeController = null;
 let cinemaOpen = false;
-let cinemaCurrentUrl = '';
+let cinemaUrl = '';
 let syncingYouTube = false;
 
+let ytApiPromise = null;
+let activePlayer = null;
+let activePlayerCard = null;
+let activeProgressTimer = null;
+
 export const isCinemaOpen = () => cinemaOpen;
-export const getCinemaUrl = () => cinemaCurrentUrl;
+export const getCinemaUrl = () => cinemaUrl;
 export const isSyncingYouTube = () => syncingYouTube;
 
-export function formatTime(seconds) {
-    if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
-    const total = Math.floor(seconds);
-    const hrs = Math.floor(total / 3600);
-    const mins = Math.floor((total % 3600) / 60);
-    const secs = total % 60;
-    return hrs > 0
-        ? `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
-        : `${mins}:${String(secs).padStart(2, '0')}`;
-}
-
-export function formatPublishedDate(isoString, lang = 'de') {
-    if (!isoString) return '';
+export function formatPublishedDate(dateStr, lang = 'de') {
+    if (!dateStr) return '';
     try {
-        const d = new Date(isoString);
+        const d = new Date(dateStr.replace(' ', 'T'));
         if (Number.isNaN(d.getTime())) return '';
-        return d.toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+        return new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-US', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+        }).format(d);
     } catch {
         return '';
     }
 }
 
-function buildYouTubeUrlWithTime(baseUrl, seconds) {
-    const sec = Math.floor(seconds || 0);
-    if (sec <= 1) return baseUrl;
-    return `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}t=${sec}s`;
+function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${r < 10 ? '0' : ''}${r}`;
 }
 
-async function fetchTextWithTimeout(url, ms = 5500) {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), ms);
-    try {
-        const res = await fetch(url, { signal: ctrl.signal });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return await res.text();
-    } finally {
-        clearTimeout(timer);
-    }
-}
-
-async function resolveChannelId(handle) {
-    if (CONFIG.spotlight.channelId) return CONFIG.spotlight.channelId;
-    const channelUrl = `https://www.youtube.com/@${encodeURIComponent(handle)}`;
-    const proxies = [
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(channelUrl)}`,
-        `https://corsproxy.io/?${encodeURIComponent(channelUrl)}`
-    ];
-    for (const proxy of proxies) {
-        try {
-            const html = await fetchTextWithTimeout(proxy, 5500);
-            const match = html.match(/"channelId":"(UC[\w-]{22})"/) ||
-                          html.match(/"externalId":"(UC[\w-]{22})"/) ||
-                          html.match(/channel\/(UC[\w-]{22})/);
-            if (match?.[1]) return match[1];
-        } catch {}
-    }
-    return '';
-}
-
-async function fetchLatestFromRss(channelId) {
-    const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`;
-    try {
-        const data = JSON.parse(await fetchTextWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`, 5000));
-        if (data?.status === 'ok' && data.items?.length) {
-            const item = data.items[0];
-            const idMatch = (item.link || '').match(/[?&]v=([\w-]{11})/) || (item.guid || '').match(/yt:video:([\w-]{11})/);
-            if (idMatch?.[1]) {
-                return {
-                    videoId: idMatch[1],
-                    title: item.title || '',
-                    publishedAt: item.pubDate || '',
-                    url: `https://www.youtube.com/watch?v=${idMatch[1]}`
-                };
-            }
-        }
-    } catch {}
-
-    const xmlProxies = [
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`,
-        `https://corsproxy.io/?${encodeURIComponent(feedUrl)}`
-    ];
-    for (const proxy of xmlProxies) {
-        try {
-            const doc = new DOMParser().parseFromString(await fetchTextWithTimeout(proxy, 5500), 'application/xml');
-            const entry = doc.querySelector('entry');
-            const vid = (entry?.getElementsByTagName('yt:videoId')[0] || entry?.querySelector('videoId'))?.textContent?.trim();
-            if (vid && /^[\w-]{11}$/.test(vid)) {
-                return {
-                    videoId: vid,
-                    title: entry.querySelector('title')?.textContent?.trim() || '',
-                    publishedAt: entry.querySelector('published')?.textContent?.trim() || '',
-                    url: `https://www.youtube.com/watch?v=${vid}`
-                };
-            }
-        } catch {}
-    }
-    return null;
-}
-
-function setSyncVisualState(syncing, getLang) {
-    syncingYouTube = syncing;
-    const bar = document.getElementById('spotlight-sync-bar');
-    const kicker = document.getElementById('spotlight-kicker-text');
-    if (bar) bar.classList.toggle('opacity-0', !syncing);
-    if (kicker) {
-        const t = I18N[getLang()];
-        kicker.textContent = syncing ? t.spotlightSyncing : t.spotlightKicker;
-    }
-}
-
-function applySpotlightVideoData(videoData, getLang, isAboutOpen) {
-    if (!videoData?.videoId) return;
-    const changed = CONFIG.spotlight.videoId !== videoData.videoId || CONFIG.spotlight.videoTitle !== videoData.title;
-    CONFIG.spotlight.videoId = videoData.videoId;
-    CONFIG.spotlight.url = videoData.url || `https://www.youtube.com/watch?v=${videoData.videoId}`;
-    if (videoData.title) CONFIG.spotlight.videoTitle = videoData.title;
-    if (videoData.publishedAt) CONFIG.spotlight.publishedAt = videoData.publishedAt;
-
-    if (changed && !activeController && !isAboutOpen()) {
-        const thumbEl = document.querySelector('#spotlight-card .video-thumb-img');
-        const titleEl = document.querySelector('#spotlight-card .spotlight-headline');
-        const dateEl = document.getElementById('spotlight-pub-date');
-        const ctaEl = document.querySelector('#spotlight-card .spotlight-cta-link');
-        const ytBtn = document.querySelector('#spotlight-card .vp-yt-btn');
-
-        if (thumbEl) {
-            const maxUrl = `https://i.ytimg.com/vi/${CONFIG.spotlight.videoId}/maxresdefault.jpg`;
-            const hqUrl = `https://i.ytimg.com/vi/${CONFIG.spotlight.videoId}/hqdefault.jpg`;
-            thumbEl.onload = () => {
-                if (thumbEl.naturalWidth <= 120) { thumbEl.src = hqUrl; return; }
-                if (!prefersReducedMotion()) {
-                    thumbEl.animate?.([{ opacity: 0.4, transform: 'translateX(-12px) scale(1.03)' }, { opacity: 1, transform: 'translateX(0) scale(1)' }], { duration: 480, easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)' });
-                }
-            };
-            thumbEl.onerror = () => { thumbEl.onerror = null; thumbEl.src = hqUrl; };
-            thumbEl.src = maxUrl;
-        }
-        if (titleEl && CONFIG.spotlight.videoTitle) {
-            titleEl.textContent = CONFIG.spotlight.videoTitle;
-            if (!prefersReducedMotion()) {
-                titleEl.animate?.([{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'translateX(0)' }], { duration: 420, easing: 'cubic-bezier(0.34, 1.48, 0.64, 1)' });
-            }
-        }
-        if (dateEl) {
-            const formatted = formatPublishedDate(CONFIG.spotlight.publishedAt, getLang());
-            dateEl.textContent = formatted;
-            dateEl.classList.toggle('hidden', !formatted);
-        }
-        if (ctaEl) ctaEl.href = CONFIG.spotlight.url;
-        if (ytBtn) ytBtn.href = CONFIG.spotlight.url;
-    }
-}
-
-export async function syncLatestYouTubeVideo(getLang, isAboutOpen, onVideoReady) {
-    try {
-        const cached = JSON.parse(localStorage.getItem(YT_CACHE_KEY) || 'null');
-        if (cached?.videoId) {
-            if (cached.channelId && !CONFIG.spotlight.channelId) CONFIG.spotlight.channelId = cached.channelId;
-            applySpotlightVideoData(cached, getLang, isAboutOpen);
-            onVideoReady?.(cached.videoId);
-            if (Date.now() - (cached.ts || 0) < YT_CACHE_TTL) return;
-        }
-    } catch {}
-
-    setSyncVisualState(true, getLang);
-    try {
-        const channelId = await resolveChannelId(CONFIG.spotlight.channelHandle);
-        if (channelId) {
-            CONFIG.spotlight.channelId = channelId;
-            const latest = await fetchLatestFromRss(channelId);
-            if (latest?.videoId) {
-                applySpotlightVideoData(latest, getLang, isAboutOpen);
-                onVideoReady?.(latest.videoId);
-                try { localStorage.setItem(YT_CACHE_KEY, JSON.stringify({ ...latest, channelId, ts: Date.now() })); } catch {}
-                setSyncVisualState(false, getLang);
-                return;
-            }
-        }
-    } catch {}
-
-    try {
-        const res = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${CONFIG.spotlight.videoId}`)}`);
-        if (res.ok) {
-            const data = await res.json();
-            if (data?.title) applySpotlightVideoData({ videoId: CONFIG.spotlight.videoId, title: data.title, url: CONFIG.spotlight.url }, getLang, isAboutOpen);
-        }
-    } catch {}
-
-    onVideoReady?.(CONFIG.spotlight.videoId);
-    setSyncVisualState(false, getLang);
-}
-
-function loadYouTubeIframeApi() {
-    if (window.YT?.Player) return Promise.resolve(window.YT);
+function loadYouTubeIframeAPI() {
+    if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
     if (ytApiPromise) return ytApiPromise;
 
-    ytApiPromise = new Promise((resolve, reject) => {
-        let settled = false;
-        const timeoutId = setTimeout(() => { if (!settled) { settled = true; reject(new Error('YT API timeout')); } }, 4500);
-        const prevReady = window.onYouTubeIframeAPIReady;
+    ytApiPromise = new Promise((resolve) => {
+        const prev = window.onYouTubeIframeAPIReady;
         window.onYouTubeIframeAPIReady = () => {
-            try { prevReady?.(); } catch {}
-            if (!settled) { settled = true; clearTimeout(timeoutId); resolve(window.YT); }
+            if (typeof prev === 'function') prev();
+            resolve(window.YT);
         };
-        const script = document.createElement('script');
-        script.src = 'https://www.youtube.com/iframe_api';
-        script.async = true;
-        script.onerror = () => { if (!settled) { settled = true; clearTimeout(timeoutId); reject(new Error('YT API failed')); } };
-        document.head.appendChild(script);
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        document.head.appendChild(tag);
     });
+
     return ytApiPromise;
 }
 
-export function openCinemaModal(link, startSeconds, lang) {
+function showCenterFeedback(card, iconClass) {
+    const fb = card?.querySelector('.video-center-feedback');
+    if (!fb) return;
+    fb.innerHTML = `
+        <div class="w-14 h-14 rounded-full bg-black/65 text-white flex items-center justify-center backdrop-blur-md">
+            <i class="${iconClass} text-2xl"></i>
+        </div>
+    `;
+    const badge = fb.firstElementChild;
+    badge?.animate?.(
+        [
+            { opacity: 0.95, transform: 'scale(0.8)' },
+            { opacity: 1, transform: 'scale(1.08)' },
+            { opacity: 0, transform: 'scale(1.25)' }
+        ],
+        { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+    );
+}
+
+export function destroyActiveSpotlightPlayer() {
+    if (activeProgressTimer) {
+        clearInterval(activeProgressTimer);
+        activeProgressTimer = null;
+    }
+
+    if (activePlayer) {
+        try { activePlayer.destroy(); } catch {}
+        activePlayer = null;
+    }
+
+    if (activePlayerCard) {
+        const mount = activePlayerCard.querySelector('.yt-player-mount');
+        const thumb = activePlayerCard.querySelector('.video-thumb-img');
+        const coverPlay = activePlayerCard.querySelector('.video-cover-play');
+        const tapLayer = activePlayerCard.querySelector('.video-tap-layer');
+        const topHud = activePlayerCard.querySelector('.video-top-hud');
+        const bottomHud = activePlayerCard.querySelector('.video-hud');
+
+        if (mount) {
+            mount.innerHTML = '';
+            mount.classList.add('pointer-events-none');
+        }
+        thumb?.classList.remove('opacity-0');
+        coverPlay?.classList.remove('hidden');
+        tapLayer?.classList.add('hidden');
+        topHud?.classList.add('hidden');
+        bottomHud?.classList.add('hidden');
+        activePlayerCard = null;
+    }
+}
+
+export async function startSpotlightPlayer(card, spot, getLang = () => 'de') {
+    if (!card || !spot?.videoId) return;
+    destroyActiveSpotlightPlayer();
+    activePlayerCard = card;
+
+    const mount = card.querySelector('.yt-player-mount');
+    const thumb = card.querySelector('.video-thumb-img');
+    const coverPlay = card.querySelector('.video-cover-play');
+    const tapLayer = card.querySelector('.video-tap-layer');
+    const topHud = card.querySelector('.video-top-hud');
+    const bottomHud = card.querySelector('.video-hud');
+    const playBtn = card.querySelector('.vp-play-btn');
+    const playIcon = card.querySelector('.vp-play-icon');
+    const muteBtn = card.querySelector('.vp-mute-btn');
+    const muteIcon = card.querySelector('.vp-mute-icon');
+    const scrubber = card.querySelector('.video-scrubber');
+    const progressFill = card.querySelector('.vp-progress-fill');
+    const bufferFill = card.querySelector('.vp-buffer-fill');
+    const timeLabel = card.querySelector('.vp-time-label');
+    const cinemaBtn = card.querySelector('.vp-cinema-btn');
+    const statusText = card.querySelector('.video-status-text');
+    const statusDot = card.querySelector('.video-status-dot');
+
+    if (!mount) return;
+
+    coverPlay?.classList.add('hidden');
+    thumb?.classList.add('opacity-0');
+    tapLayer?.classList.remove('hidden');
+    topHud?.classList.remove('hidden');
+    bottomHud?.classList.remove('hidden');
+
+    const playerEl = document.createElement('div');
+    playerEl.className = 'w-full h-full';
+    mount.innerHTML = '';
+    mount.appendChild(playerEl);
+
+    const YT = await loadYouTubeIframeAPI();
+    if (activePlayerCard !== card) return;
+
+    const updatePlayStateUI = (playing) => {
+        const lang = getLang();
+        const t = I18N[lang] || I18N.de;
+        if (playIcon) playIcon.className = playing ? 'vp-play-icon ph-fill ph-pause text-sm' : 'vp-play-icon ph-fill ph-play text-sm';
+        if (playBtn) playBtn.title = playing ? t.spotlightPause : t.spotlightPlay;
+        if (statusText) statusText.textContent = playing ? t.spotlightPlayingBadge : t.spotlightPause;
+        if (statusDot) {
+            statusDot.classList.toggle('bg-emerald-400', playing);
+            statusDot.classList.toggle('animate-pulse', playing);
+            statusDot.classList.toggle('bg-amber-400', !playing);
+        }
+    };
+
+    const togglePlay = () => {
+        if (!activePlayer || typeof activePlayer.getPlayerState !== 'function') return;
+        hapticTap('light');
+        const state = activePlayer.getPlayerState();
+        if (state === YT.PlayerState.PLAYING) {
+            activePlayer.pauseVideo();
+            showCenterFeedback(card, 'ph-fill ph-pause');
+        } else {
+            activePlayer.playVideo();
+            showCenterFeedback(card, 'ph-fill ph-play');
+        }
+    };
+
+    activePlayer = new YT.Player(playerEl, {
+        videoId: spot.videoId,
+        width: '100%',
+        height: '100%',
+        playerVars: {
+            autoplay: 1,
+            controls: 0,
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1,
+            iv_load_policy: 3
+        },
+        events: {
+            onReady: (ev) => {
+                ev.target.playVideo();
+                updatePlayStateUI(true);
+
+                activeProgressTimer = setInterval(() => {
+                    if (!activePlayer || typeof activePlayer.getDuration !== 'function') return;
+                    const dur = activePlayer.getDuration() || 0;
+                    const cur = activePlayer.getCurrentTime() || 0;
+                    const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+                    const buf = (activePlayer.getVideoLoadedFraction?.() || 0) * 100;
+
+                    if (scrubber) scrubber.value = String(pct);
+                    if (progressFill) progressFill.style.width = `${pct}%`;
+                    if (bufferFill) bufferFill.style.width = `${Math.min(100, buf)}%`;
+                    if (timeLabel) timeLabel.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+                }, 250);
+            },
+            onStateChange: (ev) => {
+                if (ev.data === YT.PlayerState.PLAYING) updatePlayStateUI(true);
+                else if (ev.data === YT.PlayerState.PAUSED) updatePlayStateUI(false);
+                else if (ev.data === YT.PlayerState.ENDED) updatePlayStateUI(false);
+            }
+        }
+    });
+
+    if (tapLayer) tapLayer.onclick = togglePlay;
+    if (playBtn) playBtn.onclick = (e) => { e.stopPropagation(); togglePlay(); };
+
+    if (muteBtn) {
+        muteBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (!activePlayer || typeof activePlayer.isMuted !== 'function') return;
+            hapticTap('light');
+            if (activePlayer.isMuted()) {
+                activePlayer.unMute();
+                if (muteIcon) muteIcon.className = 'vp-mute-icon ph-bold ph-speaker-high text-sm';
+            } else {
+                activePlayer.mute();
+                if (muteIcon) muteIcon.className = 'vp-mute-icon ph-bold ph-speaker-slash text-sm';
+            }
+        };
+    }
+
+    if (scrubber) {
+        scrubber.oninput = (e) => {
+            e.stopPropagation();
+            if (!activePlayer || typeof activePlayer.getDuration !== 'function') return;
+            const dur = activePlayer.getDuration() || 0;
+            const pct = parseFloat(scrubber.value) || 0;
+            if (progressFill) progressFill.style.width = `${pct}%`;
+            if (dur > 0) activePlayer.seekTo((pct / 100) * dur, true);
+        };
+    }
+
+    if (cinemaBtn) {
+        cinemaBtn.onclick = (e) => {
+            e.stopPropagation();
+            const cur = activePlayer?.getCurrentTime?.() || 0;
+            destroyActiveSpotlightPlayer();
+            openCinemaModal(spot, cur, getLang());
+        };
+    }
+}
+
+export function openCinemaModal(spot, startSeconds = 0, lang = 'de') {
     const backdrop = document.getElementById('cinema-modal-backdrop');
     const card = document.getElementById('cinema-modal-card');
-    const iframe = document.getElementById('cinema-iframe');
-    const titleEl = document.getElementById('cinema-modal-title');
+    const mount = document.getElementById('cinema-player-mount');
     const ytLink = document.getElementById('cinema-yt-link');
-    if (!backdrop || !card || !iframe) return;
+    const titleEl = document.getElementById('cinema-video-title');
+    if (!backdrop || !card || !mount) return;
 
-    hapticTap('medium');
-    const sec = Math.max(0, Math.floor(startSeconds || 0));
-    const fullUrl = buildYouTubeUrlWithTime(link.url, sec);
-    cinemaCurrentUrl = fullUrl;
+    const videoId = spot?.videoId || CONFIG.spotlight.videoId || '';
+    const start = Math.max(0, Math.floor(startSeconds || 0));
+    cinemaUrl = spot?.url || `https://www.youtube.com/watch?v=${videoId}`;
 
-    if (titleEl) titleEl.textContent = link.videoTitle || I18N[lang].spotlightHeadline;
-    if (ytLink) ytLink.href = fullUrl;
+    if (ytLink) ytLink.href = cinemaUrl;
+    if (titleEl) titleEl.textContent = spot?.videoTitle || 'ir_Fabi — Spotlight';
 
-    const params = new URLSearchParams({ autoplay: '1', rel: '0', modestbranding: '1', playsinline: '1', start: String(sec) });
-    iframe.src = `https://www.youtube.com/embed/${link.videoId}?${params.toString()}`;
+    mount.innerHTML = `
+        <iframe
+            class="w-full h-full border-0"
+            src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1${start > 0 ? `&start=${start}` : ''}"
+            title="${spot?.videoTitle || 'YouTube Video'}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+        </iframe>
+    `;
 
     cinemaOpen = true;
     backdrop.classList.remove('hidden');
     backdrop.classList.add('flex');
+
     requestAnimationFrame(() => {
         backdrop.classList.remove('opacity-0');
         card.classList.remove('scale-95', 'translate-y-8');
@@ -256,220 +287,123 @@ export function openCinemaModal(link, startSeconds, lang) {
 export function closeCinemaModal() {
     if (!cinemaOpen) return;
     cinemaOpen = false;
+
     const backdrop = document.getElementById('cinema-modal-backdrop');
     const card = document.getElementById('cinema-modal-card');
-    const iframe = document.getElementById('cinema-iframe');
+    const mount = document.getElementById('cinema-player-mount');
     if (!backdrop || !card) return;
 
     backdrop.classList.add('opacity-0');
     card.classList.remove('scale-100', 'translate-y-0');
     card.classList.add('scale-95', 'translate-y-8');
+
     setTimeout(() => {
         backdrop.classList.add('hidden');
         backdrop.classList.remove('flex');
-        iframe?.removeAttribute('src');
+        if (mount) mount.innerHTML = '';
     }, 260);
 }
 
-export function destroyActiveSpotlightPlayer() {
-    activeController?.destroy?.();
-    activeController = null;
-}
+export async function syncLatestYouTubeVideo(getLang, isAboutOpen, onVideoSynced) {
+    const channelId = CONFIG.spotlight?.channelId;
+    if (!channelId || channelId.includes('xxxx')) return;
 
-export function startSpotlightPlayer(containerEl, link, getLang) {
-    destroyActiveSpotlightPlayer();
+    const setSyncUI = (active) => {
+        syncingYouTube = active;
+        const bar = document.getElementById('spotlight-sync-bar');
+        const kicker = document.getElementById('spotlight-kicker-text');
+        const lang = getLang?.() || 'de';
+        const t = I18N[lang] || I18N.de;
 
-    const stage = containerEl.querySelector('.video-stage');
-    const mountEl = containerEl.querySelector('.yt-player-mount');
-    const thumbEl = containerEl.querySelector('.video-thumb-img');
-    const coverPlayBtn = containerEl.querySelector('.video-cover-play');
-    const tapLayer = containerEl.querySelector('.video-tap-layer');
-    const hudEl = containerEl.querySelector('.video-hud');
-    const topHudEl = containerEl.querySelector('.video-top-hud');
-    const statusDot = containerEl.querySelector('.video-status-dot');
-    const statusText = containerEl.querySelector('.video-status-text');
-    const centerIconWrap = containerEl.querySelector('.video-center-feedback');
-    const playBtn = containerEl.querySelector('.vp-play-btn');
-    const playIcon = containerEl.querySelector('.vp-play-icon');
-    const muteBtn = containerEl.querySelector('.vp-mute-btn');
-    const muteIcon = containerEl.querySelector('.vp-mute-icon');
-    const cinemaBtn = containerEl.querySelector('.vp-cinema-btn');
-    const ytJumpBtn = containerEl.querySelector('.vp-yt-btn');
-    const ctaBtn = containerEl.querySelector('.spotlight-cta-link');
-    const scrubber = containerEl.querySelector('.video-scrubber');
-    const progressFill = containerEl.querySelector('.vp-progress-fill');
-    const bufferFill = containerEl.querySelector('.vp-buffer-fill');
-    const timeLabel = containerEl.querySelector('.vp-time-label');
-
-    let player = null, isReady = false, isPlaying = false, isMuted = false;
-    let isScrubbing = false, isDestroyed = false, fallbackActive = false;
-    let progressInterval = null, hudHideTimer = null, lastKnownTime = 0;
-
-    coverPlayBtn?.classList.add('hidden');
-    tapLayer?.classList.remove('hidden');
-    hudEl?.classList.remove('hidden');
-    topHudEl?.classList.remove('hidden');
-
-    const flashCenterIcon = (iconClass) => {
-        if (!centerIconWrap) return;
-        centerIconWrap.innerHTML = `<div class="center-feedback-pop w-12 h-12 rounded-full bg-black/75 text-white flex items-center justify-center shadow-m3-2"><i class="ph-fill ${iconClass} text-xl"></i></div>`;
-    };
-
-    const updateStatusUI = () => {
-        const t = I18N[getLang()];
-        if (playIcon) playIcon.className = `vp-play-icon ph-fill ${isPlaying ? 'ph-pause' : 'ph-play'} text-sm`;
-        if (playBtn) playBtn.title = isPlaying ? t.spotlightPause : t.spotlightPlay;
-        if (muteIcon) muteIcon.className = `vp-mute-icon ph-bold ${isMuted ? 'ph-speaker-slash' : 'ph-speaker-high'} text-sm`;
-        if (muteBtn) muteBtn.title = isMuted ? t.spotlightUnmute : t.spotlightMute;
-        if (statusText && statusDot) {
-            statusText.textContent = isPlaying ? t.spotlightPlayingBadge : t.spotlightPreviewBadge;
-            statusDot.className = `video-status-dot w-1.5 h-1.5 rounded-full ${isPlaying ? 'bg-emerald-400' : 'bg-red-500'} animate-pulse`;
+        if (bar) {
+            bar.classList.toggle('opacity-100', active);
+            bar.classList.toggle('opacity-0', !active);
         }
-        if (!isPlaying) stage?.classList.remove('hud-hidden');
-    };
-
-    const bumpHud = () => {
-        if (!stage || fallbackActive) return;
-        stage.classList.remove('hud-hidden');
-        clearTimeout(hudHideTimer);
-        if (isPlaying) {
-            hudHideTimer = setTimeout(() => { if (isPlaying && !isScrubbing) stage.classList.add('hud-hidden'); }, 2400);
+        if (kicker) {
+            kicker.textContent = active ? t.spotlightSyncing : t.spotlightKicker;
         }
     };
 
-    const syncProgress = () => {
-        if (!player || !isReady || isScrubbing) return;
-        try {
-            const cur = Number(player.getCurrentTime()) || 0;
-            const dur = Number(player.getDuration()) || 0;
-            const loaded = Number(player.getVideoLoadedFraction()) || 0;
-            lastKnownTime = cur;
-            if (dur > 0) {
-                const pct = Math.min(100, Math.max(0, (cur / dur) * 100));
-                if (progressFill) progressFill.style.width = `${pct}%`;
-                if (bufferFill) bufferFill.style.width = `${Math.min(100, loaded * 100)}%`;
-                if (scrubber) scrubber.value = String(pct);
-                if (timeLabel) timeLabel.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+    const applyVideo = (vid) => {
+        if (!vid?.videoId) return;
+        CONFIG.spotlight.videoId = vid.videoId;
+        CONFIG.spotlight.videoTitle = vid.title || '';
+        CONFIG.spotlight.publishedAt = vid.publishedAt || '';
+        CONFIG.spotlight.url = `https://www.youtube.com/watch?v=${vid.videoId}`;
+
+        const card = document.getElementById('spotlight-card');
+        if (card && !isAboutOpen?.()) {
+            const thumb = card.querySelector('.video-thumb-img');
+            const headline = card.querySelector('.spotlight-headline');
+            const pubDate = document.getElementById('spotlight-pub-date');
+            const ctaLink = card.querySelector('.spotlight-cta-link');
+            const ytBtn = card.querySelector('.vp-yt-btn');
+
+            if (thumb) {
+                thumb.src = `https://i.ytimg.com/vi/${vid.videoId}/maxresdefault.jpg`;
+                thumb.alt = vid.title || 'YouTube Video';
             }
-            const jumpUrl = buildYouTubeUrlWithTime(link.url, cur);
-            if (ytJumpBtn) ytJumpBtn.href = jumpUrl;
-            if (ctaBtn) ctaBtn.href = jumpUrl;
-        } catch {}
-    };
-
-    const activateFallback = () => {
-        if (isDestroyed || !mountEl) return;
-        fallbackActive = true;
-        thumbEl?.classList.add('opacity-0', 'pointer-events-none');
-        tapLayer?.classList.add('hidden');
-        hudEl?.classList.add('hidden');
-        topHudEl?.classList.add('hidden');
-        mountEl.innerHTML = `<iframe class="w-full h-full border-0" src="https://www.youtube.com/embed/${link.videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${link.videoTitle || 'YouTube Video'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-    };
-
-    const togglePlay = () => {
-        if (!player || !isReady) return;
-        hapticTap('light'); bumpHud();
-        try {
-            if (isPlaying) { player.pauseVideo(); flashCenterIcon('ph-pause'); }
-            else { player.playVideo(); flashCenterIcon('ph-play'); }
-        } catch {}
-    };
-
-    const toggleMute = () => {
-        if (!player || !isReady) return;
-        hapticTap('light'); bumpHud();
-        try {
-            if (isMuted) { player.unMute(); player.setVolume(100); isMuted = false; flashCenterIcon('ph-speaker-high'); }
-            else { player.mute(); isMuted = true; flashCenterIcon('ph-speaker-slash'); }
-            updateStatusUI();
-        } catch {}
-    };
-
-    tapLayer?.addEventListener('click', togglePlay);
-    playBtn?.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
-    muteBtn?.addEventListener('click', (e) => { e.stopPropagation(); toggleMute(); });
-    cinemaBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        let tNow = lastKnownTime;
-        try { if (player && isReady) { tNow = Number(player.getCurrentTime()) || lastKnownTime; player.pauseVideo(); } } catch {}
-        openCinemaModal(link, tNow, getLang());
-    });
-
-    scrubber?.addEventListener('pointerdown', () => { isScrubbing = true; clearTimeout(hudHideTimer); });
-    scrubber?.addEventListener('input', () => {
-        const pct = parseFloat(scrubber.value) || 0;
-        if (progressFill) progressFill.style.width = `${pct}%`;
-        if (player && isReady && timeLabel) {
-            try { const dur = Number(player.getDuration()) || 0; if (dur > 0) timeLabel.textContent = `${formatTime((pct / 100) * dur)} / ${formatTime(dur)}`; } catch {}
-        }
-    });
-    scrubber?.addEventListener('change', () => {
-        isScrubbing = false;
-        if (player && isReady) {
-            try {
-                const dur = Number(player.getDuration()) || 0;
-                if (dur > 0) { player.seekTo(((parseFloat(scrubber.value) || 0) / 100) * dur, true); if (!isPlaying) player.playVideo(); }
-            } catch {}
-        }
-        bumpHud();
-    });
-
-    stage?.addEventListener('mousemove', bumpHud, { passive: true });
-    stage?.addEventListener('touchstart', bumpHud, { passive: true });
-    stage?.addEventListener('mouseleave', () => {
-        if (isPlaying && !isScrubbing) {
-            clearTimeout(hudHideTimer);
-            hudHideTimer = setTimeout(() => { if (isPlaying && !isScrubbing) stage.classList.add('hud-hidden'); }, 900);
-        }
-    });
-
-    const mountId = `yt-spot-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-    if (mountEl) mountEl.innerHTML = `<div id="${mountId}" class="w-full h-full"></div>`;
-
-    loadYouTubeIframeApi().then((YT) => {
-        if (isDestroyed || !document.getElementById(mountId)) return;
-        const playerVars = { autoplay: 1, mute: 0, controls: 0, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0, enablejsapi: 1 };
-        if (window.location.origin && window.location.origin !== 'null' && window.location.protocol.startsWith('http')) {
-            playerVars.origin = window.location.origin;
-        }
-        player = new YT.Player(mountId, {
-            host: 'https://www.youtube.com',
-            videoId: link.videoId,
-            playerVars,
-            events: {
-                onReady: (ev) => {
-                    if (isDestroyed) return;
-                    isReady = true;
-                    try { ev.target.getIframe?.()?.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); ev.target.playVideo(); } catch {}
-                    updateStatusUI();
-                    syncProgress();
-                    progressInterval = setInterval(syncProgress, 250);
-                },
-                onStateChange: (ev) => {
-                    if (isDestroyed) return;
-                    if (ev.data === YT.PlayerState.PLAYING) { isPlaying = true; thumbEl?.classList.add('opacity-0'); updateStatusUI(); bumpHud(); }
-                    else if (ev.data === YT.PlayerState.PAUSED || ev.data === YT.PlayerState.ENDED) { isPlaying = false; updateStatusUI(); }
-                },
-                onError: activateFallback
+            if (headline && vid.title) headline.textContent = vid.title;
+            if (pubDate && vid.publishedAt) {
+                const formatted = formatPublishedDate(vid.publishedAt, getLang?.() || 'de');
+                if (formatted) {
+                    pubDate.textContent = formatted;
+                    pubDate.classList.remove('hidden');
+                }
             }
-        });
-    }).catch(activateFallback);
-
-    activeController = {
-        destroy: () => {
-            isDestroyed = true;
-            clearInterval(progressInterval);
-            clearTimeout(hudHideTimer);
-            try { player?.destroy?.(); } catch {}
-            player = null;
-            if (mountEl) mountEl.innerHTML = '';
-            thumbEl?.classList.remove('opacity-0', 'pointer-events-none');
-            coverPlayBtn?.classList.remove('hidden');
-            tapLayer?.classList.add('hidden');
-            hudEl?.classList.add('hidden');
-            topHudEl?.classList.add('hidden');
-            stage?.classList.remove('hud-hidden');
+            if (ctaLink) ctaLink.href = CONFIG.spotlight.url;
+            if (ytBtn) ytBtn.href = CONFIG.spotlight.url;
+            card.setAttribute('data-sheet-title', vid.title || 'Spotlight');
+            card.setAttribute('data-sheet-url', CONFIG.spotlight.url);
         }
+
+        onVideoSynced?.(vid.videoId);
     };
+
+    // Convert UC... channel ID -> UULF... (Videos-only playlist, excludes streams & Shorts)
+    const playlistId = channelId.startsWith('UC') ? `UULF${channelId.slice(2)}` : channelId;
+
+    // 1. Check fresh cache first
+    try {
+        const cached = JSON.parse(localStorage.getItem(YT_CACHE_KEY) || 'null');
+        if (cached && cached.playlistId === playlistId && (Date.now() - cached.ts) < YT_CACHE_TTL) {
+            applyVideo(cached.video);
+            return;
+        }
+    } catch {}
+
+    // 2. Fetch newest regular video from YouTube's Videos-only RSS feed
+    setSyncUI(true);
+    const rssUrl = `https://www.youtube.com/feeds/videos.xml?playlist_id=${encodeURIComponent(playlistId)}`;
+    const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+
+    try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) return;
+        const data = await res.json();
+        const latest = data?.items?.[0];
+        if (!latest) return;
+
+        const raw = latest.link || latest.guid || '';
+        const match = raw.match(/(?:v=|\/shorts\/|yt:video:)([a-zA-Z0-9_-]{11})/);
+        if (!match) return;
+
+        const video = {
+            videoId: match[1],
+            title: latest.title || '',
+            publishedAt: latest.pubDate || ''
+        };
+
+        try {
+            localStorage.setItem(YT_CACHE_KEY, JSON.stringify({
+                playlistId,
+                ts: Date.now(),
+                video
+            }));
+        } catch {}
+
+        applyVideo(video);
+    } catch {} finally {
+        setSyncUI(false);
+    }
 }
