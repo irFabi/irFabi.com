@@ -6,19 +6,69 @@ export const ALLOWED_THEMES = ['lavender', 'ocean', 'forest', 'sunset', 'berry',
 export const ALLOWED_LANGS = ['de', 'en'];
 
 export const M3_SHAPES = [
-    '50%',
-    '38% 62% 63% 37% / 41% 44% 56% 59%',
-    '28% 72% 44% 56% / 49% 40% 60% 51%',
-    '60% 40% 30% 70% / 60% 30% 70% 40%',
-    '22px',
-    '42% 58% 36% 64% / 56% 38% 62% 44%'
-];
+    // Classics & Squircles
+    '50%',                                  // 1. Circle
+    '28% 28% 28% 28% / 28% 28% 28% 28%',    // 2. Classic Squircle
+    '18px',                                 // 3. Rounded Tile
+    '38% 38% 38% 38% / 38% 38% 38% 38%',    // 4. Super-Soft Squircle
+    '22% 22% 46% 46% / 26% 26% 48% 48%',    // 5. Shield Pill
+    '46% 46% 22% 22% / 48% 48% 26% 26%',    // 6. Inverted Shield
 
+    // Teardrops & Petals
+    '50% 50% 50% 18% / 50% 50% 50% 18%',    // 7. Bottom-Left Teardrop
+    '18% 50% 50% 50% / 18% 50% 50% 50%',    // 8. Top-Left Teardrop
+    '50% 18% 50% 50% / 50% 18% 50% 50%',    // 9. Top-Right Teardrop
+    '50% 50% 18% 50% / 50% 50% 18% 50%',    // 10. Bottom-Right Teardrop
+    '22% 78% 26% 74% / 70% 30% 70% 30%',    // 11. Leaf Diagonal
+    '74% 26% 78% 22% / 30% 70% 30% 70%',    // 12. Reverse Leaf
+    '62% 38% 34% 66% / 58% 42% 58% 42%',    // 13. Tilted Lemon
+    '34% 66% 68% 32% / 44% 56% 44% 56%',    // 14. Reverse Lemon
+    '16% 64% 16% 64% / 64% 16% 64% 16%',    // 15. Sharp Petal A
+    '64% 16% 64% 16% / 16% 64% 16% 64%',    // 16. Sharp Petal B
+
+    // Eggs, Arches & Cushions
+    '46% 54% 48% 52% / 64% 62% 38% 36%',    // 17. Soft Egg
+    '52% 48% 54% 46% / 36% 38% 62% 64%',    // 18. Inverted Egg
+    '50% 50% 24% 24% / 62% 62% 24% 24%',    // 19. M3 Arch
+    '24% 24% 50% 50% / 24% 24% 62% 62%',    // 20. Bowl Arch
+    '62% 24% 24% 62% / 50% 24% 24% 50%',    // 21. Left D-Arch
+    '24% 62% 62% 24% / 24% 50% 50% 24%',    // 22. Right D-Arch
+    '42% 58% 42% 58% / 58% 42% 58% 42%',    // 23. Soft Diamond Cushion
+    '58% 42% 58% 42% / 42% 58% 42% 58%',    // 24. Reverse Cushion
+
+    // Organic Pebbles & Blobs
+    '36% 64% 62% 38% / 42% 44% 56% 58%',    // 25. Soft Pebble
+    '60% 40% 55% 45% / 45% 60% 40% 55%',    // 26. Organic Cloud
+    '40% 60% 45% 55% / 60% 40% 55% 45%',    // 27. Soft Wave Blob
+    '68% 32% 48% 52% / 52% 66% 34% 48%',    // 28. Asymmetric Stone
+    '48% 52% 32% 68% / 66% 48% 52% 34%',    // 29. Cushioned Arch Blob
+    '32% 68% 58% 42% / 62% 38% 62% 38%',    // 30. M3 Blob A
+    '58% 42% 36% 64% / 38% 62% 46% 54%',    // 31. M3 Blob B
+    '72% 28% 64% 36% / 36% 68% 32% 64%',    // 32. Liquid Swell A
+    '28% 72% 36% 64% / 68% 36% 64% 32%',    // 33. Liquid Swell B
+    '66% 34% 28% 72% / 44% 72% 28% 56%',    // 34. River Rock
+    '34% 66% 72% 28% / 72% 44% 56% 28%',    // 35. Drifting Pebble
+    '54% 46% 70% 30% / 34% 62% 38% 66%'     // 36. Soft Bean
+];
 export const CONFIG = {
     profile: {
         name: 'ir_Fabi',
         avatarUrl: 'avatar.jpg'
     },
+
+announcement: {
+        enabled: true,
+        id: 'holiday-2026', // change this ID for a new announcement so dismissed users see it again
+        expiresAt: '2026-12-31T23:59:59+01:00', // auto-hides after this date/time
+        badge: { de: 'NEU', en: 'NEW' },
+        text: {
+            de: 'Neues Video ist online — schau direkt im Spotlight vorbei!',
+            en: 'New video is live — check it out in the Spotlight!'
+        },
+        url: 'https://youtube.com/@ir_Fabi', // leave '' for a non-clickable info pill
+        cta: { de: 'Ansehen', en: 'Watch' }
+    },
+
     spotlight: {
         channelHandle: '@ir_Fabi',
         channelId: 'UC0g4pmWtNqlAiye25p03vRQ',

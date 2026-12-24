@@ -310,11 +310,13 @@ export async function syncLatestYouTubeVideo(getLang, isAboutOpen, onVideoSynced
 
     const setSyncUI = (active) => {
         syncingYouTube = active;
+        const card = document.getElementById('spotlight-card');
         const bar = document.getElementById('spotlight-sync-bar');
         const kicker = document.getElementById('spotlight-kicker-text');
         const lang = getLang?.() || 'de';
         const t = I18N[lang] || I18N.de;
 
+        card?.classList.toggle('is-syncing', active);
         if (bar) {
             bar.classList.toggle('opacity-100', active);
             bar.classList.toggle('opacity-0', !active);

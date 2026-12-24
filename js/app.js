@@ -36,6 +36,9 @@ let pageTransitionTimeout = null;
 let collapseFabFn = null;
 let dockObserver = null;
 let dockItems = [];
+let stickyHeaderObserver = null;
+let isStickyHeaderVisible = false;
+let bgShapeTimer = null;
 
 const getLang = () => currentLang;
 const isAboutOpen = () => isAboutPageOpen;
@@ -134,6 +137,37 @@ function toggleLanguage(forceLang) {
     }
 }
 
+function morphBackgroundShapes() {
+    const shapes = document.querySelectorAll('.bg-morph-shape');
+    shapes.forEach((el) => {
+        const nextShape = M3_SHAPES[Math.floor(Math.random() * M3_SHAPES.length)];
+        el.style.borderRadius = nextShape;
+    });
+}
+
+function initBackgroundShapes() {
+    if (document.getElementById('bg-shapes-layer')) return;
+
+    const layer = document.createElement('div');
+    layer.id = 'bg-shapes-layer';
+    layer.className = 'bg-shapes-layer';
+    layer.setAttribute('aria-hidden', 'true');
+
+    [1, 2, 3].forEach((n, idx) => {
+        const orb = document.createElement('div');
+        orb.className = `bg-morph-shape bg-morph-shape--${n}`;
+        orb.style.borderRadius = M3_SHAPES[(idx * 5 + 2) % M3_SHAPES.length];
+        layer.appendChild(orb);
+    });
+
+    document.body.prepend(layer);
+
+    if (!prefersReducedMotion()) {
+        if (bgShapeTimer) clearInterval(bgShapeTimer);
+        bgShapeTimer = setInterval(morphBackgroundShapes, 6500);
+    }
+}
+
 function morphProfileShape(event) {
     if (event) createRipple(event);
     hapticTap('medium');
@@ -143,6 +177,7 @@ function morphProfileShape(event) {
     const shapeEl = document.getElementById('profile-shape');
     if (!shapeEl) return;
     shapeEl.style.borderRadius = M3_SHAPES[currentShapeIndex];
+    morphBackgroundShapes();
     if (!prefersReducedMotion()) {
         shapeEl.animate?.(
             [{ transform: 'scale(1)' }, { transform: 'scale(0.84) rotate(-6deg)' }, { transform: 'scale(1.08) rotate(3deg)' }, { transform: 'scale(1) rotate(0deg)' }],
@@ -221,6 +256,117 @@ function triggerWobbleWave(el) {
     el.classList.add('wobble-wave-active');
 }
 
+function renderAnnouncementPill() {
+    const header = document.getElementById('profile-header');
+    if (!header || !header.parentElement) return;
+
+    let slot = document.getElementById('announcement-slot');
+    if (!slot) {
+        slot = document.createElement('div');
+        slot.id = 'announcement-slot';
+        header.parentElement.insertBefore(slot, header);
+    }
+
+    const ann = CONFIG.announcement;
+    const expiryMs = ann?.expiresAt ? new Date(ann.expiresAt).getTime() : 0;
+    const isExpired = !expiryMs || Number.isNaN(expiryMs) || Date.now() >= expiryMs;
+    let isDismissed = false;
+    try {
+        isDismissed = localStorage.getItem(`ir_fabi_ann_${ann?.id || 'default'}`) === '1';
+    } catch {}
+
+    if (!ann?.enabled || isExpired || isDismissed) {
+        slot.innerHTML = '';
+        slot.className = 'hidden';
+        return;
+    }
+
+    const badge = ann.badge?.[currentLang] || ann.badge?.de || 'INFO';
+    const text = ann.text?.[currentLang] || ann.text?.de || '';
+    const cta = ann.cta?.[currentLang] || ann.cta?.de || '';
+
+    slot.className = 'mb-4 flex justify-center';
+    slot.innerHTML = `
+        <div class="announcement-pill w-full rounded-full px-3.5 py-2 flex items-center justify-between gap-3 shadow-m3-1">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="shrink-0 px-2 py-0.5 rounded-full bg-md-primary text-md-onPrimary text-[10px] font-bold uppercase tracking-wider">${badge}</span>
+                <span class="text-xs sm:text-sm font-medium text-md-onSurface truncate">${text}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                ${ann.url ? `
+                    <a href="${ann.url}" target="_blank" rel="noopener" class="press-btn px-2.5 py-1 rounded-full bg-md-primary/15 hover:bg-md-primary hover:text-md-onPrimary text-md-primary text-[11px] font-bold flex items-center gap-1 transition-colors">
+                        <span>${cta}</span>
+                        <i class="ph-bold ph-arrow-up-right text-xs"></i>
+                    </a>
+                ` : ''}
+                <button id="announcement-dismiss-btn" type="button" aria-label="Dismiss" class="press-btn w-6 h-6 rounded-full hover:bg-white/10 text-md-onSurfaceVariant flex items-center justify-center transition-colors">
+                    <i class="ph-bold ph-x text-xs"></i>
+                </button>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('announcement-dismiss-btn')?.addEventListener('click', () => {
+        hapticTap('light');
+        try { localStorage.setItem(`ir_fabi_ann_${ann.id || 'default'}`, '1'); } catch {}
+        slot.innerHTML = '';
+        slot.className = 'hidden';
+    });
+}
+
+function renderStickyHeaderPill() {
+    let pill = document.getElementById('sticky-header-pill');
+    if (!pill) {
+        pill = document.createElement('nav');
+        pill.id = 'sticky-header-pill';
+        pill.className = 'sticky-header-pill';
+        pill.setAttribute('aria-label', 'Quick navigation');
+        document.body.appendChild(pill);
+    }
+
+    const t = I18N[currentLang];
+    const isTwitchLive = CONFIG.twitch.isLive;
+
+    pill.innerHTML = `
+        <button id="sticky-top-btn" type="button" class="press-btn flex items-center gap-2 pl-0.5 pr-2 py-0.5 rounded-full hover:bg-white/10 transition-colors" title="Nach oben">
+            <span class="relative w-7 h-7 rounded-full overflow-hidden ring-2 ${isTwitchLive ? 'ring-red-500' : 'ring-md-primary/60'} shrink-0">
+                <img src="${CONFIG.profile.avatarUrl}" alt="${CONFIG.profile.name}" class="w-full h-full object-cover">
+            </span>
+            <span class="font-display text-sm tracking-wide text-md-onSurface hidden sm:inline">${CONFIG.profile.name}</span>
+        </button>
+        <div class="relative grid grid-cols-2 p-0.5 rounded-full bg-md-surfaceContainerHigh/80 border border-md-outlineVariant w-[164px]">
+            <div class="absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-md-primary transition-transform duration-350 ease-bouncy" style="transform: translateX(${isAboutPageOpen ? '100%' : '0%'});"></div>
+            <button id="sticky-links-btn" type="button" class="press-btn relative z-10 py-1 text-[11px] font-bold ${!isAboutPageOpen ? 'text-md-onPrimary' : 'text-md-onSurfaceVariant'} transition-colors">${t.linksTab}</button>
+            <button id="sticky-about-btn" type="button" class="press-btn relative z-10 py-1 text-[11px] font-bold ${isAboutPageOpen ? 'text-md-onPrimary' : 'text-md-onSurfaceVariant'} transition-colors">${t.aboutTab}</button>
+        </div>
+    `;
+
+    pill.classList.toggle('is-visible', isStickyHeaderVisible);
+
+    document.getElementById('sticky-top-btn')?.addEventListener('click', () => {
+        hapticTap('light');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('sticky-links-btn')?.addEventListener('click', () => setPage('links'));
+    document.getElementById('sticky-about-btn')?.addEventListener('click', () => setPage('about'));
+}
+
+function setupStickyHeaderObserver() {
+    const header = document.getElementById('profile-header');
+    if (!header || !('IntersectionObserver' in window)) return;
+
+    stickyHeaderObserver?.disconnect();
+    stickyHeaderObserver = new IntersectionObserver(
+        ([entry]) => {
+            isStickyHeaderVisible = !entry.isIntersecting;
+            const pill = document.getElementById('sticky-header-pill');
+            pill?.classList.toggle('is-visible', isStickyHeaderVisible);
+        },
+        { threshold: 0.05 }
+    );
+    stickyHeaderObserver.observe(header);
+}
+
 function renderHeader() {
     const headerContainer = document.getElementById('profile-header');
     if (!headerContainer) return;
@@ -295,6 +441,9 @@ function renderHeader() {
 
     document.getElementById('nav-links-btn')?.addEventListener('click', () => setPage('links'));
     document.getElementById('nav-about-btn')?.addEventListener('click', () => setPage('about'));
+
+    renderAnnouncementPill();
+    renderStickyHeaderPill();
 }
 
 function setPage(targetPage) {
@@ -498,14 +647,15 @@ function renderBentoLinks() {
     const spot = CONFIG.spotlight;
     const tw = CONFIG.twitch;
     const dc = CONFIG.discord;
+    const isLive = Boolean(tw.isLive);
     const thumbUrl = `https://i.ytimg.com/vi/${spot.videoId}/maxresdefault.jpg`;
     const fallbackThumbUrl = `https://i.ytimg.com/vi/${spot.videoId}/hqdefault.jpg`;
     const headline = spot.videoTitle || t.spotlightHeadline;
     const pubDateText = formatPublishedDate(spot.publishedAt, currentLang);
     const syncing = isSyncingYouTube();
 
-    container.innerHTML = `
-        <article id="spotlight-card" data-slide-dir="left" data-dock-id="spotlight" data-dock-label="Spotlight" data-sheet-title="${headline}" data-sheet-url="${spot.url}" class="lg:col-span-7 m3-card m3-card-interactive bento-cascade rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex flex-col gap-4 relative overflow-hidden">
+    const spotlightCardHtml = `
+        <article id="spotlight-card" data-slide-dir="${isLive ? 'right' : 'left'}" data-dock-id="spotlight" data-dock-label="Spotlight" data-sheet-title="${headline}" data-sheet-url="${spot.url}" class="${isLive ? '' : 'lg:col-span-7'} m3-card m3-card-interactive bento-cascade ${syncing ? 'is-syncing' : ''} rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex flex-col gap-4 relative overflow-hidden">
             <div id="spotlight-sync-bar" class="absolute top-0 left-0 right-0 h-[3px] overflow-hidden transition-opacity duration-300 ${syncing ? 'opacity-100' : 'opacity-0'}">
                 <div class="m3-sync-bar w-1/2 h-full bg-md-primary rounded-full"></div>
             </div>
@@ -524,11 +674,12 @@ function renderBentoLinks() {
             <div id="spotlight-stage-slot" class="relative w-full aspect-video rounded-2xl bg-md-surfaceContainerHigh/60">
                 <div class="video-stage relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-md-outlineVariant select-none group/video">
                     <div class="yt-player-mount absolute inset-0 w-full h-full pointer-events-none"></div>
+                    <div class="spotlight-thumb-skeleton m3-skeleton absolute inset-0 z-[7] rounded-2xl"></div>
                     <img src="${thumbUrl}" onload="if(this.naturalWidth<=120){this.src='${fallbackThumbUrl}';}" onerror="this.onerror=null;this.src='${fallbackThumbUrl}';" alt="${headline}" class="video-thumb-img absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-bouncy group-hover/video:scale-[1.04] pointer-events-none z-[2]">
 
                     <button type="button" class="video-cover-play group absolute inset-0 z-[6] flex items-center justify-center bg-black/25 hover:bg-black/35 transition-colors cursor-pointer" aria-label="${t.spotlightPlay}">
-                        <span class="play-ring-pulse relative w-16 h-16 rounded-full bg-md-primary text-md-onPrimary shadow-m3-3 flex items-center justify-center transition-all duration-350 ease-extraBouncy group-hover:scale-115 group-active:scale-90">
-                            <i class="ph-fill ph-play text-2xl ml-0.5"></i>
+                        <span class="play-ring-pulse relative ${isLive ? 'w-12 h-12' : 'w-16 h-16'} rounded-full bg-md-primary text-md-onPrimary shadow-m3-3 flex items-center justify-center transition-all duration-350 ease-extraBouncy group-hover:scale-115 group-active:scale-90">
+                            <i class="ph-fill ph-play ${isLive ? 'text-xl' : 'text-2xl'} ml-0.5"></i>
                         </span>
                     </button>
 
@@ -565,77 +716,148 @@ function renderBentoLinks() {
                 </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-0.5">
+            <div class="flex flex-col ${isLive ? '' : 'sm:flex-row sm:items-end'} justify-between gap-3 pt-0.5">
                 <div class="flex flex-col gap-1 min-w-0">
-                    <h2 class="spotlight-headline text-md-onSurface font-bold text-base sm:text-lg leading-snug line-clamp-2">${headline}</h2>
-                    <p class="text-xs sm:text-sm text-md-onSurfaceVariant">${t.spotlightDesc}</p>
+                    <h2 class="spotlight-headline text-md-onSurface font-bold ${isLive ? 'text-sm sm:text-base' : 'text-base sm:text-lg'} leading-snug line-clamp-2">${headline}</h2>
+                    <div class="spotlight-title-skeleton flex-col gap-1.5 py-1">
+                        <div class="m3-skeleton h-4 w-4/5 rounded-full"></div>
+                        <div class="m3-skeleton h-3.5 w-1/2 rounded-full"></div>
+                    </div>
+                    ${isLive ? '' : `<p class="text-xs sm:text-sm text-md-onSurfaceVariant">${t.spotlightDesc}</p>`}
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" id="spotlight-theater-btn" class="fluid-cta m3-morph-pill px-3.5 py-2.5 bg-md-secondaryContainer text-md-onSecondaryContainer hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
+                    <button type="button" id="spotlight-theater-btn" class="fluid-cta m3-morph-pill px-3.5 py-2 bg-md-secondaryContainer text-md-onSecondaryContainer hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
                         <i class="magnetic-inner ph-bold ph-arrows-out text-sm"></i>
                         <span>${t.spotlightCinema}</span>
                     </button>
-                    <a href="${spot.url}" target="_blank" rel="noopener" class="spotlight-cta-link fluid-cta m3-morph-pill px-4 py-2.5 bg-md-primary text-md-onPrimary hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
+                    <a href="${spot.url}" target="_blank" rel="noopener" class="spotlight-cta-link fluid-cta m3-morph-pill px-4 py-2 bg-md-primary text-md-onPrimary hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
                         <i class="magnetic-inner ph-bold ph-youtube-logo text-sm"></i>
                         <span>YouTube</span>
                     </a>
                 </div>
             </div>
         </article>
+    `;
 
-        <div class="lg:col-span-5 flex flex-col gap-4 lg:gap-5">
-            <article data-slide-dir="right" data-dock-id="twitch" data-dock-label="Twitch" data-sheet-title="Twitch" data-sheet-url="${tw.url}" data-sheet-handle="@${tw.handle}" class="m3-card m3-card-interactive bento-cascade rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex-1 flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-md-onSurfaceVariant">${t.twitchKicker}</span>
-                    ${tw.isLive
-                        ? `<span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-red-500/15 text-red-500 px-2.5 py-1 rounded-full border border-red-500/30"><span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>${t.nowStreaming}</span>`
-                        : `<span class="text-[10px] font-bold uppercase tracking-wider bg-md-surfaceContainerHigh text-md-onSurfaceVariant px-2.5 py-1 rounded-full">${t.twitchOfflineBadge}</span>`}
+    const twitchPreviewUrl = `https://static-cdn.jtvnw.net/previews-ttv/live_user_${encodeURIComponent(tw.handle.toLowerCase())}-640x360.jpg?t=${Math.floor(Date.now() / 60000)}`;
+
+    const twitchHeroHtml = `
+        <article data-slide-dir="left" data-dock-id="twitch" data-dock-label="Twitch" data-sheet-title="Twitch" data-sheet-url="${tw.url}" data-sheet-handle="@${tw.handle}" class="lg:col-span-7 m3-card m3-card-interactive twitch-live-hero bento-cascade rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex flex-col justify-between gap-4 relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-red-400 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                    <span>${t.twitchKicker}</span>
+                </span>
+                <div class="flex items-center gap-1.5">
+                    ${tw.uptime ? `<span class="text-[10px] font-medium text-md-onSurfaceVariant bg-md-surfaceContainerHigh px-2.5 py-1 rounded-full">${tw.uptime}</span>` : ''}
+                    <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-400 px-2.5 py-1 rounded-full border border-red-500/40">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>${t.nowStreaming}
+                    </span>
                 </div>
-                <div class="flex items-start gap-3.5">
-                    <div class="card-badge-icon w-12 h-12 rounded-2xl bg-md-secondaryContainer flex items-center justify-center shrink-0">${getLogoSvg('twitch', 'w-6 h-6')}</div>
-                    <div class="flex flex-col gap-1 min-w-0">
-                        <h2 class="font-display text-2xl tracking-wide text-md-onSurface leading-none">ir_fabi</h2>
-                        ${tw.isLive
-                            ? `<p class="text-sm font-bold text-md-onSurface line-clamp-2 mt-1">${tw.streamTitle || 'Live on Twitch!'}</p>
-                               <span class="text-xs text-md-primary font-medium flex items-center gap-1"><i class="ph-fill ph-game-controller"></i>${tw.streamGame || 'Just Chatting'}</span>`
-                            : `<p class="text-xs sm:text-sm text-md-onSurfaceVariant leading-relaxed mt-1">${t.twitchOfflineDesc}</p>`}
+            </div>
+
+            <a href="${tw.url}" target="_blank" rel="noopener" class="group/live relative w-full aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-purple-950/80 via-md-surfaceContainerHigh to-red-950/60 border border-red-500/25 flex items-center justify-center">
+                <img src="${twitchPreviewUrl}" alt="${tw.streamTitle || 'Live on Twitch'}" onerror="this.style.display='none';" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-bouncy group-hover/live:scale-[1.04]">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                <span class="relative z-10 w-16 h-16 rounded-full bg-red-500 text-white shadow-m3-3 flex items-center justify-center transition-transform duration-350 ease-extraBouncy group-hover/live:scale-115">
+                    <i class="ph-fill ph-play text-2xl ml-0.5"></i>
+                </span>
+                <div class="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-white text-[11px] font-bold flex items-center gap-1.5">
+                        <i class="ph-fill ph-game-controller text-md-primary"></i>
+                        <span class="truncate">${tw.streamGame || 'Just Chatting'}</span>
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-red-500 text-white text-[10px] font-bold uppercase tracking-wider">LIVE</span>
+                </div>
+            </a>
+
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-0.5">
+                <div class="flex items-start gap-3 min-w-0">
+                    <div class="card-badge-icon w-11 h-11 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0">${getLogoSvg('twitch', 'w-5 h-5')}</div>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                        <h2 class="text-md-onSurface font-bold text-base sm:text-lg leading-snug line-clamp-2">${tw.streamTitle || 'Live on Twitch!'}</h2>
+                        <span class="text-xs text-md-onSurfaceVariant">twitch.tv/${tw.handle}</span>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 pt-1">
-                    <a href="${tw.url}" target="_blank" rel="noopener" class="fluid-cta m3-morph-pill w-full sm:w-max px-5 py-2.5 bg-md-primary text-md-onPrimary hover:opacity-90 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
-                        <span class="slide-arrow-wrap">
-                            <i class="slide-arrow-primary ph-bold ${tw.isLive ? 'ph-video-camera' : 'ph-arrow-up-right'} text-base"></i>
-                            <i class="slide-arrow-secondary ph-bold ${tw.isLive ? 'ph-video-camera' : 'ph-arrow-up-right'} text-base"></i>
-                        </span>
-                        <span>${tw.isLive ? t.watchLive : t.twitchCta}</span>
-                    </a>
-                </div>
-            </article>
+                <a href="${tw.url}" target="_blank" rel="noopener" class="fluid-cta m3-morph-pill w-full sm:w-max shrink-0 px-5 py-2.5 bg-red-500 text-white hover:opacity-90 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                    <span class="slide-arrow-wrap">
+                        <i class="slide-arrow-primary ph-bold ph-video-camera text-base"></i>
+                        <i class="slide-arrow-secondary ph-bold ph-arrow-up-right text-base"></i>
+                    </span>
+                    <span>${t.watchLive}</span>
+                </a>
+            </div>
+        </article>
+    `;
 
-            <article data-slide-dir="right" data-dock-id="discord" data-dock-label="Discord" data-sheet-title="${dc.name}" data-sheet-url="${dc.url}" data-sheet-handle="Discord" class="m3-card m3-card-interactive bento-cascade rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex-1 flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-md-onSurfaceVariant">${t.discordKicker}</span>
-                    <span class="text-[10px] font-bold uppercase tracking-wider bg-md-secondaryContainer text-md-onSecondaryContainer px-2.5 py-1 rounded-full">DISCORD</span>
+    const twitchCompactHtml = `
+        <article data-slide-dir="right" data-dock-id="twitch" data-dock-label="Twitch" data-sheet-title="Twitch" data-sheet-url="${tw.url}" data-sheet-handle="@${tw.handle}" class="m3-card m3-card-interactive bento-cascade rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex-1 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-md-onSurfaceVariant">${t.twitchKicker}</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-md-surfaceContainerHigh text-md-onSurfaceVariant px-2.5 py-1 rounded-full">${t.twitchOfflineBadge}</span>
+            </div>
+            <div class="flex items-start gap-3.5">
+                <div class="card-badge-icon w-12 h-12 rounded-2xl bg-md-secondaryContainer flex items-center justify-center shrink-0">${getLogoSvg('twitch', 'w-6 h-6')}</div>
+                <div class="flex flex-col gap-1 min-w-0">
+                    <h2 class="font-display text-2xl tracking-wide text-md-onSurface leading-none">ir_fabi</h2>
+                    <p class="text-xs sm:text-sm text-md-onSurfaceVariant leading-relaxed mt-1">${t.twitchOfflineDesc}</p>
                 </div>
-                <div class="flex items-start gap-3.5">
-                    <div class="card-badge-icon w-12 h-12 rounded-2xl bg-md-secondaryContainer flex items-center justify-center shrink-0">${getLogoSvg('discord', 'w-6 h-6')}</div>
-                    <div class="flex flex-col gap-1 min-w-0">
-                        <h2 class="font-display text-2xl tracking-wide text-md-onSurface leading-none">${dc.name}</h2>
-                        <p class="text-xs sm:text-sm text-md-onSurfaceVariant leading-relaxed mt-1">${t.discordDesc}</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2 pt-1">
-                    <a href="${dc.url}" target="_blank" rel="noopener" class="fluid-cta m3-morph-pill w-full sm:w-max px-5 py-2.5 bg-md-primaryContainer text-md-onPrimaryContainer hover:opacity-90 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
-                        <span class="slide-arrow-wrap">
-                            <i class="slide-arrow-primary ph-bold ph-chats-circle text-base"></i>
-                            <i class="slide-arrow-secondary ph-bold ph-arrow-up-right text-base"></i>
-                        </span>
-                        <span>${t.discordCta}</span>
-                    </a>
-                </div>
-            </article>
-        </div>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+                <a href="${tw.url}" target="_blank" rel="noopener" class="fluid-cta m3-morph-pill w-full sm:w-max px-5 py-2.5 bg-md-primary text-md-onPrimary hover:opacity-90 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                    <span class="slide-arrow-wrap">
+                        <i class="slide-arrow-primary ph-bold ph-arrow-up-right text-base"></i>
+                        <i class="slide-arrow-secondary ph-bold ph-arrow-up-right text-base"></i>
+                    </span>
+                    <span>${t.twitchCta}</span>
+                </a>
+            </div>
+        </article>
+    `;
 
+    const discordCardHtml = `
+        <article data-slide-dir="right" data-dock-id="discord" data-dock-label="Discord" data-sheet-title="${dc.name}" data-sheet-url="${dc.url}" data-sheet-handle="Discord" class="m3-card m3-card-interactive bento-cascade rounded-[28px] p-5 sm:p-6 shadow-m3-1 flex-1 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-md-onSurfaceVariant">${t.discordKicker}</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-md-secondaryContainer text-md-onSecondaryContainer px-2.5 py-1 rounded-full">DISCORD</span>
+            </div>
+            <div class="flex items-start gap-3.5">
+                <div class="card-badge-icon w-12 h-12 rounded-2xl bg-md-secondaryContainer flex items-center justify-center shrink-0">${getLogoSvg('discord', 'w-6 h-6')}</div>
+                <div class="flex flex-col gap-1 min-w-0">
+                    <h2 class="font-display text-2xl tracking-wide text-md-onSurface leading-none">${dc.name}</h2>
+                    <p class="text-xs sm:text-sm text-md-onSurfaceVariant leading-relaxed mt-1">${t.discordDesc}</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+                <a href="${dc.url}" target="_blank" rel="noopener" class="fluid-cta m3-morph-pill w-full sm:w-max px-5 py-2.5 bg-md-primaryContainer text-md-onPrimaryContainer hover:opacity-90 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                    <span class="slide-arrow-wrap">
+                        <i class="slide-arrow-primary ph-bold ph-chats-circle text-base"></i>
+                        <i class="slide-arrow-secondary ph-bold ph-arrow-up-right text-base"></i>
+                    </span>
+                    <span>${t.discordCta}</span>
+                </a>
+            </div>
+        </article>
+    `;
+
+    const topRowHtml = isLive
+        ? `
+            ${twitchHeroHtml}
+            <div class="lg:col-span-5 flex flex-col gap-4 lg:gap-5">
+                ${spotlightCardHtml}
+                ${discordCardHtml}
+            </div>
+        `
+        : `
+            ${spotlightCardHtml}
+            <div class="lg:col-span-5 flex flex-col gap-4 lg:gap-5">
+                ${twitchCompactHtml}
+                ${discordCardHtml}
+            </div>
+        `;
+
+    container.innerHTML = `
+        ${topRowHtml}
         <section data-slide-dir="up" class="lg:col-span-12 m3-card bento-cascade rounded-[28px] p-5 sm:p-6 lg:p-7 shadow-m3-1 flex flex-col gap-4">
             <div class="flex flex-col gap-1">
                 <span class="text-[11px] font-bold uppercase tracking-widest text-md-onSurfaceVariant">${t.socialsKicker}</span>
@@ -831,7 +1053,6 @@ function setupDraggableFAB() {
     };
 
     const onDragStart = (e) => {
-        // Ignore ghost mousedown right after a phone touch
         if (e.type === 'mousedown' && Date.now() - lastTouchTime < 500) return;
         if (isFabExpanded || e.target?.closest?.('#fab-panel-view')) return;
 
@@ -868,6 +1089,7 @@ async function checkTwitchLiveStatus() {
             CONFIG.twitch.isLive = true;
             CONFIG.twitch.streamTitle = 'LIVE TEST: Mario Odyssey Chaos & Chatting!';
             CONFIG.twitch.streamGame = 'Super Mario Odyssey';
+            CONFIG.twitch.uptime = '1h 24m';
             renderHeader();
             renderBentoLinks();
             return;
@@ -877,7 +1099,8 @@ async function checkTwitchLiveStatus() {
     try {
         const res = await fetch('https://decapi.me/twitch/uptime/ir_fabi');
         if (!res.ok) return;
-        const text = (await res.text()).toLowerCase();
+        const rawText = (await res.text()).trim();
+        const text = rawText.toLowerCase();
         if (text && !text.includes('offline') && !text.includes('not found') && !text.includes('error')) {
             const [title, game] = await Promise.all([
                 fetch('https://decapi.me/twitch/title/ir_fabi').then((r) => r.ok ? r.text() : '').catch(() => ''),
@@ -886,6 +1109,7 @@ async function checkTwitchLiveStatus() {
             CONFIG.twitch.isLive = true;
             CONFIG.twitch.streamTitle = title || 'Live on Twitch!';
             CONFIG.twitch.streamGame = game || 'Just Chatting';
+            CONFIG.twitch.uptime = rawText;
             renderHeader();
             renderBentoLinks();
         }
@@ -1045,8 +1269,10 @@ function applySavedPreferences() {
 
 function initApp() {
     applySavedPreferences();
+    initBackgroundShapes();
     setupStaticControls();
     renderHeader();
+    setupStickyHeaderObserver();
     renderAboutPage();
     setupAboutAccordions();
     renderBentoLinks();
