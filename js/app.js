@@ -999,7 +999,12 @@ function setupStaticControls() {
 
 function applySavedPreferences() {
     const prefs = loadPrefs();
-    if (typeof prefs.dark === 'boolean') toggleDarkMode(prefs.dark, updateFabLabels);
+    if (typeof prefs.dark === 'boolean') {
+        toggleDarkMode(prefs.dark, updateFabLabels);
+    } else {
+        toggleDarkMode(true, updateFabLabels);
+    }
+
     if (ALLOWED_LANGS.includes(prefs.lang)) {
         currentLang = prefs.lang;
         document.documentElement.lang = currentLang;
@@ -1081,7 +1086,7 @@ function initApp() {
     });
     syncLatestYouTubeVideo(getLang, isAboutOpen, (videoId) => {
         const prefs = loadPrefs();
-        if (!prefs.theme || prefs.theme === 'video') {
+        if (prefs.theme === 'video') {
             applyVideoTheme(videoId);
         }
     });
