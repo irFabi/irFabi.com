@@ -989,3 +989,94 @@ body {
     z-index: 78;
     pointer-events: none;
 }
+
+/* =========================================================
+   16. DEEP DARK MODE PALETTES (ALL PRESET THEMES)
+   ========================================================= */
+html.dark {
+    --md-background: #141218;
+    --md-surface: #141218;
+    --md-surface-container: #211f26;
+    --md-surface-container-high: #2b2930;
+    --md-surface-container-highest: #36343b;
+    --md-on-surface: #e6e0e9;
+    --md-on-surface-variant: #cac4d0;
+    --md-outline: #938f99;
+    --md-outline-variant: #49454f;
+}
+
+html.dark,
+html.dark[data-theme="lavender"] {
+    --md-primary: #d0bcff;
+    --md-on-primary: #381e72;
+    --md-primary-container: #4f378b;
+    --md-on-primary-container: #eaddff;
+    --md-secondary: #ccc2dc;
+    --md-on-secondary: #332d41;
+    --md-secondary-container: #4a4458;
+    --md-on-secondary-container: #e8def8;
+}
+
+html.dark[data-theme="ocean"] {
+    --md-primary: #8cd0ff;
+    --md-on-primary: #00344f;
+    --md-primary-container: #004b70;
+    --md-on-primary-container: #cae6ff;
+    --md-secondary: #b7c9d8;
+    --md-on-secondary: #22323f;
+    --md-secondary-container: #384956;
+    --md-on-secondary-container: #d3e5f5;
+    --md-background: #101418;
+    --md-surface: #101418;
+    --md-surface-container: #1c2024;
+    --md-surface-container-high: #262a2f;
+    --md-surface-container-highest: #31353a;
+}
+
+html.dark[data-theme="forest"] {
+    --md-primary: #9cd67e;
+    --md-on-primary: #143805;
+    --md-primary-container: #245012;
+    --md-on-primary-container: #b7f397;
+    --md-secondary: #bccbb0;
+    --md-on-secondary: #283420;
+    --md-secondary-container: #3e4a35;
+    --md-on-secondary-container: #d8e7cb;
+    --md-background: #11140f;
+    --md-surface: #11140f;
+    --md-surface-container: #1d211a;
+    --md-surface-container-high: #272b24;
+    --md-surface-container-highest: #32362e;
+}
+
+html.dark[data-theme="sunset"] {
+    --md-primary: #ffb599;
+    --md-on-primary: #55200b;
+    --md-primary-container: #72361f;
+    --md-on-primary-container: #ffdbce;
+    --md-secondary: #e7bdb0;
+    --md-on-secondary: #442a21;
+    --md-secondary-container: #5d4036;
+    --md-on-secondary-container: #ffdbce;
+    --md-background: #191210;
+    --md-surface: #191210;
+    --md-surface-container: #261e1b;
+    --md-surface-container-high: #312825;
+    --md-surface-container-highest: #3c3330;
+}
+
+html.dark[data-theme="berry"] {
+    --md-primary: #ffb0cb;
+    --md-on-primary: #5e1133;
+    --md-primary-container: #7b2949;
+    --md-on-primary-container: #ffd9e4;
+    --md-secondary: #e3bdc8;
+    --md-on-secondary: #422932;
+    --md-secondary-container: #5b3f48;
+    --md-on-secondary-container: #ffd9e4;
+    --md-background: #191114;
+    --md-surface: #191114;
+    --md-surface-container: #261d20;
+    --md-surface-container-high: #31282b;
+    --md-surface-container-highest: #3c3235;
+}
