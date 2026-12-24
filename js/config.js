@@ -107,9 +107,9 @@ export const I18N = {
         watchLive: 'Stream ansehen',
         twitchCta: 'Zum Twitch-Kanal',
 
-        discordKicker: 'Community',
-        discordDesc: 'Komm vorbei zum Quatschen, Mitspielen und für alle Stream-Updates.',
-        discordCta: 'Server beitreten',
+        discordKicker: 'Discord - Fabis Keller',
+        discordDesc: 'Geistiger Dünnpfiff, massiver IQ Verlust UND Kopfschmerzen',
+        discordCta: 'Muss ich verpassen',
 
         socialsKicker: 'Nichts mehr verpassen',
         socialsTitle: 'Alle Kanäle & Socials',
