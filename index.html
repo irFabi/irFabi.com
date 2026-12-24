@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="lavender" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" id="meta-theme-color" content="#141218">
+    <title>ir_Fabi | Links</title>
+
+    <link rel="icon" type="image/jpeg" href="./avatar.jpg?v=2">
+    <link rel="shortcut icon" type="image/jpeg" href="./avatar.jpg?v=2">
+    <link rel="apple-touch-icon" href="./avatar.jpg?v=2">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            future: { hoverOnlyWhenSupported: true },
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        display: ['"Changa One"', 'sans-serif']
+                    },
+                    colors: {
+                        md: {
+                            primary: 'var(--md-primary)',
+                            onPrimary: 'var(--md-on-primary)',
+                            primaryContainer: 'var(--md-primary-container)',
+                            onPrimaryContainer: 'var(--md-on-primary-container)',
+                            secondaryContainer: 'var(--md-secondary-container)',
+                            onSecondaryContainer: 'var(--md-on-secondary-container)',
+                            surface: 'var(--md-surface)',
+                            onSurface: 'var(--md-on-surface)',
+                            surfaceVariant: 'var(--md-surface-variant)',
+                            onSurfaceVariant: 'var(--md-on-surface-variant)',
+                            surfaceContainerLow: 'var(--md-surface-container-low)',
+                            surfaceContainer: 'var(--md-surface-container)',
+                            surfaceContainerHigh: 'var(--md-surface-container-high)',
+                            surfaceContainerHighest: 'var(--md-surface-container-highest)',
+                            outline: 'var(--md-outline)',
+                            outlineVariant: 'var(--md-outline-variant)',
+                            bodyBg: 'var(--md-body-bg)'
+                        }
+                    },
+                    transitionTimingFunction: {
+                        m3: 'cubic-bezier(0.2, 0, 0, 1)',
+                        bouncy: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+                        extraBouncy: 'cubic-bezier(0.34, 1.68, 0.64, 1)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <style id="custom-theme-style"></style>
+</head>
+<body class="text-md-onSurface bg-md-bodyBg min-h-screen w-full px-4 pt-6 pb-24 sm:px-6 sm:pt-8 lg:px-10 lg:py-10 relative selection:bg-md-primaryContainer selection:text-md-onPrimaryContainer overflow-x-hidden flex flex-col">
+
+    <!-- Shared SVG Brand Gradients -->
+    <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+        <defs>
+            <linearGradient id="ig-brand-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#feda75"/>
+                <stop offset="28%" stop-color="#fa7e1e"/>
+                <stop offset="55%" stop-color="#d62976"/>
+                <stop offset="80%" stop-color="#962fbf"/>
+                <stop offset="100%" stop-color="#4f5bd5"/>
+            </linearGradient>
+            <linearGradient id="spot-brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fbbf24"/>
+                <stop offset="55%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#ea580c"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Top M3 Snackbar / Toast Notification -->
+    <div id="m3-toast" class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-24 scale-90 opacity-0 pointer-events-none z-[85] bg-md-onSurface text-md-surface px-5 py-3 rounded-full shadow-m3-3 flex items-center gap-2.5 text-sm font-medium transition-all duration-400 ease-bouncy">
+        <i id="m3-toast-icon" class="ph-bold ph-check-circle text-md-primaryContainer text-lg"></i>
+        <span id="m3-toast-text">Link kopiert!</span>
+    </div>
+
+    <!-- Centered Wide Material 3 Bento Container -->
+    <div class="w-full max-w-[1160px] mx-auto flex-1 flex flex-col gap-5 lg:gap-6">
+        <header id="profile-header" data-slide-dir="down" class="m3-card bento-cascade rounded-[28px] p-5 sm:p-7 lg:px-9 lg:py-7 shadow-m3-1"></header>
+
+        <main id="page-content" class="w-full flex-1 flex flex-col">
+            <section id="links-container" class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 w-full"></section>
+
+            <section id="about-container" class="hidden flex-col gap-5 w-full m3-card bento-cascade rounded-[28px] p-6 sm:p-8 lg:p-10 shadow-m3-1">
+                <button id="about-back-btn" type="button" class="group flex items-center gap-2 text-md-primary font-bold text-sm w-max hover:opacity-80 transition-opacity touch-manipulation">
+                    <i class="ph-bold ph-arrow-left text-lg transition-transform duration-300 ease-bouncy group-hover:-translate-x-1.5"></i>
+                    <span id="about-back-label">Zurück</span>
+                </button>
+                <div id="about-dynamic-content" class="flex flex-col gap-5 w-full max-w-3xl"></div>
+            </section>
+        </main>
+
+        <footer class="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 pb-2 text-xs text-md-onSurfaceVariant">
+            <span>© 2026 ir_Fabi</span>
+            <span id="footer-shortcuts" class="hidden sm:inline opacity-75">T: Theme • L: DE/EN • A: About • Q: QR</span>
+        </footer>
+    </div>
+
+    <!-- Mobile-Only Floating Quick-Jump Hover Bar -->
+    <div class="fixed bottom-5 left-0 w-full flex justify-center pointer-events-none z-40 px-4 lg:hidden">
+        <div id="bottom-pill" class="m3-floating flex items-center justify-center p-1.5 rounded-full shadow-m3-3 transform translate-y-24 opacity-0 scale-90 pointer-events-auto max-w-full overflow-x-auto no-scrollbar"></div>
+    </div>
+
+    <!-- Draggable Material 3 Customization FAB -->
+    <div id="fab-container" class="m3-floating fixed bottom-24 right-5 lg:bottom-6 lg:right-6 z-50 flex items-center justify-center text-md-onSurface shadow-m3-3 fab-collapsed overflow-hidden touch-manipulation">
+        <div id="fab-icon-view" class="absolute inset-0 flex items-center justify-center opacity-100 transition-opacity duration-200 pointer-events-none">
+            <i id="fab-palette-icon" class="ph-bold ph-palette text-2xl"></i>
+        </div>
+
+        <div id="fab-panel-view" class="absolute inset-0 p-5 opacity-0 transition-opacity duration-200 pointer-events-none flex flex-col gap-3.5">
+            <div class="fab-stagger flex justify-between items-center pb-0.5 shrink-0">
+                <h3 id="fab-title" class="font-bold text-base text-md-onSurface">Anpassung</h3>
+                <button id="close-fab-btn" type="button" class="press-btn w-8 h-8 rounded-full flex items-center justify-center hover:bg-md-surfaceVariant transition-colors text-md-onSurfaceVariant" aria-label="Close">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-col gap-3.5 overflow-y-auto no-scrollbar flex-1">
+                <div class="fab-stagger flex items-center justify-between gap-2">
+                    <span id="label-theme" class="text-xs font-medium text-md-onSurfaceVariant">Modus</span>
+                    <div class="flex items-center gap-1.5">
+                        <button id="dark-mode-toggle" type="button" class="m3-morph-pill px-3 py-1.5 flex items-center gap-1.5 bg-md-surfaceContainer text-md-onSurface border border-md-outlineVariant hover:bg-md-surfaceVariant text-xs font-medium">
+                            <i id="theme-icon" class="ph-bold ph-sun"></i>
+                            <span id="theme-text">Hell</span>
+                        </button>
+                        <button id="lang-toggle" type="button" class="m3-morph-pill px-2.5 py-1.5 flex items-center gap-1 bg-md-surfaceContainer text-md-onSurface border border-md-outlineVariant hover:bg-md-surfaceVariant text-xs font-bold">
+                            <i class="ph-bold ph-translate"></i>
+                            <span id="lang-text">DE</span>
+                        </button>
+                        <button id="cursor-toggle" type="button" title="M3 Cursor" aria-label="Toggle Morphing Cursor" class="hidden lg:flex m3-morph-pill w-8 h-8 items-center justify-center bg-md-surfaceContainer text-md-onSurface border border-md-outlineVariant hover:bg-md-surfaceVariant text-xs">
+                            <i id="cursor-icon" class="ph-bold ph-cursor"></i>
+                        </button>
+                        <button id="wave-toggle" type="button" title="Pull-Welle" aria-label="Toggle Wavy Pull Animation" class="flex m3-morph-pill w-8 h-8 items-center justify-center bg-md-surfaceContainer text-md-onSurface border border-md-outlineVariant hover:bg-md-surfaceVariant text-xs">
+                            <i class="ph-bold ph-waves"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="fab-stagger w-full h-px bg-md-outlineVariant"></div>
+
+                <div class="fab-stagger">
+                    <span id="label-color" class="text-xs font-medium text-md-onSurfaceVariant mb-2.5 block">Farbschema</span>
+                    <div class="grid grid-cols-5 gap-2.5 place-items-center">
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#6750a4] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="lavender" aria-label="Lavender"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#0061a4] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="blue" aria-label="Blue"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#386a20] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="green" aria-label="Green"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#b3261e] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="rose" aria-label="Rose"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#984816] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="peach" aria-label="Peach"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#006b5b] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="mint" aria-label="Mint"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#785900] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="amber" aria-label="Amber"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <button type="button" class="theme-btn w-8 h-8 rounded-full bg-[#006874] ring-offset-2 ring-offset-md-surfaceContainerHighest" data-target="cyan" aria-label="Cyan"><i class="swatch-check ph-bold ph-check"></i></button>
+                        <div id="custom-picker-wrap" class="relative w-8 h-8 rounded-full ring-offset-2 ring-offset-md-surfaceContainerHighest hover:scale-115 transition-transform duration-300 ease-bouncy flex items-center justify-center overflow-hidden border-2 border-md-outline bg-md-primaryContainer">
+                            <input type="color" id="custom-color-picker" value="#6750a4" aria-label="Custom color">
+                            <i class="ph-bold ph-eyedropper absolute text-md-onPrimaryContainer text-sm pointer-events-none"></i>
+                        </div>
+                        <button type="button" id="video-theme-btn" title="Auto-Theme vom Video" aria-label="Auto-Theme from Video" class="theme-btn w-8 h-8 rounded-full ring-offset-2 ring-offset-md-surfaceContainerHighest bg-md-secondaryContainer text-md-onSecondaryContainer border border-md-outlineVariant">
+                            <i class="ph-bold ph-sparkle text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button id="share-theme-btn" type="button" class="fab-stagger m3-morph-pill mt-auto w-full py-2.5 px-3 bg-md-primaryContainer hover:opacity-90 text-md-onPrimaryContainer text-xs font-bold flex items-center justify-center gap-1.5">
+                    <i class="ph-bold ph-share-fat text-sm"></i>
+                    <span id="share-theme-label">Design teilen</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Material 3 Dialog -->
+    <div id="qr-modal-backdrop" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-black/50 opacity-0 transition-opacity duration-250">
+        <div id="qr-modal-card" class="m3-floating w-full max-w-[340px] rounded-[28px] p-6 flex flex-col items-center gap-4 shadow-m3-3 transform scale-95 translate-y-8 transition-all duration-400 ease-bouncy">
+            <div class="w-full flex items-center justify-between">
+                <h3 id="qr-modal-title" class="font-display text-xl tracking-wide text-md-onSurface">QR-Code teilen</h3>
+                <button id="qr-close-btn" type="button" class="press-btn w-8 h-8 rounded-full flex items-center justify-center hover:bg-md-surfaceVariant text-md-onSurfaceVariant" aria-label="Close QR">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div id="qr-code-box" class="w-52 h-52 rounded-2xl bg-white p-3 border border-md-outlineVariant flex items-center justify-center overflow-hidden">
+                <img id="qr-code-img" alt="QR Code" class="w-full h-full object-contain rounded-lg">
+            </div>
+            <p id="qr-url-label" class="text-xs text-md-onSurfaceVariant truncate max-w-full"></p>
+            <div class="w-full grid grid-cols-2 gap-2.5">
+                <button id="qr-copy-btn" type="button" class="m3-morph-pill py-2.5 px-3 bg-md-primary text-md-onPrimary text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90">
+                    <i class="ph-bold ph-copy text-sm"></i>
+                    <span id="qr-copy-text">Link kopieren</span>
+                </button>
+                <button id="qr-share-btn" type="button" class="m3-morph-pill py-2.5 px-3 bg-md-primaryContainer text-md-onPrimaryContainer text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90">
+                    <i class="ph-bold ph-share-network text-sm"></i>
+                    <span id="qr-share-text">Teilen</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cinema / Theater Mode Material 3 Dialog -->
+    <div id="cinema-modal-backdrop" class="fixed inset-0 z-[80] hidden items-center justify-center p-3 sm:p-6 bg-black/65 opacity-0 transition-opacity duration-250">
+        <div id="cinema-modal-card" class="m3-floating w-full max-w-[960px] rounded-[28px] p-4 sm:p-6 flex flex-col gap-3.5 shadow-m3-3 transform scale-95 translate-y-8 transition-all duration-400 ease-bouncy relative overflow-hidden">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-md-primaryContainer text-md-onPrimaryContainer flex items-center justify-center shrink-0">
+                        <i class="ph-fill ph-youtube-logo text-base"></i>
+                    </span>
+                    <h3 id="cinema-modal-title" class="font-bold text-sm sm:text-base text-md-onSurface truncate">Spotlight</h3>
+                </div>
+                <button id="cinema-close-btn" type="button" class="press-btn w-8 h-8 rounded-full flex items-center justify-center bg-md-surfaceContainer hover:bg-md-surfaceVariant text-md-onSurface shrink-0" aria-label="Close Cinema">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-md-outlineVariant">
+                <iframe
+                    id="cinema-iframe"
+                    class="w-full h-full border-0"
+                    title="Cinema Video Player"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowfullscreen
+                    referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="cinema-hint-text" class="text-xs text-md-onSurfaceVariant">Theater-Modus • ESC zum Schließen</span>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button id="cinema-copy-btn" type="button" class="m3-morph-pill px-3.5 py-2 bg-md-secondaryContainer text-md-onSecondaryContainer hover:opacity-90 text-xs font-bold flex items-center gap-1.5">
+                        <i class="ph-bold ph-link text-sm"></i>
+                        <span id="cinema-copy-label">Link</span>
+                    </button>
+                    <a id="cinema-yt-link" href="#" target="_blank" rel="noopener" class="m3-morph-pill px-4 py-2 bg-md-primary text-md-onPrimary text-xs font-bold flex items-center gap-1.5 hover:opacity-90">
+                        <i class="ph-bold ph-youtube-logo text-sm"></i>
+                        <span id="cinema-yt-label">Auf YouTube öffnen</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>
