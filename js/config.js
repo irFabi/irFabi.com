@@ -35,8 +35,8 @@ export const CONFIG = {
         streamGame: ''
     },
     discord: {
-        name: 'Community Server',
-        url: 'https://discord.gg/irfabi'
+        name: 'Fabis Keller',
+        url: 'https://discord.gg/wmv3uJexSD'
     },
     socials: [
         {
