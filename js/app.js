@@ -724,6 +724,8 @@ function setupDraggableFAB() {
     if (!fab || !iconView || !panelView || !closeBtn) return;
 
     let isDragging = false, startX = 0, startY = 0, initLeft = 0, initTop = 0;
+    let lastTouchTime = 0;
+    const DRAG_THRESHOLD = 14;
 
     const prefs = loadPrefs();
     if (prefs.fabPos && typeof prefs.fabPos === 'object') {
@@ -741,7 +743,6 @@ function setupDraggableFAB() {
         fab.classList.add('fab-expanded');
         iconView.style.opacity = '0';
 
-        // Keep expanded panel cleanly inside the viewport on mobile
         if (window.innerWidth < 640) {
             fab.style.left = '12px';
             fab.style.right = '12px';
@@ -767,7 +768,6 @@ function setupDraggableFAB() {
         panelView.style.opacity = '0';
         panelView.style.pointerEvents = 'none';
 
-        // Restore saved corner position on mobile
         if (window.innerWidth < 640) {
             const saved = loadPrefs().fabPos;
             fab.style.width = '';
@@ -787,7 +787,7 @@ function setupDraggableFAB() {
         const cx = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
         const cy = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
         const dx = cx - startX, dy = cy - startY;
-        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        if (Math.abs(dx) > DRAG_THRESHOLD || Math.abs(dy) > DRAG_THRESHOLD) {
             isDragging = true;
             if (e.cancelable) e.preventDefault();
         }
@@ -800,15 +800,21 @@ function setupDraggableFAB() {
         }
     };
 
-    const onDragEnd = () => {
+    const onDragEnd = (e) => {
         document.removeEventListener('mousemove', onDragMove);
         document.removeEventListener('touchmove', onDragMove);
         document.removeEventListener('mouseup', onDragEnd);
         document.removeEventListener('touchend', onDragEnd);
         document.body.style.userSelect = '';
 
-        if (!isDragging && !isFabExpanded) expandFAB();
-        else if (isDragging) {
+        if (e.type === 'touchend') {
+            lastTouchTime = Date.now();
+            if (e.cancelable) e.preventDefault();
+        }
+
+        if (!isDragging && !isFabExpanded) {
+            expandFAB();
+        } else if (isDragging) {
             fab.style.transition = '';
             const rect = fab.getBoundingClientRect();
             const pos = { left: 'auto', right: 'auto', top: 'auto', bottom: 'auto' };
@@ -825,7 +831,11 @@ function setupDraggableFAB() {
     };
 
     const onDragStart = (e) => {
+        // Ignore ghost mousedown right after a phone touch
+        if (e.type === 'mousedown' && Date.now() - lastTouchTime < 500) return;
         if (isFabExpanded || e.target?.closest?.('#fab-panel-view')) return;
+
+        if (e.type === 'touchstart') lastTouchTime = Date.now();
         document.body.style.userSelect = 'none';
         const rect = fab.getBoundingClientRect();
         initLeft = rect.left;
@@ -837,14 +847,17 @@ function setupDraggableFAB() {
         document.addEventListener('mousemove', onDragMove);
         document.addEventListener('touchmove', onDragMove, { passive: false });
         document.addEventListener('mouseup', onDragEnd);
-        document.addEventListener('touchend', onDragEnd);
+        document.addEventListener('touchend', onDragEnd, { passive: false });
     };
 
     fab.addEventListener('mousedown', onDragStart);
-    fab.addEventListener('touchstart', onDragStart, { passive: false });
+    fab.addEventListener('touchstart', onDragStart, { passive: true });
     closeBtn.addEventListener('click', collapseFAB);
 
-    const onOutside = (e) => { if (isFabExpanded && !fab.contains(e.target)) collapseFAB(e); };
+    const onOutside = (e) => {
+        if (e.type === 'mousedown' && Date.now() - lastTouchTime < 500) return;
+        if (isFabExpanded && !fab.contains(e.target)) collapseFAB(e);
+    };
     document.addEventListener('mousedown', onOutside);
     document.addEventListener('touchstart', onOutside, { passive: true });
 }
