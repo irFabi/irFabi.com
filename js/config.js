@@ -1,4 +1,4 @@
-export const STORAGE_KEY = 'ir_fabi_prefs_v1';
+export const STORAGE_KEY = 'ir_fabi_prefs_v2';
 export const YT_CACHE_KEY = 'ir_fabi_yt_cache_v1';
 export const YT_CACHE_TTL = 15 * 60 * 1000;
 
