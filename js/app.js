@@ -892,15 +892,39 @@ function setupStaticControls() {
 
     const customPicker = document.getElementById('custom-color-picker');
     if (customPicker) {
+        let colorRaf = null;
+        let pendingColor = null;
+
+        // Prevent FAB touch/mouse handlers from swallowing the first tap on mobile
+        const stopFabBubble = (e) => e.stopPropagation();
+        customPicker.addEventListener('touchstart', stopFabBubble, { passive: true });
+        customPicker.addEventListener('mousedown', stopFabBubble);
+
+        // Smooth 60fps live preview without spamming localStorage
         customPicker.addEventListener('input', () => {
-            highlightVideoThemeButton(false);
-            generateCustomTheme(customPicker.value, true);
+            pendingColor = customPicker.value;
+            if (colorRaf) return;
+            colorRaf = requestAnimationFrame(() => {
+                colorRaf = null;
+                if (!pendingColor) return;
+                highlightVideoThemeButton(false);
+                generateCustomTheme(pendingColor, false);
+            });
         });
+
+        // Save preference + run cascade only when the user finishes picking
         customPicker.addEventListener('change', () => {
+            if (colorRaf) {
+                cancelAnimationFrame(colorRaf);
+                colorRaf = null;
+            }
             highlightVideoThemeButton(false);
             generateCustomTheme(customPicker.value, true);
             const rect = customPicker.getBoundingClientRect();
-            triggerColorChangeCascade({ clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 });
+            triggerColorChangeCascade({
+                clientX: rect.left + rect.width / 2,
+                clientY: rect.top + rect.height / 2
+            });
         });
     }
 
