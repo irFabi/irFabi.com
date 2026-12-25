@@ -1319,3 +1319,126 @@ html:not(.dark) .bg-morph-shape {
         animation: none;
     }
 }
+
+/* =========================================================
+   21. FLUID RESPONSIVE SCALING (PHONE → 1080P → 1440P → ULTRAWIDE)
+   ========================================================= */
+
+/* Smooth, readable max-width & fluid side gutters for the main wrapper */
+main,
+#app-shell,
+.max-w-5xl,
+.max-w-6xl,
+.max-w-7xl {
+    width: 100%;
+    max-width: clamp(360px, 90vw, 1360px) !important;
+    margin-inline: auto;
+    padding-inline: clamp(14px, 3vw, 40px);
+}
+
+/* Balanced bento grid gap across breakpoints */
+#links-container {
+    gap: clamp(14px, 1.35vw, 24px) !important;
+    align-items: stretch;
+}
+
+/* Keep the 5-column side stack vertically matched to the 7-column hero */
+@media (min-width: 1024px) {
+    #links-container > .lg\:col-span-5 {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(14px, 1.35vw, 24px);
+        height: 100%;
+    }
+
+    #links-container > .lg\:col-span-5 > article {
+        flex: 1 1 0%;
+        min-height: 0;
+    }
+}
+
+/* Fluid card padding & corner radius so 1440p feels intentional, not stretched */
+.m3-card {
+    padding: clamp(18px, 1.6vw, 30px);
+    border-radius: clamp(22px, 1.8vw, 32px);
+}
+
+/* Slightly larger fluid display name & bio on big monitors */
+#profile-title-heading {
+    font-size: clamp(2.1rem, 2.8vw, 3.6rem) !important;
+}
+
+#profile-header p {
+    font-size: clamp(0.875rem, 0.95vw, 1.05rem);
+    max-width: clamp(320px, 38vw, 560px);
+}
+
+/* Scale avatar slightly on 1440p+ */
+#profile-shape {
+    width: clamp(76px, 6.2vw, 112px) !important;
+    height: clamp(76px, 6.2vw, 112px) !important;
+}
+
+/* Prevent huge empty margins on 1440p & Ultrawide by scaling background orbs */
+@media (min-width: 1600px) {
+    .bg-morph-shape--1 {
+        width: clamp(460px, 34vw, 680px);
+        height: clamp(460px, 34vw, 680px);
+    }
+    .bg-morph-shape--2 {
+        width: clamp(420px, 30vw, 620px);
+        height: clamp(420px, 30vw, 620px);
+    }
+    .bg-morph-shape--3 {
+        width: clamp(380px, 28vw, 560px);
+        height: clamp(380px, 28vw, 560px);
+    }
+}
+
+/* 2560x1440+ tuning: wider bento canvas + comfortable breathing room */
+@media (min-width: 2200px) {
+    main,
+    #app-shell,
+    .max-w-5xl,
+    .max-w-6xl,
+    .max-w-7xl {
+        max-width: 1480px !important;
+    }
+
+    #links-container {
+        gap: 24px !important;
+    }
+
+    .socials-focus-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+    }
+
+    .sticky-header-pill {
+        transform-origin: top center;
+    }
+}
+
+/* Prevent 2-column / awkward wrapping on medium tablets (640px–1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+    .socials-focus-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Small phones: tighter vertical rhythm so hero + CTA stay above the fold */
+@media (max-width: 480px) {
+    #profile-header {
+        margin-bottom: 1rem;
+    }
+
+    .m3-card {
+        padding: 16px;
+        border-radius: 24px;
+    }
+
+    .announcement-pill {
+        padding: 8px 12px;
+        font-size: 0.75rem;
+    }
+}
