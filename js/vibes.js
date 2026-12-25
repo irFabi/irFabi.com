@@ -11,26 +11,26 @@ export function getTimeGreeting(lang = 'de') {
 
     // Holiday overrides
     if (month === 11 && day >= 24 && day <= 26) {
-        return lang === 'de' ? 'Frohe Weihnachten! Ich bin' : 'Merry Christmas! I’m';
+        return lang === 'de' ? 'Frohe Weihnachten!' : 'Merry Christmas!';
     }
     if ((month === 11 && day === 31) || (month === 0 && day === 1)) {
-        return lang === 'de' ? 'Frohes Neues! Ich bin' : 'Happy New Year! I’m';
+        return lang === 'de' ? 'Frohes Neues!' : 'Happy New Year!';
     }
     if (month === 9 && day === 31) {
-        return lang === 'de' ? 'Happy Halloween! Ich bin' : 'Happy Halloween! I’m';
+        return lang === 'de' ? 'Happy Halloween!' : 'Happy Halloween!';
     }
 
     // Time-of-day greetings
     if (hour >= 0 && hour < 5) {
-        return lang === 'de' ? 'Noch wach? Ich bin' : 'Still awake? I’m';
+        return lang === 'de' ? 'Noch wach?' : 'Still awake?';
     }
     if (hour >= 5 && hour < 11) {
-        return lang === 'de' ? 'Guten Morgen! Ich bin' : 'Good morning! I’m';
+        return lang === 'de' ? 'Guten Morgen!' : 'Good morning!';
     }
     if (hour >= 18) {
-        return lang === 'de' ? 'Guten Abend! Ich bin' : 'Good evening! I’m';
+        return lang === 'de' ? 'Cozy Abend!' : 'Cozy evening!';
     }
-    return lang === 'de' ? 'Hi! Ich bin' : 'Hi! I’m';
+    return lang === 'de' ? 'Hey' : 'Hey';
 }
 
 /**
